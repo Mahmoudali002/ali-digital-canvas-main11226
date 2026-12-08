@@ -1,0 +1,238 @@
+import type { Locale } from "@/i18n/types";
+
+export const PUBLICATION_STATUSES = [
+  "published",
+  "draft",
+  "prototype",
+  "concept",
+  "archived",
+] as const;
+
+export type PublicationStatus = (typeof PUBLICATION_STATUSES)[number];
+
+export const PROJECT_CATEGORIES = [
+  "ai-applications",
+  "ai-agents",
+  "creative-ai",
+] as const;
+
+export type ProjectCategoryId = (typeof PROJECT_CATEGORIES)[number];
+
+export type ServiceIconId =
+  | "sparkles"
+  | "bot"
+  | "video"
+  | "palette"
+  | "message-square-code"
+  | "workflow";
+
+export type SocialIconId =
+  | "github"
+  | "linkedin"
+  | "youtube"
+  | "behance"
+  | "instagram"
+  | "mail";
+
+export type RouteKey =
+  | "home"
+  | "projects"
+  | "projectDetail"
+  | "creative"
+  | "about"
+  | "contact"
+  | "notFound";
+
+export interface ImageAsset {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}
+
+export interface ProfilePillar {
+  title: string;
+  description: string;
+}
+
+export interface ProfileContent {
+  name: string;
+  monogram: string;
+  titles: string[];
+  tagline: string;
+  bio: string;
+  location: string;
+  email: string;
+  phone: string;
+  cvUrl: string;
+  portrait: ImageAsset;
+  pillars: ProfilePillar[];
+}
+
+export interface ProjectLinks {
+  repository?: string;
+  liveDemo?: string;
+  behance?: string;
+  video?: string;
+}
+
+export interface ProjectRecord {
+  slug: string;
+  title: string;
+  summary: string;
+  category: ProjectCategoryId;
+  status: PublicationStatus;
+  featured: boolean;
+  year?: string;
+  role?: string;
+  client?: string;
+  stack: string[];
+  coverImage?: ImageAsset;
+  links?: ProjectLinks;
+  caseStudySlug?: string;
+}
+
+export interface EcommerceCaseStudyDetails {
+  businessBackground?: string;
+  ecommercePresence?: string;
+  digitalMarketingStrategy?: string;
+  aiContentCreation?: string;
+  automationWorkflows?: string;
+  productPresentation?: string;
+  websiteDevelopment?: string;
+  operationalImprovements?: string;
+  verifiedBusinessResults?: string[];
+}
+
+export interface CaseStudyRecord {
+  slug: string;
+  title: string;
+  shortSummary: string;
+  category: ProjectCategoryId;
+  status: PublicationStatus;
+  year?: string;
+  role?: string;
+  client?: string;
+  objectives?: string[];
+  businessProblem?: string;
+  proposedSolution?: string;
+  technicalArchitecture?: string;
+  toolsAndTechnologies: string[];
+  implementationWorkflow?: string[];
+  screenshots?: ImageAsset[];
+  results?: string[];
+  links?: ProjectLinks;
+  relatedSlugs?: string[];
+  ecommerceDetails?: EcommerceCaseStudyDetails;
+}
+
+export interface ExperienceRecord {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  location?: string;
+  summary: string;
+  highlights: string[];
+  status: PublicationStatus;
+}
+
+export interface SkillGroup {
+  id: string;
+  group: string;
+  items: string[];
+  status: PublicationStatus;
+}
+
+export interface CertificationRecord {
+  id: string;
+  title: string;
+  organization: string;
+  year: string;
+  verificationUrl?: string;
+  credentialId?: string;
+  status: PublicationStatus;
+}
+
+export interface ServiceRecord {
+  id: string;
+  title: string;
+  icon: ServiceIconId;
+  summary: string;
+  bullets: string[];
+  accent: "violet" | "cyan";
+  span?: string;
+  status: PublicationStatus;
+}
+
+export interface CreativeGalleryItem {
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  tools: string[];
+  coverImage?: ImageAsset;
+  behanceUrl?: string;
+  status: PublicationStatus;
+}
+
+export interface VideoRecord {
+  id: string;
+  title: string;
+  type: string;
+  url: string;
+  status: PublicationStatus;
+}
+
+export interface TestimonialRecord {
+  id: string;
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  sourceUrl?: string;
+  permissionDocumented: boolean;
+  status: PublicationStatus;
+}
+
+export interface SocialProfile {
+  id: string;
+  name: string;
+  url: string;
+  icon: SocialIconId;
+}
+
+export interface NavigationItem {
+  key: "home" | "projects" | "creative" | "about" | "contact";
+  label: string;
+  path: string;
+}
+
+export interface SeoMeta {
+  title: string;
+  description: string;
+  ogType: "website" | "article" | "profile";
+}
+
+export interface WorkflowContent {
+  aiWorkflow: string[];
+  creativePipeline: string[];
+}
+
+export interface LocaleContentBundle {
+  locale: Locale;
+  profile: ProfileContent;
+  projects: ProjectRecord[];
+  caseStudies: CaseStudyRecord[];
+  experience: ExperienceRecord[];
+  skills: SkillGroup[];
+  certifications: CertificationRecord[];
+  services: ServiceRecord[];
+  creativeGallery: CreativeGalleryItem[];
+  videos: VideoRecord[];
+  testimonials: TestimonialRecord[];
+  socials: SocialProfile[];
+  navigation: NavigationItem[];
+  workflows: WorkflowContent;
+  seo: Record<RouteKey, SeoMeta>;
+}

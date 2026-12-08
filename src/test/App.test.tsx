@@ -1,10 +1,16 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { beforeEach, describe, it } from "node:test";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "@/App";
+import { LOCALE_STORAGE_KEY } from "@/i18n/types";
 
 describe("App smoke, functional, and accessibility tests", () => {
+  beforeEach(() => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en");
+    window.history.pushState({}, "", "/en/");
+  });
+
   it("renders homepage with local portrait, skip link, and no fabricated sections", () => {
     render(<App />);
 
@@ -21,8 +27,9 @@ describe("App smoke, functional, and accessibility tests", () => {
     assert.equal(screen.queryByText(/SaaS Startup/i), null);
   });
 
-  it("filters projects by category and updates aria-pressed states", async () => {
+  it("navigates to projects, updates category aria-pressed states, and keeps unverified projects hidden", async () => {
     const user = userEvent.setup();
+    window.history.pushState({}, "", "/en/projects");
     render(<App />);
 
     const filterGroup = screen.getByRole("group", { name: /Filter projects by category/i });
@@ -36,24 +43,25 @@ describe("App smoke, functional, and accessibility tests", () => {
 
     assert.equal(allBtn.getAttribute("aria-pressed"), "false");
     assert.equal(agentsBtn.getAttribute("aria-pressed"), "true");
-    assert.ok(screen.getByRole("heading", { name: "Brand Assistant" }));
-    assert.equal(screen.queryByRole("heading", { name: "CaptionCraft AI" }), null);
+    // Unverified drafts/concepts must remain hidden on public production routes
+    assert.equal(screen.queryByRole("heading", { name: "Brand Assistant" }), null);
+    assert.equal(screen.queryByRole("heading", { name: "Mobile Magic" }), null);
   });
 
   it("toggles mobile navigation with aria-expanded and closes on Escape", async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const toggle = screen.getByRole("button", { name: /Toggle menu/i });
-    assert.equal(toggle.getAttribute("aria-expanded"), "false");
+    const toggle = screen.getByRole("button", { name: /Toggle navigation menu/i });
+    expectAria(toggle, "aria-expanded", "false");
     assert.equal(document.getElementById("mobile-nav-menu"), null);
 
     await user.click(toggle);
-    assert.equal(toggle.getAttribute("aria-expanded"), "true");
+    expectAria(toggle, "aria-expanded", "true");
     assert.ok(document.getElementById("mobile-nav-menu"));
 
     await user.keyboard("{Escape}");
-    assert.equal(toggle.getAttribute("aria-expanded"), "false");
+    expectAria(toggle, "aria-expanded", "false");
     assert.equal(document.getElementById("mobile-nav-menu"), null);
   });
 
@@ -93,7 +101,11 @@ describe("App smoke, functional, and accessibility tests", () => {
     const footer = document.querySelector("footer");
     assert.ok(footer);
     const emailLink = within(footer).getByRole("link", { name: "Email" });
-    assert.equal(emailLink.getAttribute("href"), "mailto:mahmoudali002@gmail.com");
+    expectAria(emailLink, "href", "mailto:mahmoudali002@gmail.com");
     assert.equal(emailLink.getAttribute("target"), null);
   });
 });
+
+function expectAria(el: Element, attr: string, expected: string) {
+  assert.equal(el.getAttribute(attr), expected);
+}

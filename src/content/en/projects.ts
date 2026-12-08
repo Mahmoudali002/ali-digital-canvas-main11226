@@ -1,0 +1,100 @@
+import type { ProjectRecord } from "../types";
+
+// Strict publication workflow:
+// Only verified projects with real screenshots, verified stacks, and direct links
+// may be promoted to status: "published". All unverified legacy entries and drafts
+// remain hidden from public routes.
+export const enProjects: ProjectRecord[] = [
+  {
+    slug: "mobile-magic",
+    title: "Mobile Magic",
+    summary:
+      "Draft e-commerce and AI-assisted digital transformation case study awaiting approved documentation and verified business evidence.",
+    category: "ai-applications",
+    status: "draft",
+    featured: false,
+    stack: ["E-Commerce", "AI Content Workflows", "Automation"],
+    caseStudySlug: "mobile-magic",
+  },
+  {
+    slug: "video-generation-with-vision-ai",
+    title: "Video Generation with Vision AI",
+    summary: "Experimental pipeline prototype awaiting repository link and verified demo media.",
+    category: "ai-applications",
+    status: "prototype",
+    featured: false,
+    stack: ["Vision AI", "Runway", "Node.js", "React"],
+  },
+  {
+    slug: "content-strategist-agent",
+    title: "Content Strategist Agent",
+    summary: "Consolidated agent prototype awaiting verified stack confirmation and repository URL.",
+    category: "ai-agents",
+    status: "prototype",
+    featured: false,
+    stack: ["LangChain", "Gemini"],
+  },
+  {
+    slug: "captioncraft-ai",
+    title: "CaptionCraft AI",
+    summary: "Caption generation prototype awaiting verified repository and live preview link.",
+    category: "ai-applications",
+    status: "prototype",
+    featured: false,
+    stack: ["Gemini", "React", "Tailwind CSS"],
+  },
+  {
+    slug: "promptpack",
+    title: "PromptPack",
+    summary: "Prompt library prototype awaiting verified repository URL and screenshots.",
+    category: "ai-applications",
+    status: "prototype",
+    featured: false,
+    stack: ["React", "TypeScript"],
+  },
+  {
+    slug: "smart-proposal-builder",
+    title: "Smart Proposal Builder",
+    summary: "Proposal automation prototype awaiting verification and real UI screenshots.",
+    category: "ai-applications",
+    status: "prototype",
+    featured: false,
+    stack: ["React", "Node.js"],
+  },
+  {
+    slug: "ai-video-script-generator",
+    title: "AI Video Script Generator",
+    summary: "Concept entry held off public routes until implemented and verified.",
+    category: "ai-applications",
+    status: "concept",
+    featured: false,
+    stack: ["Claude", "Node.js"],
+  },
+  {
+    slug: "brand-assistant",
+    title: "Brand Assistant",
+    summary: "Concept entry held off public routes until implemented and verified.",
+    category: "ai-agents",
+    status: "concept",
+    featured: false,
+    stack: ["LLM", "Vector Search"],
+  },
+  {
+    slug: "workflow-builder",
+    title: "Workflow Builder",
+    summary: "Concept entry held off public routes until implemented and verified.",
+    category: "ai-agents",
+    status: "concept",
+    featured: false,
+    stack: ["TypeScript", "LangChain"],
+  },
+  {
+    slug: "research-assistant",
+    title: "Research Assistant",
+    summary: "Concept entry held off public routes until implemented and verified.",
+    category: "ai-agents",
+    status: "concept",
+    featured: false,
+    stack: ["Claude", "Playwright"],
+  },
+];
