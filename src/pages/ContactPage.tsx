@@ -1,4 +1,6 @@
-import { ArrowUpRight, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import ContactForm from "@/components/contact/ContactForm";
 import { getSocialIcon } from "@/components/layout/icons";
 import SeoHead from "@/components/layout/SeoHead";
 import SectionHeader from "@/components/portfolio/SectionHeader";
@@ -8,7 +10,9 @@ import { useLocale } from "@/i18n/use-locale";
 export function ContactPage() {
   const { locale, t } = useLocale();
   const repo = useContentRepository();
+  const [searchParams] = useSearchParams();
 
+  const initialSubject = searchParams.get("subject") ?? "";
   const profile = repo.getProfile(locale);
   const socials = repo.getSocials(locale).filter((s) => s.id !== "email");
 
@@ -31,7 +35,7 @@ export function ContactPage() {
         />
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="executive-card rounded-3xl p-8 lg:col-span-7">
+          <div className="executive-card rounded-3xl p-6 sm:p-8 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3.5 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               <span className="text-xs font-medium text-muted-foreground">
@@ -39,24 +43,7 @@ export function ContactPage() {
               </span>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-5">
-              <h2 className="font-heading text-base font-semibold text-foreground">
-                {t.contact.form.heading}
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                {t.contact.form.subheading}
-              </p>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-heading text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                <span>{t.common.contactMe}</span>
-              </a>
-            </div>
+            <ContactForm initialSubject={initialSubject} />
           </div>
 
           <div className="space-y-4 lg:col-span-5">

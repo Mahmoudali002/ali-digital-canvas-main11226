@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { contactApiPlugin } from "./server/vite-contact-middleware";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -8,7 +9,7 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 8080,
   },
-  plugins: [react()],
+  plugins: [react(), contactApiPlugin()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
