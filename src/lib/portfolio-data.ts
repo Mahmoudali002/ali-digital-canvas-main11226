@@ -1,4 +1,3 @@
-import aboutAsset from "@/assets/mahmoud-about.jpg.asset.json";
 import type { LucideIcon } from "lucide-react";
 import {
   Sparkles, Bot, Video, Palette, MessageSquareCode, Workflow,
@@ -14,7 +13,7 @@ export const PERSONAL = {
   phone: "+201064010060",
   location: "Cairo, Egypt",
   cv: "https://drive.google.com/file/d/1lWuOhNXDV5fWC67D9L5D_qc1VIBj8qBC/view?usp=sharing",
-  avatar: aboutAsset.url,
+  avatar: "/images/portrait/mahmoud-about.jpg",
 };
 
 export const SOCIALS: { name: string; url: string; icon: LucideIcon }[] = [
