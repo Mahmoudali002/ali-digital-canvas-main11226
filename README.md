@@ -1,73 +1,70 @@
-# Welcome to your Lovable project
+# Mahmoud Ali — Portfolio 2027
 
-## Project info
+Independent portfolio web application for **Mahmoud Ali** (Generative AI Engineer & Creative Technologist), built with React, TypeScript, Vite, and Tailwind CSS.
 
-**URL**: https://lovable.dev/projects/1f226124-cd8c-4ac7-ae6b-cd4f4d931bca
+## Tech Stack
 
-## How can I edit this code?
+- **Framework:** React 18 + TypeScript
+- **Build Tool:** Vite 5 (`@vitejs/plugin-react-swc`)
+- **Styling:** Tailwind CSS 3 + Radix UI primitives + Lucide React
+- **Routing:** React Router 6
+- **Typography:** Self-hosted `@fontsource/space-grotesk` & `@fontsource/dm-sans`
 
-There are several ways of editing your application.
+## Prerequisites
 
-**Use Lovable**
+- Node.js `>= 20`
+- npm `>= 10`
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/1f226124-cd8c-4ac7-ae6b-cd4f4d931bca) and start prompting.
+## Local Development
 
-Changes made via Lovable will be committed automatically to this repo.
+```bash
+# 1. Install dependencies deterministically from package-lock.json
+npm ci
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 2. Start development server (http://localhost:8080)
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Available Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Vite development server on port `8080` |
+| `npm run build` | Build production static bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run typecheck` | Run TypeScript type verification (`tsc --noEmit`) |
+| `npm run lint` | Run ESLint across the repository |
+| `npm test` | Run automated unit, smoke, accessibility, and reduced-motion tests |
 
-**Use GitHub Codespaces**
+## Project Structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```text
+├── public/
+│   ├── images/portrait/     # Local self-hosted portrait image
+│   ├── favicon.ico
+│   └── robots.txt
+├── assets-archive/          # Preserved original non-public media assets
+├── docs/                    # Engineering audit, architecture, and phase reports
+├── src/
+│   ├── components/          # Portfolio sections, shared primitives, ErrorBoundary
+│   ├── hooks/               # Custom React hooks
+│   ├── lib/                 # Portfolio data and utilities
+│   └── pages/               # Route views
+├── index.html
+├── tailwind.config.ts
+└── vite.config.ts
+```
 
-## What technologies are used for this project?
+## Engineering Documentation
 
-This project is built with:
+All audit, architecture, content verification, and roadmap documents live under [`docs/`](./docs/):
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/1f226124-cd8c-4ac7-ae6b-cd4f4d931bca) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- [Project Audit](./docs/PROJECT_AUDIT.md)
+- [Technical Architecture](./docs/TECHNICAL_ARCHITECTURE.md)
+- [Project Data Audit](./docs/PROJECT_DATA_AUDIT.md)
+- [Content Verification Required](./docs/CONTENT_VERIFICATION_REQUIRED.md)
+- [Asset Inventory](./docs/ASSET_INVENTORY.md)
+- [Lovable Removal Plan](./docs/LOVABLE_REMOVAL_PLAN.md)
+- [Hosting Comparison](./docs/HOSTING_COMPARISON.md)
+- [Implementation Plan](./docs/IMPLEMENTATION_PLAN.md)
+- [Known Issues](./docs/KNOWN_ISSUES.md)

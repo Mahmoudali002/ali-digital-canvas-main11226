@@ -1,14 +1,20 @@
 import { useEffect, useRef } from "react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export const Particles = () => {
   const ref = useRef<HTMLCanvasElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const canvas = ref.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
     let raf = 0;
+    let isVisible = true;
+    let isDocumentVisible = typeof document === "undefined" ? true : !document.hidden;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
@@ -20,7 +26,6 @@ export const Particles = () => {
       canvas.style.height = `${parent.offsetHeight}px`;
     };
     resize();
-    window.addEventListener("resize", resize);
 
     const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 26000));
     const dots = Array.from({ length: count }, () => ({
@@ -31,7 +36,20 @@ export const Particles = () => {
       r: (Math.random() * 1.4 + 0.4) * dpr,
     }));
 
+    const onResize = () => {
+      resize();
+      for (const d of dots) {
+        if (d.x > canvas.width) d.x = Math.random() * canvas.width;
+        if (d.y > canvas.height) d.y = Math.random() * canvas.height;
+      }
+    };
+    window.addEventListener("resize", onResize);
+
     const tick = () => {
+      if (!isVisible || !isDocumentVisible) {
+        raf = 0;
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const d of dots) {
         d.x += d.vx;
@@ -61,15 +79,43 @@ export const Particles = () => {
       }
       raf = requestAnimationFrame(tick);
     };
+
+    const resumeIfActive = () => {
+      if (isVisible && isDocumentVisible && raf === 0) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    const onVisibilityChange = () => {
+      isDocumentVisible = !document.hidden;
+      resumeIfActive();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    let io: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+        resumeIfActive();
+      });
+      io.observe(canvas);
+    }
+
     tick();
 
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      io?.disconnect();
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
-  return <canvas ref={ref} className="absolute inset-0 h-full w-full opacity-70" aria-hidden />;
+  if (prefersReducedMotion) {
+    return null;
+  }
+
+  return <canvas ref={ref} className="absolute inset-0 h-full w-full opacity-70" aria-hidden="true" />;
 };
 
 export default Particles;

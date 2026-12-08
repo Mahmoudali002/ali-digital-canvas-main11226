@@ -9,16 +9,19 @@ const Timeline = ({ steps, accent }: { steps: string[]; accent: "primary" | "acc
   return (
     <ol className="relative space-y-3">
       {steps.map((step, i) => (
-        <Reveal key={step} delay={i * 60}>
-          <li className="group relative flex items-center gap-4 rounded-2xl border border-white/5 bg-surface p-4 transition-all hover:border-primary/30">
-            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-semibold ${bg} ${fg}`}>
-              {String(i + 1).padStart(2, "0")}
-            </div>
-            <div className="flex-1">
-              <div className="font-heading text-sm font-semibold text-foreground">{step}</div>
-            </div>
-            <div className={`h-px w-6 bg-gradient-to-r from-transparent ${to} transition-all group-hover:w-10`} />
-          </li>
+        <Reveal
+          as="li"
+          key={step}
+          delay={i * 60}
+          className="group relative flex items-center gap-4 rounded-2xl border border-white/5 bg-surface p-4 transition-all hover:border-primary/30"
+        >
+          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-semibold ${bg} ${fg}`}>
+            {String(i + 1).padStart(2, "0")}
+          </div>
+          <div className="flex-1">
+            <div className="font-heading text-sm font-semibold text-foreground">{step}</div>
+          </div>
+          <div className={`h-px w-6 bg-gradient-to-r from-transparent ${to} transition-all group-hover:w-10`} />
         </Reveal>
       ))}
     </ol>

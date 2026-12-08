@@ -17,7 +17,7 @@ import Footer from "@/components/portfolio/Footer";
 const Index = () => (
   <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
     <Navbar />
-    <main>
+    <main id="main-content">
       <Hero />
       <Stats />
       <About />

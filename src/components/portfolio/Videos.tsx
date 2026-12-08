@@ -1,11 +1,22 @@
 import { useState } from "react";
-import { Play, X, Youtube } from "lucide-react";
+import { Play, Youtube } from "lucide-react";
 import { VIDEOS, getYoutubeId } from "@/lib/portfolio-data";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
+interface ActiveVideo {
+  id: string;
+  title: string;
+}
+
 export const Videos = () => {
-  const [active, setActive] = useState<string | null>(null);
+  const [active, setActive] = useState<ActiveVideo | null>(null);
 
   return (
     <section id="videos" className="container-custom section-padding">
@@ -32,7 +43,9 @@ export const Videos = () => {
           return (
             <Reveal key={v.url} delay={i * 60}>
               <button
-                onClick={() => id && setActive(id)}
+                type="button"
+                onClick={() => id && setActive({ id, title: v.title })}
+                aria-label={`Play video: ${v.title}`}
                 className="group relative block w-full overflow-hidden rounded-3xl border border-white/5 bg-surface text-left"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-black">
@@ -64,34 +77,28 @@ export const Videos = () => {
         })}
       </div>
 
-      {active && (
-        <div
-          onClick={() => setActive(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 p-4 backdrop-blur-xl"
-        >
-          <button
-            onClick={() => setActive(null)}
-            aria-label="Close video"
-            className="absolute right-6 top-6 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-surface text-foreground hover:bg-white/10"
-          >
-            <X className="h-4 w-4" />
-          </button>
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-black shadow-elegant"
-          >
+      <Dialog open={Boolean(active)} onOpenChange={(open) => !open && setActive(null)}>
+        <DialogContent className="max-w-5xl overflow-hidden border-white/10 bg-black p-0 sm:rounded-2xl">
+          <DialogTitle className="sr-only">
+            {active ? active.title : "YouTube video player"}
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            Embedded YouTube video player. Press Escape to close.
+          </DialogDescription>
+          {active && (
             <div className="aspect-video w-full">
               <iframe
-                src={`https://www.youtube.com/embed/${active}?autoplay=1`}
-                title="YouTube video"
+                src={`https://www.youtube-nocookie.com/embed/${active.id}?autoplay=1`}
+                title={active.title}
+                referrerPolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="h-full w-full"
               />
             </div>
-          </div>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

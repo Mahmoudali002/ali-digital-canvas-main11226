@@ -1,4 +1,3 @@
-import aboutAsset from "@/assets/mahmoud-about.jpg.asset.json";
 import type { LucideIcon } from "lucide-react";
 import {
   Sparkles, Bot, Video, Palette, MessageSquareCode, Workflow,
@@ -14,7 +13,7 @@ export const PERSONAL = {
   phone: "+201064010060",
   location: "Cairo, Egypt",
   cv: "https://drive.google.com/file/d/1lWuOhNXDV5fWC67D9L5D_qc1VIBj8qBC/view?usp=sharing",
-  avatar: aboutAsset.url,
+  avatar: "/images/portrait/mahmoud-about.jpg",
 };
 
 export const SOCIALS: { name: string; url: string; icon: LucideIcon }[] = [
@@ -337,26 +336,16 @@ export const VIDEOS: { title: string; type: string; url: string; thumb: string }
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "Mahmoud turned our fuzzy AI ambitions into a shipping product in weeks. Rare combination of engineer and designer.",
-    name: "Product Lead",
-    role: "SaaS Startup",
-  },
-  {
-    quote:
-      "His AI video pipeline replaced a full agency retainer. The output looks cinematic and stays perfectly on-brand.",
-    name: "Marketing Director",
-    role: "E-commerce Brand",
-  },
-  {
-    quote:
-      "Prompt systems that actually generalize. Mahmoud thinks in workflows, not one-off tricks.",
-    name: "Head of Growth",
-    role: "AI Consultancy",
-  },
-];
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  sourceUrl?: string;
+}
+
+// Unverified anonymous placeholder testimonials were removed per Phase 1B policy.
+// Populate only with attributed testimonials backed by documented client permission.
+export const TESTIMONIALS: Testimonial[] = [];
 
 export function getYoutubeId(url: string): string {
   if (!url) return "";
