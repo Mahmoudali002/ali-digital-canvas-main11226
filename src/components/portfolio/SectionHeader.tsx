@@ -5,10 +5,18 @@ interface Props {
   title: string;
   description?: string;
   align?: "left" | "center";
+  as?: "h1" | "h2";
 }
 
-export const SectionHeader = ({ eyebrow, title, description, align = "left" }: Props) => {
-  const alignClass = align === "center" ? "text-center items-center" : "text-left items-start";
+export const SectionHeader = ({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  as = "h2",
+}: Props) => {
+  const alignClass = align === "center" ? "text-center items-center" : "text-start items-start";
+  const Heading = as;
   return (
     <div className={`flex flex-col gap-4 max-w-3xl ${align === "center" ? "mx-auto" : ""} ${alignClass}`}>
       {eyebrow && (
@@ -22,9 +30,9 @@ export const SectionHeader = ({ eyebrow, title, description, align = "left" }: P
         </Reveal>
       )}
       <Reveal delay={80}>
-        <h2 className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight text-foreground">
+        <Heading className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight text-foreground">
           {title}
-        </h2>
+        </Heading>
       </Reveal>
       {description && (
         <Reveal delay={140}>
