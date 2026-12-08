@@ -34,6 +34,7 @@ npm run dev
 | `npm run preview` | Preview the production build locally |
 | `npm run typecheck` | Run TypeScript type verification (`tsc --noEmit`) |
 | `npm run lint` | Run ESLint across the repository |
+| `npm test` | Run automated unit, smoke, accessibility, and reduced-motion tests |
 
 ## Project Structure
 
