@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import type { RouteKey } from "@/content/types";
+import type { CaseStudyRecord, RouteKey } from "@/content/types";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
 import { swapLocaleInPath } from "@/i18n/utils";
@@ -9,7 +9,10 @@ interface SeoHeadProps {
   routeKey: RouteKey;
   titleOverride?: string;
   descriptionOverride?: string;
+  caseStudy?: CaseStudyRecord;
 }
+
+const JSON_LD_SELECTOR = 'script[type="application/ld+json"][data-seo-jsonld="portfolio"]';
 
 function upsertMeta(attr: "name" | "property", key: string, content: string): void {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -37,26 +40,38 @@ function upsertLink(rel: string, href: string, hreflang?: string): void {
   el.setAttribute("href", href);
 }
 
-export function SeoHead({ routeKey, titleOverride, descriptionOverride }: SeoHeadProps) {
+function upsertJsonLd(graph: Record<string, unknown>[]): void {
+  let script = document.head.querySelector(JSON_LD_SELECTOR);
+  if (!script) {
+    script = document.createElement("script");
+    script.setAttribute("type", "application/ld+json");
+    script.setAttribute("data-seo-jsonld", "portfolio");
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": graph,
+  });
+}
+
+export function SeoHead({
+  routeKey,
+  titleOverride,
+  descriptionOverride,
+  caseStudy,
+}: SeoHeadProps) {
   const { locale } = useLocale();
   const repo = useContentRepository();
   const location = useLocation();
 
   const meta = repo.getSeo(locale, routeKey);
+  const profile = repo.getProfile(locale);
+  const socials = repo.getSocials(locale);
   const title = titleOverride ?? meta.title;
   const description = descriptionOverride ?? meta.description;
 
   useEffect(() => {
     if (typeof document === "undefined") return;
-
-    document.title = title;
-    upsertMeta("name", "description", description);
-    upsertMeta("property", "og:title", title);
-    upsertMeta("property", "og:description", description);
-    upsertMeta("property", "og:type", meta.ogType);
-    upsertMeta("property", "og:locale", locale === "ar" ? "ar_EG" : "en_US");
-    upsertMeta("name", "twitter:title", title);
-    upsertMeta("name", "twitter:description", description);
 
     const origin =
       typeof window !== "undefined" && window.location.origin && window.location.origin !== "null"
@@ -65,12 +80,100 @@ export function SeoHead({ routeKey, titleOverride, descriptionOverride }: SeoHea
     const enPath = swapLocaleInPath(location.pathname, "en");
     const arPath = swapLocaleInPath(location.pathname, "ar");
     const canonicalPath = locale === "ar" ? arPath : enPath;
+    const canonicalUrl = `${origin}${canonicalPath}`;
+    const ogImagePath = locale === "ar" ? "/og/og-ar.png" : "/og/og-en.png";
+    const ogImageUrl = `${origin}${ogImagePath}`;
 
-    upsertLink("canonical", `${origin}${canonicalPath}`);
+    document.title = title;
+    upsertMeta("name", "description", description);
+    upsertMeta("property", "og:site_name", profile.name);
+    upsertMeta("property", "og:title", title);
+    upsertMeta("property", "og:description", description);
+    upsertMeta("property", "og:type", meta.ogType);
+    upsertMeta("property", "og:url", canonicalUrl);
+    upsertMeta("property", "og:locale", locale === "ar" ? "ar_EG" : "en_US");
+    upsertMeta("property", "og:locale:alternate", locale === "ar" ? "en_US" : "ar_EG");
+    upsertMeta("property", "og:image", ogImageUrl);
+    upsertMeta("property", "og:image:width", "1200");
+    upsertMeta("property", "og:image:height", "630");
+    upsertMeta("property", "og:image:alt", title);
+
+    upsertMeta("name", "twitter:card", "summary_large_image");
+    upsertMeta("name", "twitter:title", title);
+    upsertMeta("name", "twitter:description", description);
+    upsertMeta("name", "twitter:image", ogImageUrl);
+
+    upsertLink("canonical", canonicalUrl);
     upsertLink("alternate", `${origin}${enPath}`, "en");
     upsertLink("alternate", `${origin}${arPath}`, "ar");
     upsertLink("alternate", `${origin}${enPath}`, "x-default");
-  }, [description, locale, location.pathname, meta.ogType, title]);
+
+    // Verified Schema.org JSON-LD (zero fabricated awards, ratings, or unverified credentials)
+    const sameAs = socials
+      .map((s) => s.url)
+      .filter((url) => url.startsWith("https://"));
+
+    const personEntity: Record<string, unknown> = {
+      "@type": "Person",
+      "@id": `${origin || ""}/#person`,
+      name: profile.name,
+      jobTitle: profile.titles.join(" | "),
+      worksFor: {
+        "@type": "Organization",
+        name: "Mobile Magic",
+      },
+      email: `mailto:${profile.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Cairo",
+        addressCountry: "EG",
+      },
+      image: `${origin}${profile.portrait.src}`,
+      sameAs,
+    };
+
+    const websiteEntity: Record<string, unknown> = {
+      "@type": "WebSite",
+      "@id": `${origin || ""}/#website`,
+      name: profile.name,
+      url: `${origin}/${locale}/`,
+      inLanguage: locale,
+      description,
+      author: { "@id": `${origin || ""}/#person` },
+    };
+
+    const graph: Record<string, unknown>[] = [personEntity, websiteEntity];
+
+    if (caseStudy && caseStudy.status === "published") {
+      const workEntity: Record<string, unknown> = {
+        "@type": "CreativeWork",
+        name: caseStudy.title,
+        description: caseStudy.shortSummary,
+        url: canonicalUrl,
+        inLanguage: locale,
+        author: { "@id": `${origin || ""}/#person` },
+        keywords: caseStudy.toolsAndTechnologies.join(", "),
+      };
+      if (caseStudy.year) {
+        workEntity.dateCreated = caseStudy.year;
+      }
+      graph.push(workEntity);
+    }
+
+    upsertJsonLd(graph);
+  }, [
+    caseStudy,
+    description,
+    locale,
+    location.pathname,
+    meta.ogType,
+    profile.email,
+    profile.name,
+    profile.portrait.src,
+    profile.titles,
+    socials,
+    title,
+  ]);
 
   return null;
 }

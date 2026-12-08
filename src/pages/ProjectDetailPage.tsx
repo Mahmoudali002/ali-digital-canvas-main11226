@@ -57,6 +57,7 @@ export function ProjectDetailPage() {
         routeKey="projectDetail"
         titleOverride={`${caseStudy.title} — ${profile.name}`}
         descriptionOverride={caseStudy.shortSummary}
+        caseStudy={caseStudy}
       />
       <CaseStudyView caseStudy={caseStudy} relatedProjects={relatedProjects} />
     </>

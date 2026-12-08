@@ -1,0 +1,16 @@
+{
+  "en": {
+    "badge": "FOUNDER & CEO, MOBILE MAGIC",
+    "name": "Mahmoud Ali",
+    "roles": "AI Strategist  ·  Creative Technologist  ·  Digital Innovation Leader",
+    "tagline": "Connecting commercial leadership with practical Generative AI systems, intelligent automation, and creative digital execution.",
+    "footer": "Cairo, Egypt  ·  Bilingual Portfolio (EN / AR)"
+  },
+  "ar": {
+    "badge": "المؤسس والرئيس التنفيذي لـ Mobile Magic",
+    "name": "محمود علي",
+    "roles": "خبير استراتيجيات الذكاء الاصطناعي  ·  تقني إبداعي  ·  قائد الابتكار الرقمي",
+    "tagline": "الربط بين القيادة التجارية وتنفيذ أنظمة الذكاء الاصطناعي التوليدي والأتمتة الذكية والإنتاج الرقمي الإبداعي.",
+    "footer": "القاهرة، مصر  ·  المنصة الشخصية ثنائية اللغة (عربي / EN)"
+  }
+}

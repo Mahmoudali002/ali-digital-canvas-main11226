@@ -18,6 +18,10 @@ function applyThemeToDocument(theme: Theme): void {
   root.classList.remove("light", "dark");
   root.classList.add(theme);
   root.style.colorScheme = theme;
+  const themeColorMeta = document.head.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute("content", theme === "dark" ? "#060D1A" : "#F8FAFC");
+  }
 }
 
 interface ThemeProviderProps {
