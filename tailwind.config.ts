@@ -119,8 +119,9 @@ export default {
                 'scale-in': 'scale-in 0.5s ease-out'
 			},
             fontFamily: {
-                'sans': ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                'heading': ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                'sans': ['"DM Sans"', '"IBM Plex Sans Arabic"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                'heading': ['"Space Grotesk"', '"IBM Plex Sans Arabic"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                'arabic': ['"IBM Plex Sans Arabic"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
                 'mono': ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
             },
             backgroundImage: {
