@@ -41,12 +41,12 @@ export const Footer = () => (
           <div className="flex flex-wrap gap-2">
             {SOCIALS.map((s) => {
               const Icon = s.icon;
+              const isExternal = s.url.startsWith("http");
               return (
                 <a
                   key={s.name}
                   href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   aria-label={s.name}
                   className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-foreground/80 transition hover:border-primary/30 hover:text-foreground"
                 >

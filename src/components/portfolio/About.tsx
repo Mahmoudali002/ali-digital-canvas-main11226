@@ -18,7 +18,10 @@ export const About = () => (
           <img
             src={PERSONAL.avatar}
             alt="Portrait of Mahmoud Ali"
+            width={896}
+            height={1200}
             loading="lazy"
+            decoding="async"
             className="relative z-10 aspect-[4/5] w-full rounded-2xl object-cover"
           />
           <div className="absolute -bottom-4 -right-4 h-40 w-40 rounded-full bg-primary/30 blur-3xl" />

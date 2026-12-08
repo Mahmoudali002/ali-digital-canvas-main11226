@@ -23,8 +23,25 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "py-3" : "py-5"}`}>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-background"
+      >
+        Skip to main content
+      </a>
       <div className="container-custom">
         <nav
           className={`flex items-center justify-between rounded-2xl border px-4 py-2.5 transition-all ${
@@ -69,8 +86,11 @@ export const Navbar = () => {
               Hire Me
             </a>
             <button
+              type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-nav-menu"
               className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 lg:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -79,7 +99,7 @@ export const Navbar = () => {
         </nav>
 
         {open && (
-          <div className="mt-2 rounded-2xl border border-white/10 bg-surface/95 p-4 backdrop-blur-xl lg:hidden">
+          <div id="mobile-nav-menu" className="mt-2 rounded-2xl border border-white/10 bg-surface/95 p-4 backdrop-blur-xl lg:hidden">
             <ul className="grid gap-1">
               {links.map((l) => (
                 <li key={l.href}>
