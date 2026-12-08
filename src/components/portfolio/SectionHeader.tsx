@@ -21,16 +21,16 @@ export const SectionHeader = ({
     <div className={`flex flex-col gap-4 max-w-3xl ${align === "center" ? "mx-auto" : ""} ${alignClass}`}>
       {eyebrow && (
         <Reveal>
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_hsl(var(--accent))]" />
-            <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3.5 py-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {eyebrow}
             </span>
           </div>
         </Reveal>
       )}
-      <Reveal delay={80}>
-        <Heading className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight text-foreground">
+      <Reveal delay={60}>
+        <Heading className="text-3xl font-bold leading-[1.12] tracking-tight text-foreground md:text-5xl">
           {title}
         </Heading>
       </Reveal>

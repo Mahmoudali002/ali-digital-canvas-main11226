@@ -44,7 +44,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           role="alert"
           className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground"
         >
-          <div className="w-full max-w-md rounded-3xl border border-white/10 bg-surface p-8 text-center">
+          <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 text-center shadow-elevated">
             <h1 className="font-heading text-2xl font-bold text-foreground">
               Something went wrong
             </h1>
@@ -56,14 +56,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-foreground transition hover:bg-white/[0.08]"
+                className="rounded-xl border border-border bg-surface-elevated px-4 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/40"
               >
                 Try Again
               </button>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="rounded-xl bg-gradient-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition hover:opacity-90"
+                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-accent transition hover:opacity-90"
               >
                 Reload Page
               </button>

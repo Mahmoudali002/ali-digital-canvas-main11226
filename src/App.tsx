@@ -6,6 +6,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { ContentProvider } from "@/content/ContentProvider";
 import { LocaleProvider } from "@/i18n/LocaleContext";
 import { resolvePreferredLocale } from "@/i18n/utils";
+import ThemeProvider from "@/theme/ThemeProvider";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
 import CreativePage from "@/pages/CreativePage";
@@ -51,12 +52,14 @@ export function AppRoutes() {
 
 const App = () => (
   <ErrorBoundary>
-    <ContentProvider>
-      <Sonner />
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </ContentProvider>
+    <ThemeProvider>
+      <ContentProvider>
+        <Sonner />
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </ContentProvider>
+    </ThemeProvider>
   </ErrorBoundary>
 );
 
