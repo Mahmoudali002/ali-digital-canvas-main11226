@@ -140,7 +140,7 @@ describe("Reusable Case Study system", () => {
       </ContentProvider>,
     );
 
-    assert.ok(screen.getByRole("heading", { level: 1, name: "Verified Demo System" }));
+    assert.ok(await screen.findByRole("heading", { level: 1, name: "Verified Demo System" }));
     assert.ok(screen.getByRole("heading", { name: "Business Problem" }));
     assert.ok(screen.getByRole("heading", { name: "Verified Outcomes" }));
     assert.ok(screen.getByRole("heading", { name: "Verified Screenshots" }));
@@ -159,7 +159,7 @@ describe("Reusable Case Study system", () => {
     assert.ok(screen.getByRole("heading", { name: "النتائج الموثّقة" }));
   });
 
-  it("omits empty optional sections for minimal published case studies", () => {
+  it("omits empty optional sections for minimal published case studies", async () => {
     const repo = createFixtureRepo();
 
     render(
@@ -170,7 +170,7 @@ describe("Reusable Case Study system", () => {
       </ContentProvider>,
     );
 
-    assert.ok(screen.getByRole("heading", { level: 1, name: "Minimal Verified System" }));
+    assert.ok(await screen.findByRole("heading", { level: 1, name: "Minimal Verified System" }));
     assert.ok(screen.getByRole("heading", { name: "Business Problem" }));
     assert.ok(screen.getByRole("heading", { name: "Proposed Solution" }));
 

@@ -1,5 +1,7 @@
-import { Award, Download, ExternalLink } from "lucide-react";
+import { Award, Download, ExternalLink, MapPin } from "lucide-react";
+import BrandVisual from "@/components/brand/BrandVisual";
 import SeoHead from "@/components/layout/SeoHead";
+import PortraitImage from "@/components/media/PortraitImage";
 import Reveal from "@/components/portfolio/Reveal";
 import SectionHeader from "@/components/portfolio/SectionHeader";
 import { useContentRepository } from "@/content/use-content";
@@ -18,18 +20,31 @@ export function AboutPage() {
     <>
       <SeoHead routeKey="about" />
 
-      <section className="container-custom pt-32 pb-16 text-start">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+      <section className="container-custom pt-28 pb-16 text-start">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[32px] border border-white/5 bg-surface p-4">
-              <img
-                src={profile.portrait.src}
-                alt={profile.portrait.alt}
-                width={profile.portrait.width}
-                height={profile.portrait.height}
-                decoding="async"
-                className="aspect-[4/5] w-full rounded-2xl object-cover"
-              />
+            <div className="executive-card relative overflow-hidden rounded-3xl p-4">
+              <BrandVisual className="absolute -end-20 -top-20 h-60 w-60 opacity-60" />
+              <div className="relative z-10 overflow-hidden rounded-2xl border border-border/80 bg-surface-elevated">
+                <PortraitImage
+                  asset={profile.portrait}
+                  priority
+                  sizes="(min-width: 1024px) 440px, 92vw"
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+              </div>
+              <div className="relative z-10 mt-3.5 flex items-center justify-between gap-2 px-1">
+                <div>
+                  <div className="font-heading text-sm font-semibold text-foreground">
+                    {profile.name}
+                  </div>
+                  <div className="text-xs text-muted-foreground">{profile.roleBadge}</div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  {profile.location}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -41,34 +56,58 @@ export function AboutPage() {
               description={profile.bio}
             />
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {profile.pillars.map((pillar) => (
-                <div key={pillar.title} className="rounded-2xl border border-white/5 bg-surface p-5">
-                  <h2 className="font-heading text-sm font-semibold text-foreground">
-                    {pillar.title}
-                  </h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{pillar.description}</p>
-                </div>
-              ))}
+            <div>
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                {t.about.pillarsHeading}
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {profile.pillars.map((pillar) => (
+                  <article
+                    key={pillar.title}
+                    className="executive-card flex flex-col rounded-2xl p-5"
+                  >
+                    <h3 className="font-heading text-sm font-semibold text-foreground">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                      {pillar.description}
+                    </p>
+                    {pillar.tags && pillar.tags.length > 0 && (
+                      <div className="mt-auto flex flex-wrap gap-1.5 pt-3.5">
+                        {pillar.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md border border-border bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
             </div>
 
-            <div>
-              <a
-                href={profile.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3 font-heading text-sm font-semibold text-background transition hover:bg-foreground/90"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>{t.common.downloadResume}</span>
-              </a>
-            </div>
+            {profile.cvUrl && (
+              <div>
+                <a
+                  href={profile.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-heading text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.common.downloadResume}</span>
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Skills */}
-      <section className="container-custom section-padding text-start">
+      <section className="container-custom section-padding border-t border-border/70 text-start">
         <SectionHeader
           eyebrow={t.about.skillsEyebrow}
           title={t.about.skillsTitle}
@@ -77,10 +116,10 @@ export function AboutPage() {
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((group, idx) => (
-            <Reveal key={group.id} delay={idx * 50}>
-              <div className="h-full rounded-3xl border border-white/5 bg-surface p-6">
-                <div className="mb-4 flex items-center gap-2">
-                  <div className="h-1 w-6 rounded-full bg-gradient-primary" />
+            <Reveal key={group.id} delay={idx * 45}>
+              <div className="executive-card h-full rounded-2xl p-6">
+                <div className="mb-4 flex items-center gap-2.5">
+                  <div className="h-1.5 w-6 rounded-full bg-gradient-primary" />
                   <h3 className="font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {group.group}
                   </h3>
@@ -89,7 +128,7 @@ export function AboutPage() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-foreground"
+                      className="rounded-lg border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-foreground"
                     >
                       {item}
                     </span>
@@ -102,31 +141,31 @@ export function AboutPage() {
       </section>
 
       {/* Experience */}
-      <section className="container-custom section-padding text-start">
+      <section className="container-custom section-padding border-t border-border/70 text-start">
         <SectionHeader eyebrow={t.about.experienceEyebrow} title={t.about.experienceTitle} />
         {experience.length > 0 ? (
           <div className="mt-10 space-y-4">
             {experience.map((item) => (
-              <article key={item.id} className="rounded-3xl border border-white/5 bg-surface p-6">
+              <article key={item.id} className="executive-card rounded-2xl p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-heading text-lg font-semibold text-foreground">
                     {item.role} — {item.organization}
                   </h3>
-                  <span className="text-xs text-muted-foreground">{item.period}</span>
+                  <span className="text-xs font-medium text-muted-foreground">{item.period}</span>
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">{item.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
               </article>
             ))}
           </div>
         ) : (
-          <p className="mt-6 max-w-2xl rounded-2xl border border-white/5 bg-surface p-6 text-sm text-muted-foreground">
+          <p className="executive-card mt-6 max-w-2xl rounded-2xl p-6 text-sm leading-relaxed text-muted-foreground">
             {t.about.experienceEmpty}
           </p>
         )}
       </section>
 
       {/* Certifications */}
-      <section className="container-custom section-padding text-start">
+      <section className="container-custom section-padding border-t border-border/70 text-start">
         <SectionHeader
           eyebrow={t.about.certificationsEyebrow}
           title={t.about.certificationsTitle}
@@ -136,7 +175,7 @@ export function AboutPage() {
             {certifications.map((cert) => (
               <div
                 key={cert.id}
-                className="flex items-center gap-4 rounded-3xl border border-white/5 bg-surface p-6"
+                className="executive-card flex items-center gap-4 rounded-2xl p-6"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-primary text-primary-foreground">
                   <Award className="h-5 w-5" aria-hidden="true" />
@@ -146,7 +185,7 @@ export function AboutPage() {
                     {cert.title}
                   </div>
                   <div className="mt-0.5 text-xs text-muted-foreground">
-                    {cert.organization} • {cert.year}
+                    {cert.organization} · {cert.year}
                   </div>
                 </div>
                 {cert.verificationUrl && (
@@ -154,7 +193,7 @@ export function AboutPage() {
                     href={cert.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-primary-glow hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                   >
                     <span>{t.about.verifyCredential}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -164,7 +203,7 @@ export function AboutPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-6 max-w-2xl rounded-2xl border border-white/5 bg-surface p-6 text-sm text-muted-foreground">
+          <p className="executive-card mt-6 max-w-2xl rounded-2xl p-6 text-sm leading-relaxed text-muted-foreground">
             {t.about.certificationsEmpty}
           </p>
         )}

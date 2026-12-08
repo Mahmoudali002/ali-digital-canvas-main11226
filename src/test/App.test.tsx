@@ -11,15 +11,17 @@ describe("App smoke, functional, and accessibility tests", () => {
     window.history.pushState({}, "", "/en/");
   });
 
-  it("renders homepage with local portrait, skip link, and no fabricated sections", () => {
+  it("renders homepage with local portrait, skip link, and no fabricated sections", async () => {
     render(<App />);
 
-    assert.ok(screen.getByRole("heading", { level: 1, name: /Mahmoud Ali/i }));
+    assert.ok(await screen.findByRole("heading", { level: 1, name: /Mahmoud Ali/i }));
     const skipLink = screen.getByRole("link", { name: /Skip to main content/i });
     assert.equal(skipLink.getAttribute("href"), "#main-content");
 
     const portrait = screen.getByRole("img", { name: /Portrait of Mahmoud Ali/i });
     assert.equal(portrait.getAttribute("src"), "/images/portrait/mahmoud-about.jpg");
+    const webpSource = portrait.parentElement?.querySelector('source[type="image/webp"]');
+    assert.ok(webpSource?.getAttribute("srcset")?.includes("mahmoud-about-896.webp"));
 
     // Fabricated OpenSource heatmap/stars and anonymous testimonials must not render
     assert.equal(screen.queryByText(/Contribution activity/i), null);
@@ -32,7 +34,7 @@ describe("App smoke, functional, and accessibility tests", () => {
     window.history.pushState({}, "", "/en/projects");
     render(<App />);
 
-    const filterGroup = screen.getByRole("group", { name: /Filter projects by category/i });
+    const filterGroup = await screen.findByRole("group", { name: /Filter projects by category/i });
     const allBtn = within(filterGroup).getByRole("button", { name: "All" });
     const agentsBtn = within(filterGroup).getByRole("button", { name: "AI Agents" });
 
@@ -52,7 +54,7 @@ describe("App smoke, functional, and accessibility tests", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const toggle = screen.getByRole("button", { name: /Toggle navigation menu/i });
+    const toggle = await screen.findByRole("button", { name: /Toggle navigation menu/i });
     expectAria(toggle, "aria-expanded", "false");
     assert.equal(document.getElementById("mobile-nav-menu"), null);
 
@@ -69,7 +71,7 @@ describe("App smoke, functional, and accessibility tests", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const videoButton = screen.getByRole("button", {
+    const videoButton = await screen.findByRole("button", {
       name: /Play video: AI for Creative Professionals/i,
     });
     await user.click(videoButton);
@@ -87,8 +89,9 @@ describe("App smoke, functional, and accessibility tests", () => {
     assert.equal(screen.queryByRole("dialog"), null);
   });
 
-  it("renders valid ordered list semantics in Workflow and avoids target=_blank on mailto in Footer", () => {
+  it("renders valid ordered list semantics in Workflow and avoids target=_blank on mailto in Footer", async () => {
     render(<App />);
+    await screen.findByRole("heading", { level: 1, name: /Mahmoud Ali/i });
 
     const orderedLists = document.querySelectorAll("#workflow ol");
     assert.equal(orderedLists.length, 2);

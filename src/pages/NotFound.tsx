@@ -26,12 +26,12 @@ const NotFound = () => {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-6 text-foreground">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -top-24 -start-24 h-[45vh] w-[45vh] rounded-full bg-primary/15 blur-[130px]" />
-        <div className="absolute -bottom-24 -end-24 h-[45vh] w-[45vh] rounded-full bg-accent/15 blur-[130px]" />
-      </div>
+      <div
+        className="architectural-grid pointer-events-none absolute inset-0 opacity-60"
+        aria-hidden="true"
+      />
       <div className="relative z-10 text-center">
-        <div className="font-heading text-[7rem] font-bold leading-none tracking-tighter text-gradient-primary md:text-[11rem]">
+        <div className="font-heading text-[6.5rem] font-bold leading-none tracking-tighter text-gradient-primary md:text-[10rem]">
           {copy.code}
         </div>
         <h1 className="mt-3 font-heading text-2xl font-semibold text-foreground">{copy.title}</h1>
@@ -39,7 +39,7 @@ const NotFound = () => {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to={homePath}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-6 py-3 font-heading text-sm font-semibold text-primary-foreground shadow-glow hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-heading text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             <span>{copy.backHome}</span>
@@ -47,7 +47,7 @@ const NotFound = () => {
           {localeCtx && (
             <Link
               to={projectsPath}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-3 font-heading text-sm font-medium text-foreground hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-6 py-3 font-heading text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary"
             >
               {copy.browseProjects}
             </Link>

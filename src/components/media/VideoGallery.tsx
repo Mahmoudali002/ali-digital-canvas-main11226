@@ -49,9 +49,9 @@ export function VideoGallery({
           href={channelUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-gradient-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow md:self-auto"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-border bg-surface-elevated px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary md:self-auto"
         >
-          <Youtube className="h-4 w-4" aria-hidden="true" />
+          <Youtube className="h-4 w-4 text-primary" aria-hidden="true" />
           <span>{t.common.visitChannel}</span>
         </a>
       </div>
@@ -64,38 +64,40 @@ export function VideoGallery({
           const thumbUrl = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : "";
 
           return (
-            <Reveal key={video.url} delay={idx * 60}>
+            <Reveal key={video.url} delay={idx * 50}>
               <button
                 type="button"
                 onClick={() => ytId && setActive({ id: ytId, title: video.title, isShort: shortFlag })}
                 aria-label={`${t.common.playVideoPrefix} ${video.title}`}
-                className="group relative block w-full overflow-hidden rounded-3xl border border-white/5 bg-surface text-start"
+                className="executive-card group relative block w-full overflow-hidden rounded-2xl text-start transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-primary/20 via-surface to-accent/10">
+                <div className="relative aspect-video w-full overflow-hidden bg-surface-elevated">
                   {thumbUrl && !thumbFailed && (
                     <img
                       src={thumbUrl}
                       alt={video.title}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       onError={() =>
                         setFailedThumbIds((prev) => ({ ...prev, [ytId]: true }))
                       }
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 backdrop-blur-md transition-transform group-hover:scale-110">
-                      <Play className="ms-1 h-6 w-6 text-foreground" fill="currentColor" aria-hidden="true" />
+                    <div className="flex h-13 w-13 items-center justify-center rounded-full border border-white/25 bg-slate-950/65 p-3.5 text-white backdrop-blur-md transition-transform group-hover:scale-105 group-hover:bg-primary">
+                      <Play className="ms-0.5 h-5 w-5" fill="currentColor" aria-hidden="true" />
                     </div>
                   </div>
-                  <span className="absolute start-4 top-4 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest text-foreground backdrop-blur">
+                  <span className="absolute start-3.5 top-3.5 rounded-full border border-white/15 bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur">
                     {video.type}
                   </span>
                 </div>
                 <div className="p-5">
-                  <h3 className="font-heading text-sm font-semibold text-foreground">{video.title}</h3>
+                  <h3 className="font-heading text-sm font-semibold text-foreground transition group-hover:text-primary">
+                    {video.title}
+                  </h3>
                 </div>
               </button>
             </Reveal>
@@ -107,7 +109,7 @@ export function VideoGallery({
         <DialogContent
           className={`${
             active?.isShort ? "max-w-md" : "max-w-5xl"
-          } overflow-hidden border-white/10 bg-black p-0 sm:rounded-2xl`}
+          } overflow-hidden border-border bg-slate-950 p-0 text-white sm:rounded-2xl`}
         >
           <DialogTitle className="sr-only">
             {active ? active.title : t.common.videoPlayerFallbackTitle}

@@ -39,9 +39,9 @@ describe("Internationalization (EN/AR) and RTL/LTR direction", () => {
       </ContentProvider>,
     );
 
+    assert.ok(await screen.findByRole("heading", { level: 1, name: /Founder & CEO of Mobile Magic/i }));
     assert.equal(document.documentElement.lang, "en");
     assert.equal(document.documentElement.dir, "ltr");
-    assert.ok(screen.getByRole("heading", { level: 1, name: /Founder & CEO of Mobile Magic/i }));
 
     const switchBtn = screen.getByRole("button", { name: /Switch language to Arabic/i });
     await user.click(switchBtn);

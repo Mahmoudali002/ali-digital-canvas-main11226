@@ -41,7 +41,7 @@ export function ProjectsPage() {
     <>
       <SeoHead routeKey="projects" />
 
-      <section className="container-custom pt-32 pb-20 text-start">
+      <section className="container-custom pt-28 pb-20 text-start">
         <SectionHeader
           as="h1"
           eyebrow={t.projects.eyebrow}
@@ -60,10 +60,10 @@ export function ProjectsPage() {
               type="button"
               aria-pressed={activeCategory === category}
               onClick={() => handleSelectCategory(category)}
-              className={`rounded-full border px-4 py-2 text-xs font-medium transition ${
+              className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
                 activeCategory === category
-                  ? "border-primary/40 bg-primary/10 text-primary-glow"
-                  : "border-white/10 bg-white/[0.02] text-muted-foreground hover:text-foreground"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
               {t.projects.categories[category]}
@@ -78,7 +78,7 @@ export function ProjectsPage() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-3xl border border-white/10 bg-surface p-8 md:p-12">
+          <div className="executive-card mt-10 rounded-2xl p-8 md:p-12">
             <h2 className="font-heading text-2xl font-semibold text-foreground">
               {t.projects.emptyStateTitle}
             </h2>
@@ -91,7 +91,7 @@ export function ProjectsPage() {
                   href={githubProfile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   <span>{t.common.visitGitHub}</span>
@@ -99,7 +99,7 @@ export function ProjectsPage() {
               )}
               <Link
                 to={localizedPath("/contact")}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
               >
                 {t.common.contactMe}
               </Link>

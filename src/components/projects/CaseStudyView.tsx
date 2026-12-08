@@ -44,28 +44,32 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
     : [];
 
   return (
-    <article className="container-custom pt-32 pb-20 text-start">
+    <article className="container-custom pt-28 pb-20 text-start">
       <div className="mb-8">
         <Link
           to={localizedPath("/projects")}
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           <span>{t.caseStudy.backToProjects}</span>
         </Link>
       </div>
 
-      <header className="rounded-[32px] border border-white/5 bg-surface p-8 md:p-12">
+      <header className="executive-card relative overflow-hidden rounded-3xl p-8 md:p-12">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-primary"
+          aria-hidden="true"
+        />
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-accent">
+          <span className="rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-semibold text-accent">
             {t.projects.categories[caseStudy.category]}
           </span>
-          <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary-glow">
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             {t.projects.statusLabels[caseStudy.status]}
           </span>
         </div>
 
-        <h1 className="mt-5 font-heading text-4xl font-bold leading-tight text-foreground md:text-6xl">
+        <h1 className="mt-5 font-heading text-3xl font-bold leading-tight text-foreground md:text-5xl">
           {caseStudy.title}
         </h1>
 
@@ -73,10 +77,10 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           {caseStudy.shortSummary}
         </p>
 
-        <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-white/5 pt-6 sm:grid-cols-3 md:grid-cols-5">
+        <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6 sm:grid-cols-3 md:grid-cols-5">
           {metaItems.map((item) => (
             <div key={item.label}>
-              <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+              <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {item.label}
               </dt>
               <dd className="mt-1 font-heading text-sm font-semibold text-foreground">
@@ -87,13 +91,13 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
         </dl>
 
         {hasLinks && (
-          <div className="mt-6 flex flex-wrap gap-3 border-t border-white/5 pt-6">
+          <div className="mt-6 flex flex-wrap gap-3 border-t border-border pt-6">
             {caseStudy.links?.liveDemo && (
               <a
                 href={caseStudy.links.liveDemo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 {t.caseStudy.liveDemo}
@@ -104,7 +108,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                 href={caseStudy.links.repository}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 {t.caseStudy.repository}
@@ -115,7 +119,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                 href={caseStudy.links.behance}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary"
               >
                 <Palette className="h-4 w-4" aria-hidden="true" />
                 {t.caseStudy.behance}
@@ -126,16 +130,22 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
       </header>
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-8">
+        <div className="space-y-6 lg:col-span-8">
           {caseStudy.objectives && caseStudy.objectives.length > 0 && (
-            <section className="rounded-3xl border border-white/5 bg-surface p-6 md:p-8">
+            <section className="executive-card rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {t.caseStudy.objectives}
               </h2>
               <ul className="mt-4 space-y-2.5">
                 {caseStudy.objectives.map((objective) => (
-                  <li key={objective} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <li
+                    key={objective}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
                     <span>{objective}</span>
                   </li>
                 ))}
@@ -144,7 +154,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           )}
 
           {caseStudy.businessProblem && (
-            <section className="rounded-3xl border border-white/5 bg-surface p-6 md:p-8">
+            <section className="executive-card rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {t.caseStudy.businessProblem}
               </h2>
@@ -155,7 +165,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           )}
 
           {caseStudy.proposedSolution && (
-            <section className="rounded-3xl border border-white/5 bg-surface p-6 md:p-8">
+            <section className="executive-card rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {t.caseStudy.proposedSolution}
               </h2>
@@ -166,7 +176,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           )}
 
           {caseStudy.technicalArchitecture && (
-            <section className="rounded-3xl border border-white/5 bg-surface p-6 md:p-8">
+            <section className="executive-card rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {t.caseStudy.technicalArchitecture}
               </h2>
@@ -177,9 +187,12 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           )}
 
           {populatedEcommerceEntries.length > 0 && caseStudy.ecommerceDetails && (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {populatedEcommerceEntries.map((key) => (
-                <section key={key} className="rounded-3xl border border-white/5 bg-surface p-6">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {populatedEcommerceEntries.map((key, idx) => (
+                <section key={key} className="executive-card rounded-2xl p-6">
+                  <div className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-primary">
+                    {String(idx + 1).padStart(2, "0")}
+                  </div>
                   <h2 className="font-heading text-lg font-semibold text-foreground">
                     {t.caseStudy.ecommerceSections[key]}
                   </h2>
@@ -192,7 +205,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           )}
 
           {caseStudy.implementationWorkflow && caseStudy.implementationWorkflow.length > 0 && (
-            <section className="rounded-3xl border border-white/5 bg-surface p-6 md:p-8">
+            <section className="executive-card rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {t.caseStudy.implementationWorkflow}
               </h2>
@@ -200,9 +213,9 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                 {caseStudy.implementationWorkflow.map((step, index) => (
                   <li
                     key={step}
-                    className="flex items-center gap-4 rounded-2xl border border-white/5 bg-background/60 p-4"
+                    className="flex items-center gap-4 rounded-xl border border-border bg-surface-elevated/70 p-4"
                   >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/15 font-heading text-xs font-semibold text-primary-glow">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/12 font-heading text-xs font-bold text-primary">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="text-sm font-medium text-foreground">{step}</span>
@@ -213,7 +226,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           )}
 
           {caseStudy.screenshots && caseStudy.screenshots.length > 0 && (
-            <section className="rounded-3xl border border-white/5 bg-surface p-6 md:p-8">
+            <section className="executive-card rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 {t.caseStudy.verifiedScreenshots}
               </h2>
@@ -221,7 +234,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                 {caseStudy.screenshots.map((shot) => (
                   <figure
                     key={shot.src}
-                    className="overflow-hidden rounded-2xl border border-white/10 bg-black/40"
+                    className="overflow-hidden rounded-xl border border-border bg-surface-elevated"
                   >
                     <img
                       src={shot.src}
@@ -233,7 +246,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                       className="w-full object-cover"
                     />
                     {shot.caption && (
-                      <figcaption className="border-t border-white/5 px-4 py-3 text-xs text-muted-foreground">
+                      <figcaption className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
                         {shot.caption}
                       </figcaption>
                     )}
@@ -246,7 +259,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
 
         <aside className="space-y-6 lg:col-span-4">
           {caseStudy.toolsAndTechnologies.length > 0 && (
-            <section className="rounded-3xl border border-white/5 bg-surface p-6">
+            <section className="executive-card rounded-2xl p-6">
               <h2 className="font-heading text-base font-semibold text-foreground">
                 {t.caseStudy.toolsAndTechnologies}
               </h2>
@@ -254,7 +267,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                 {caseStudy.toolsAndTechnologies.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-foreground"
+                    className="rounded-lg border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-foreground"
                   >
                     {tool}
                   </span>
@@ -264,14 +277,20 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           )}
 
           {documentedResults.length > 0 && (
-            <section className="rounded-3xl border border-primary/20 bg-surface p-6">
+            <section className="executive-card rounded-2xl border-primary/25 p-6">
               <h2 className="font-heading text-base font-semibold text-foreground">
                 {t.caseStudy.documentedResults}
               </h2>
               <ul className="mt-4 space-y-2.5">
                 {documentedResults.map((result) => (
-                  <li key={result} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-glow" aria-hidden="true" />
+                  <li
+                    key={result}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
                     <span>{result}</span>
                   </li>
                 ))}
@@ -282,7 +301,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
       </div>
 
       {relatedProjects.length > 0 && (
-        <section className="mt-16 border-t border-white/5 pt-14">
+        <section className="mt-16 border-t border-border pt-14">
           <h2 className="font-heading text-2xl font-semibold text-foreground">
             {t.caseStudy.relatedProjects}
           </h2>

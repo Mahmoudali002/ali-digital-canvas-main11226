@@ -29,18 +29,20 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
     document.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"]').forEach((n) => n.remove());
   });
 
-  it("normalizes unprefixed routes to canonical localized routes preserving slugs and query params", () => {
+  it("normalizes unprefixed routes to canonical localized routes preserving slugs and query params", async () => {
     const { unmount } = renderAt("/projects?category=ai-agents");
+    assert.ok(await screen.findByRole("heading", { level: 1 }));
     assert.equal(screen.getByTestId("loc").textContent, "/en/projects?category=ai-agents");
     unmount();
 
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "ar");
     renderAt("/contact");
+    assert.ok(await screen.findByRole("heading", { level: 1 }));
     assert.equal(screen.getByTestId("loc").textContent, "/ar/contact");
     assert.equal(document.documentElement.dir, "rtl");
   });
 
-  it("supports direct route loading across all localized routes with per-route SEO metadata and hreflang", () => {
+  it("supports direct route loading across all localized routes with per-route SEO metadata and hreflang", async () => {
     const routes: Array<{ path: string; expectedTitlePart: string; expectedLocale: string }> = [
       { path: "/en/", expectedTitlePart: "Mahmoud Ali", expectedLocale: "en_US" },
       { path: "/en/projects", expectedTitlePart: "Projects & Case Studies", expectedLocale: "en_US" },
@@ -53,6 +55,7 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
 
     for (const r of routes) {
       const { unmount } = renderAt(r.path);
+      assert.ok(await screen.findByRole("heading", { level: 1 }));
       assert.ok(
         document.title.includes(r.expectedTitlePart),
         `Expected title "${document.title}" to include "${r.expectedTitlePart}" for ${r.path}`,
@@ -75,31 +78,31 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
     const user = userEvent.setup();
     renderAt("/en/");
 
-    const nav = screen.getByRole("navigation", { name: /Primary navigation/i });
+    const nav = await screen.findByRole("navigation", { name: /Primary navigation/i });
     const creativeLink = Array.from(nav.querySelectorAll("a")).find((a) => a.textContent === "Creative Lab");
     assert.ok(creativeLink);
     await user.click(creativeLink);
 
     assert.equal(screen.getByTestId("loc").textContent, "/en/creative");
-    assert.ok(screen.getByRole("heading", { level: 1, name: /AI visuals, advertising campaigns/i }));
+    assert.ok(await screen.findByRole("heading", { level: 1, name: /AI visuals, advertising campaigns/i }));
   });
 
-  it("renders missing case study view for unknown or draft project slugs", () => {
+  it("renders missing case study view for unknown or draft project slugs", async () => {
     const { unmount } = renderAt("/en/projects/mobile-magic");
-    assert.ok(screen.getByRole("heading", { level: 1, name: /Case study not found/i }));
+    assert.ok(await screen.findByRole("heading", { level: 1, name: /Case study not found/i }));
     unmount();
 
     renderAt("/ar/projects/unknown-slug");
-    assert.ok(screen.getByRole("heading", { level: 1, name: /دراسة الحالة غير متوفرة/i }));
+    assert.ok(await screen.findByRole("heading", { level: 1, name: /دراسة الحالة غير متوفرة/i }));
   });
 
-  it("renders localized 404 page for invalid locales and unknown paths", () => {
+  it("renders localized 404 page for invalid locales and unknown paths", async () => {
     const { unmount } = renderAt("/fr/projects");
-    assert.ok(screen.getByText("404"));
+    assert.ok(await screen.findByText("404"));
     unmount();
 
     renderAt("/ar/nonexistent-section");
-    assert.ok(screen.getByText("404"));
+    assert.ok(await screen.findByText("404"));
     assert.ok(screen.getByRole("heading", { level: 1, name: /الصفحة غير موجودة/i }));
   });
 });
