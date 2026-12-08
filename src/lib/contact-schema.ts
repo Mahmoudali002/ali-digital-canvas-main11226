@@ -40,12 +40,12 @@ export type ContactValidationResult =
 
 export const CONTACT_LIMITS = {
   fullNameMin: 2,
-  fullNameMax: 120,
+  fullNameMax: 100,
   emailMax: 254,
   subjectMin: 3,
-  subjectMax: 180,
+  subjectMax: 150,
   messageMin: 15,
-  messageMax: 4000,
+  messageMax: 3000,
   maxPayloadBytes: 16 * 1024,
   minDwellMs: 1200,
 } as const;
