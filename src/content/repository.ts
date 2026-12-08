@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/types";
 import type {
   CaseStudyRecord,
   CertificationRecord,
+  CreativeCategoryId,
   CreativeGalleryItem,
   ExperienceRecord,
   LocaleContentBundle,
@@ -30,7 +31,7 @@ export interface ContentRepository {
   getPublishedSkills(locale: Locale): SkillGroup[];
   getPublishedExperience(locale: Locale): ExperienceRecord[];
   getPublishedCertifications(locale: Locale): CertificationRecord[];
-  getPublishedCreativeItems(locale: Locale): CreativeGalleryItem[];
+  getPublishedCreativeItems(locale: Locale, category?: CreativeCategoryId | "all"): CreativeGalleryItem[];
   getPublishedVideos(locale: Locale): VideoRecord[];
   getPublishedTestimonials(locale: Locale): TestimonialRecord[];
   getWorkflows(locale: Locale): WorkflowContent;
@@ -100,8 +101,13 @@ export class LocalContentRepository implements ContentRepository {
     return this.bundles[locale].certifications.filter((c) => c.status === "published");
   }
 
-  getPublishedCreativeItems(locale: Locale): CreativeGalleryItem[] {
-    return this.bundles[locale].creativeGallery.filter((item) => item.status === "published");
+  getPublishedCreativeItems(
+    locale: Locale,
+    category: CreativeCategoryId | "all" = "all",
+  ): CreativeGalleryItem[] {
+    const published = this.bundles[locale].creativeGallery.filter((item) => item.status === "published");
+    if (category === "all") return published;
+    return published.filter((item) => item.category === category);
   }
 
   getPublishedVideos(locale: Locale): VideoRecord[] {

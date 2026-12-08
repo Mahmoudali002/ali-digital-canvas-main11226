@@ -57,59 +57,87 @@ export const enCertifications: CertificationRecord[] = [
 
 export const enServices: ServiceRecord[] = [
   {
-    id: "ai-applications",
-    title: "AI Applications",
+    id: "ai-strategy-consulting",
+    title: "AI Strategy & Consulting",
+    icon: "compass",
+    summary:
+      "Executive roadmaps aligning Generative AI adoption with measurable commercial objectives, operational readiness, and governance.",
+    bullets: ["AI readiness audits", "Use-case prioritization", "ROI-focused roadmaps"],
+    ctaLabel: "Request Strategy Consultation",
+    contactSubject: "AI Strategy & Consulting Inquiry",
+    accent: "primary",
+    status: "published",
+  },
+  {
+    id: "generative-ai-solutions",
+    title: "Generative AI Solutions",
     icon: "sparkles",
-    summary: "Custom AI-powered software and web applications engineered for reliability.",
-    bullets: ["React + TypeScript + Node", "LLM orchestration", "Structured pipelines"],
-    accent: "violet",
-    span: "md:col-span-2",
+    summary:
+      "Custom LLM-powered applications, multimodal pipelines, and software products engineered with React, TypeScript, Python, and modern APIs.",
+    bullets: ["LLM & Vision pipelines", "React, TypeScript & Python", "Production architecture"],
+    ctaLabel: "Discuss an AI Solution",
+    contactSubject: "Generative AI Solution Inquiry",
+    accent: "accent",
     status: "published",
   },
   {
-    id: "ai-agents",
-    title: "AI Agents",
+    id: "ai-agents-automation",
+    title: "AI Agents & Automation",
     icon: "bot",
-    summary: "Workflow-driven agents built with Gemini, GPT, Claude, and LangChain.",
-    bullets: ["Multi-step reasoning", "Tool integration", "Guardrails & validation"],
-    accent: "cyan",
-    status: "published",
-  },
-  {
-    id: "ai-video",
-    title: "AI Video Production",
-    icon: "video",
-    summary: "Commercials, product showcases, and motion visuals produced with generative AI.",
-    bullets: ["Runway • Kling • Flux", "Storyboarding", "Post & editing"],
-    accent: "violet",
-    status: "published",
-  },
-  {
-    id: "creative-ai",
-    title: "Creative AI Design",
-    icon: "palette",
-    summary: "Brand identity exploration, packaging concepts, and product visualization.",
-    bullets: ["Midjourney • ComfyUI", "Campaign systems", "Visual direction"],
-    accent: "cyan",
-    span: "md:col-span-2",
+    summary:
+      "Multi-step intelligent agents and workflow automation connecting business tools, CRMs, e-commerce operations, and APIs.",
+    bullets: ["Tool-using AI agents", "Make, n8n & custom APIs", "Human-in-the-loop guardrails"],
+    ctaLabel: "Automate Your Workflows",
+    contactSubject: "AI Agents & Automation Inquiry",
+    accent: "primary",
     status: "published",
   },
   {
     id: "prompt-engineering",
     title: "Prompt Engineering",
     icon: "message-square-code",
-    summary: "Systematic prompt design, reusable libraries, and repeatable evaluation.",
-    bullets: ["Prompt libraries", "Structured outputs", "Model routing"],
-    accent: "violet",
+    summary:
+      "Structured prompt systems, reusable prompt libraries, schema-constrained outputs, and repeatable model evaluation frameworks.",
+    bullets: ["Prompt libraries & playbooks", "JSON & schema reliability", "Multi-model routing"],
+    ctaLabel: "Optimize Prompt Systems",
+    contactSubject: "Prompt Engineering Inquiry",
+    accent: "accent",
     status: "published",
   },
   {
-    id: "automation-systems",
-    title: "Automation Systems",
+    id: "ai-content-creation",
+    title: "AI-Powered Content Creation",
+    icon: "video",
+    summary:
+      "Commercial AI visuals, product showcases, ad campaigns, and generative video workflows engineered for brand consistency.",
+    bullets: ["AI campaign visuals", "Runway, Kling & Flux pipelines", "Post-production & editing"],
+    ctaLabel: "Plan Content Production",
+    contactSubject: "AI-Powered Content Creation Inquiry",
+    accent: "primary",
+    status: "published",
+  },
+  {
+    id: "creative-technology",
+    title: "Creative Technology",
+    icon: "palette",
+    summary:
+      "Bridging design systems, interactive web craft, and generative visual tools to elevate brand storytelling and product launches.",
+    bullets: ["Visual direction & identity", "Interactive brand platforms", "Generative design systems"],
+    ctaLabel: "Explore Creative Tech",
+    contactSubject: "Creative Technology Inquiry",
+    accent: "accent",
+    status: "published",
+  },
+  {
+    id: "digital-business-innovation",
+    title: "Digital Business Innovation",
     icon: "workflow",
-    summary: "Business, e-commerce, marketing, and content automation workflows.",
-    bullets: ["Zapier • Make • n8n", "API integrations", "Operational efficiency"],
-    accent: "cyan",
+    summary:
+      "Founder-led digital transformation combining e-commerce operations, marketing systems, IT foundations, and AI modernization.",
+    bullets: ["E-commerce & digital channels", "Operational modernization", "End-to-end execution"],
+    ctaLabel: "Transform Your Business",
+    contactSubject: "Digital Business Innovation Inquiry",
+    accent: "primary",
     status: "published",
   },
 ];
@@ -117,14 +145,70 @@ export const enServices: ServiceRecord[] = [
 // Creative gallery items remain in "draft" until verified local artwork and
 // direct per-project Behance URLs are provided. Zero Unsplash URLs permitted.
 export const enCreativeGallery: CreativeGalleryItem[] = [
-  { slug: "rentalmarks", title: "RentalMarks", category: "Creative AI", summary: "Brand identity and launch visuals (awaiting verified artwork and Behance project URL).", tools: ["Midjourney", "Illustrator"], status: "draft" },
-  { slug: "forex-shark", title: "Forex Shark", category: "Creative AI", summary: "Financial brand system (awaiting verified artwork and Behance project URL).", tools: ["Flux", "After Effects"], status: "draft" },
-  { slug: "ad-master", title: "Ad-Master", category: "Creative AI", summary: "AI-assisted performance ad creatives (awaiting verified artwork and direct URL).", tools: ["Midjourney", "CapCut"], status: "draft" },
-  { slug: "al-rayan", title: "Al-Rayan", category: "Creative AI", summary: "Heritage-inspired identity system (awaiting verified artwork and direct URL).", tools: ["Midjourney", "Illustrator"], status: "draft" },
-  { slug: "relax", title: "Relax", category: "Creative AI", summary: "Wellness brand visuals (awaiting verified artwork and direct URL).", tools: ["Flux", "Photoshop"], status: "draft" },
-  { slug: "al-qadi", title: "Al-Qadi", category: "Creative AI", summary: "Editorial visual campaign (awaiting verified artwork and direct URL).", tools: ["Midjourney", "InDesign"], status: "draft" },
-  { slug: "hearty", title: "Hearty", category: "Creative AI", summary: "Lifestyle brand rollout (awaiting verified artwork and direct URL).", tools: ["Midjourney", "Figma"], status: "draft" },
-  { slug: "panda-beauty", title: "Panda Beauty", category: "Creative AI", summary: "Product visualization campaign (awaiting verified artwork and direct URL).", tools: ["Flux", "Kling"], status: "draft" },
+  {
+    slug: "rentalmarks",
+    title: "RentalMarks",
+    category: "generative-design",
+    summary: "Brand identity and launch visuals (awaiting verified artwork and Behance project URL).",
+    tools: ["Midjourney", "Illustrator"],
+    status: "draft",
+  },
+  {
+    slug: "forex-shark",
+    title: "Forex Shark",
+    category: "generative-design",
+    summary: "Financial brand system (awaiting verified artwork and Behance project URL).",
+    tools: ["Flux", "After Effects"],
+    status: "draft",
+  },
+  {
+    slug: "ad-master",
+    title: "Ad-Master",
+    category: "ai-advertising",
+    summary: "AI-assisted performance ad creatives (awaiting verified artwork and direct URL).",
+    tools: ["Midjourney", "CapCut"],
+    status: "draft",
+  },
+  {
+    slug: "al-rayan",
+    title: "Al-Rayan",
+    category: "creative-compositions",
+    summary: "Heritage-inspired identity system (awaiting verified artwork and direct URL).",
+    tools: ["Midjourney", "Illustrator"],
+    status: "draft",
+  },
+  {
+    slug: "relax",
+    title: "Relax",
+    category: "ai-images",
+    summary: "Wellness brand visuals (awaiting verified artwork and direct URL).",
+    tools: ["Flux", "Photoshop"],
+    status: "draft",
+  },
+  {
+    slug: "al-qadi",
+    title: "Al-Qadi",
+    category: "creative-compositions",
+    summary: "Editorial visual campaign (awaiting verified artwork and direct URL).",
+    tools: ["Midjourney", "InDesign"],
+    status: "draft",
+  },
+  {
+    slug: "hearty",
+    title: "Hearty",
+    category: "ai-advertising",
+    summary: "Lifestyle brand rollout (awaiting verified artwork and direct URL).",
+    tools: ["Midjourney", "Figma"],
+    status: "draft",
+  },
+  {
+    slug: "panda-beauty",
+    title: "Panda Beauty",
+    category: "ai-video",
+    summary: "Product visualization campaign (awaiting verified artwork and direct URL).",
+    tools: ["Flux", "Kling"],
+    status: "draft",
+  },
 ];
 
 // Concrete YouTube video IDs from Mahmoud Ali's channel (@MahmoudAli-002),
@@ -152,7 +236,7 @@ export const enSocials: SocialProfile[] = [
 export const enNavigation: NavigationItem[] = [
   { key: "home", label: "Home", path: "/" },
   { key: "projects", label: "Projects", path: "/projects" },
-  { key: "creative", label: "Creative", path: "/creative" },
+  { key: "creative", label: "Creative Lab", path: "/creative" },
   { key: "about", label: "About", path: "/about" },
   { key: "contact", label: "Contact", path: "/contact" },
 ];
@@ -181,39 +265,39 @@ export const enWorkflows: WorkflowContent = {
 
 export const enSeo: Record<RouteKey, SeoMeta> = {
   home: {
-    title: "Mahmoud Ali — Generative AI Engineer & Creative Technologist",
+    title: "Mahmoud Ali — Founder & CEO, Mobile Magic | AI Strategist & Creative Technologist",
     description:
-      "Bilingual portfolio of Mahmoud Ali: AI applications, intelligent agents, workflow automation, and creative AI production.",
+      "Executive bilingual portfolio of Mahmoud Ali: Founder & CEO of Mobile Magic, AI Strategist, Creative Technologist, and Digital Innovation Leader in Cairo, Egypt.",
     ogType: "website",
   },
   projects: {
     title: "Projects & Case Studies — Mahmoud Ali",
     description:
-      "Verified AI applications, autonomous agents, and engineering case studies by Mahmoud Ali.",
+      "Verified AI applications, autonomous agents, and digital transformation case studies by Mahmoud Ali.",
     ogType: "website",
   },
   projectDetail: {
     title: "Case Study — Mahmoud Ali",
     description:
-      "Technical architecture, workflow, and documented outcomes for a featured project by Mahmoud Ali.",
+      "Technical architecture, implementation workflow, and verified outcomes for a featured project by Mahmoud Ali.",
     ogType: "article",
   },
   creative: {
-    title: "Creative AI & Media — Mahmoud Ali",
+    title: "Creative Lab & AI Media — Mahmoud Ali",
     description:
-      "AI-assisted brand visual systems, campaigns, and YouTube media by Mahmoud Ali.",
+      "Generative AI visual direction, AI advertising, generative design systems, AI video production, and creative technology experiments by Mahmoud Ali.",
     ogType: "website",
   },
   about: {
-    title: "About — Mahmoud Ali",
+    title: "About Mahmoud Ali — Founder & CEO, Mobile Magic | AI Strategist",
     description:
-      "Background, engineering pillars, technical stack, and verified credentials of Mahmoud Ali in Cairo, Egypt.",
+      "Multidisciplinary background spanning business administration, entrepreneurship, IT infrastructure, Python engineering, Generative AI, and creative technology.",
     ogType: "profile",
   },
   contact: {
-    title: "Contact — Mahmoud Ali",
+    title: "Contact Mahmoud Ali — AI Strategy, Automation & Creative Technology",
     description:
-      "Get in touch with Mahmoud Ali for AI engineering, workflow automation, and creative technology projects.",
+      "Start a conversation with Mahmoud Ali for AI strategy, Generative AI solutions, automation agents, creative technology, or digital business innovation.",
     ogType: "website",
   },
   notFound: {

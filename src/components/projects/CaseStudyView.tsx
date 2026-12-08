@@ -9,15 +9,14 @@ interface CaseStudyViewProps {
   relatedProjects: ProjectRecord[];
 }
 
-const ECOMMERCE_SECTION_KEYS: Array<keyof Omit<EcommerceCaseStudyDetails, "verifiedBusinessResults">> = [
-  "businessBackground",
-  "ecommercePresence",
-  "digitalMarketingStrategy",
-  "aiContentCreation",
-  "automationWorkflows",
-  "productPresentation",
-  "websiteDevelopment",
-  "operationalImprovements",
+const ECOMMERCE_SECTION_KEYS: Array<keyof Omit<EcommerceCaseStudyDetails, "verifiedOutcomes">> = [
+  "businessOverview",
+  "brandIdentity",
+  "websiteAndEcommerce",
+  "digitalMarketing",
+  "aiContentProduction",
+  "automation",
+  "technicalImplementation",
 ];
 
 export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps) {
@@ -37,7 +36,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
 
   const documentedResults = [
     ...(caseStudy.results ?? []),
-    ...(caseStudy.ecommerceDetails?.verifiedBusinessResults ?? []),
+    ...(caseStudy.ecommerceDetails?.verifiedOutcomes ?? []),
   ].filter((entry) => entry.trim().length > 0);
 
   const populatedEcommerceEntries = caseStudy.ecommerceDetails

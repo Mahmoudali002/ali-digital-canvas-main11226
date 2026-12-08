@@ -1,7 +1,9 @@
 import {
+  CREATIVE_CATEGORIES,
   PUBLICATION_STATUSES,
   type CaseStudyRecord,
   type CertificationRecord,
+  type CreativeCategoryId,
   type CreativeGalleryItem,
   type LocaleContentBundle,
   type ProjectRecord,
@@ -37,6 +39,10 @@ const GENERIC_PROFILE_URLS = new Set([
 
 export function isValidPublicationStatus(value: string): value is PublicationStatus {
   return (PUBLICATION_STATUSES as readonly string[]).includes(value);
+}
+
+export function isValidCreativeCategory(value: string): value is CreativeCategoryId {
+  return (CREATIVE_CATEGORIES as readonly string[]).includes(value);
 }
 
 export function isForbiddenUrl(url: string): boolean {
@@ -271,6 +277,15 @@ export function validatePublishedCreativeItem(
   basePath = `creativeGallery[${item.slug}]`,
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
+
+  if (!isValidCreativeCategory(item.category)) {
+    issues.push({
+      path: `${basePath}.category`,
+      code: "INVALID_CREATIVE_CATEGORY",
+      message: `Unknown Creative Lab category: ${String(item.category)}`,
+    });
+  }
+
   if (item.status !== "published") return issues;
 
   if (!item.coverImage || !isValidLocalAssetPath(item.coverImage.src) || !item.coverImage.alt.trim()) {

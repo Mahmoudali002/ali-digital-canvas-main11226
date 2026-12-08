@@ -106,7 +106,7 @@ export function SiteNavbar() {
               to={localizedPath("/contact")}
               className="hidden md:inline-flex rounded-lg bg-foreground px-4 py-1.5 text-sm font-medium text-background hover:bg-foreground/90"
             >
-              {t.common.hireMe}
+              {t.common.contactMe}
             </Link>
 
             <button

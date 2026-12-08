@@ -41,7 +41,7 @@ describe("Internationalization (EN/AR) and RTL/LTR direction", () => {
 
     assert.equal(document.documentElement.lang, "en");
     assert.equal(document.documentElement.dir, "ltr");
-    assert.ok(screen.getByRole("heading", { level: 1, name: /engineering, AI, and design/i }));
+    assert.ok(screen.getByRole("heading", { level: 1, name: /Founder & CEO of Mobile Magic/i }));
 
     const switchBtn = screen.getByRole("button", { name: /Switch language to Arabic/i });
     await user.click(switchBtn);
@@ -50,7 +50,7 @@ describe("Internationalization (EN/AR) and RTL/LTR direction", () => {
     assert.equal(document.documentElement.lang, "ar");
     assert.equal(document.documentElement.dir, "rtl");
     assert.equal(window.localStorage.getItem(LOCALE_STORAGE_KEY), "ar");
-    assert.ok(screen.getByRole("heading", { level: 1, name: /تقاطع هندسة البرمجيات/i }));
+    assert.ok(screen.getByRole("heading", { level: 1, name: /المؤسس والرئيس التنفيذي لـ Mobile Magic/i }));
 
     // Switch back to English without losing /about
     const switchBackBtn = screen.getByRole("button", { name: /التبديل إلى اللغة الإنجليزية/i });

@@ -142,7 +142,7 @@ describe("Reusable Case Study system", () => {
 
     assert.ok(screen.getByRole("heading", { level: 1, name: "Verified Demo System" }));
     assert.ok(screen.getByRole("heading", { name: "Business Problem" }));
-    assert.ok(screen.getByRole("heading", { name: "Documented Results" }));
+    assert.ok(screen.getByRole("heading", { name: "Verified Outcomes" }));
     assert.ok(screen.getByRole("heading", { name: "Verified Screenshots" }));
     assert.ok(screen.getByRole("link", { name: /View Repository/i }));
     assert.ok(screen.getByRole("link", { name: /Open Live Demo/i }));
@@ -179,7 +179,7 @@ describe("Reusable Case Study system", () => {
     assert.equal(screen.queryByRole("heading", { name: "Technical Architecture" }), null);
     assert.equal(screen.queryByRole("heading", { name: "Implementation Workflow" }), null);
     assert.equal(screen.queryByRole("heading", { name: "Verified Screenshots" }), null);
-    assert.equal(screen.queryByRole("heading", { name: "Documented Results" }), null);
+    assert.equal(screen.queryByRole("heading", { name: "Verified Outcomes" }), null);
     assert.equal(screen.queryByRole("link", { name: /View Repository/i }), null);
     assert.equal(screen.queryByRole("link", { name: /Open Live Demo/i }), null);
   });

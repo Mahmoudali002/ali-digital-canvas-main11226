@@ -44,11 +44,11 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
     const routes: Array<{ path: string; expectedTitlePart: string; expectedLocale: string }> = [
       { path: "/en/", expectedTitlePart: "Mahmoud Ali", expectedLocale: "en_US" },
       { path: "/en/projects", expectedTitlePart: "Projects & Case Studies", expectedLocale: "en_US" },
-      { path: "/en/creative", expectedTitlePart: "Creative AI & Media", expectedLocale: "en_US" },
-      { path: "/en/about", expectedTitlePart: "About — Mahmoud Ali", expectedLocale: "en_US" },
-      { path: "/en/contact", expectedTitlePart: "Contact — Mahmoud Ali", expectedLocale: "en_US" },
+      { path: "/en/creative", expectedTitlePart: "Creative Lab & AI Media", expectedLocale: "en_US" },
+      { path: "/en/about", expectedTitlePart: "About Mahmoud Ali", expectedLocale: "en_US" },
+      { path: "/en/contact", expectedTitlePart: "Contact Mahmoud Ali", expectedLocale: "en_US" },
       { path: "/ar/projects", expectedTitlePart: "المشاريع ودراسات الحالة", expectedLocale: "ar_EG" },
-      { path: "/ar/contact", expectedTitlePart: "تواصل معي", expectedLocale: "ar_EG" },
+      { path: "/ar/contact", expectedTitlePart: "تواصل مع محمود علي", expectedLocale: "ar_EG" },
     ];
 
     for (const r of routes) {
@@ -76,12 +76,12 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
     renderAt("/en/");
 
     const nav = screen.getByRole("navigation", { name: /Primary navigation/i });
-    const creativeLink = Array.from(nav.querySelectorAll("a")).find((a) => a.textContent === "Creative");
+    const creativeLink = Array.from(nav.querySelectorAll("a")).find((a) => a.textContent === "Creative Lab");
     assert.ok(creativeLink);
     await user.click(creativeLink);
 
     assert.equal(screen.getByTestId("loc").textContent, "/en/creative");
-    assert.ok(screen.getByRole("heading", { level: 1, name: /AI-native branding/i }));
+    assert.ok(screen.getByRole("heading", { level: 1, name: /AI visuals, advertising campaigns/i }));
   });
 
   it("renders missing case study view for unknown or draft project slugs", () => {

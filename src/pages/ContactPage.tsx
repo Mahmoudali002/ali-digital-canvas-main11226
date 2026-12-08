@@ -41,10 +41,10 @@ export function ContactPage() {
 
             <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-5">
               <h2 className="font-heading text-base font-semibold text-foreground">
-                {t.contact.phase3NoteTitle}
+                {t.contact.form.heading}
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                {t.contact.phase3NoteBody}
+                {t.contact.form.subheading}
               </p>
             </div>
 
@@ -54,7 +54,7 @@ export function ContactPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-6 py-3.5 font-heading text-sm font-semibold text-primary-foreground shadow-glow transition hover:opacity-90"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>{t.contact.startProjectCta}</span>
+                <span>{t.common.contactMe}</span>
               </a>
             </div>
 

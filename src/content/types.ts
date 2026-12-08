@@ -18,12 +18,23 @@ export const PROJECT_CATEGORIES = [
 
 export type ProjectCategoryId = (typeof PROJECT_CATEGORIES)[number];
 
+export const CREATIVE_CATEGORIES = [
+  "ai-images",
+  "ai-advertising",
+  "generative-design",
+  "ai-video",
+  "creative-compositions",
+] as const;
+
+export type CreativeCategoryId = (typeof CREATIVE_CATEGORIES)[number];
+
 export type ServiceIconId =
+  | "compass"
   | "sparkles"
   | "bot"
+  | "message-square-code"
   | "video"
   | "palette"
-  | "message-square-code"
   | "workflow";
 
 export type SocialIconId =
@@ -45,6 +56,7 @@ export type RouteKey =
 
 export interface ImageAsset {
   src: string;
+  srcSetWebp?: string;
   alt: string;
   caption?: string;
   width?: number;
@@ -54,18 +66,20 @@ export interface ImageAsset {
 export interface ProfilePillar {
   title: string;
   description: string;
+  tags?: string[];
 }
 
 export interface ProfileContent {
   name: string;
   monogram: string;
+  roleBadge: string;
   titles: string[];
   tagline: string;
   bio: string;
   location: string;
   email: string;
   phone: string;
-  cvUrl: string;
+  cvUrl?: string;
   portrait: ImageAsset;
   pillars: ProfilePillar[];
 }
@@ -94,15 +108,14 @@ export interface ProjectRecord {
 }
 
 export interface EcommerceCaseStudyDetails {
-  businessBackground?: string;
-  ecommercePresence?: string;
-  digitalMarketingStrategy?: string;
-  aiContentCreation?: string;
-  automationWorkflows?: string;
-  productPresentation?: string;
-  websiteDevelopment?: string;
-  operationalImprovements?: string;
-  verifiedBusinessResults?: string[];
+  businessOverview?: string;
+  brandIdentity?: string;
+  websiteAndEcommerce?: string;
+  digitalMarketing?: string;
+  aiContentProduction?: string;
+  automation?: string;
+  technicalImplementation?: string;
+  verifiedOutcomes?: string[];
 }
 
 export interface CaseStudyRecord {
@@ -161,16 +174,18 @@ export interface ServiceRecord {
   icon: ServiceIconId;
   summary: string;
   bullets: string[];
-  accent: "violet" | "cyan";
-  span?: string;
+  ctaLabel: string;
+  contactSubject: string;
+  accent: "primary" | "accent";
   status: PublicationStatus;
 }
 
 export interface CreativeGalleryItem {
   slug: string;
   title: string;
-  category: string;
+  category: CreativeCategoryId;
   summary: string;
+  details?: string;
   tools: string[];
   coverImage?: ImageAsset;
   behanceUrl?: string;

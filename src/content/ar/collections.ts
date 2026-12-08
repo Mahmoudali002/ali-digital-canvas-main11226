@@ -57,72 +57,156 @@ export const arCertifications: CertificationRecord[] = [
 
 export const arServices: ServiceRecord[] = [
   {
-    id: "ai-applications",
-    title: "تطبيقات الذكاء الاصطناعي",
+    id: "ai-strategy-consulting",
+    title: "استراتيجية الذكاء الاصطناعي والاستشارات",
+    icon: "compass",
+    summary:
+      "خرائط طريق تنفيذية تربط تبني الذكاء الاصطناعي التوليدي بالأهداف التجارية والجاهزية التشغيلية والحوكمة العملية.",
+    bullets: ["تقييم الجاهزية للذكاء الاصطناعي", "تحديد أولويات حالات الاستخدام", "خارطة طريق قابلة للتنفيذ"],
+    ctaLabel: "اطلب استشارة استراتيجية",
+    contactSubject: "استفسار حول استراتيجية الذكاء الاصطناعي والاستشارات",
+    accent: "primary",
+    status: "published",
+  },
+  {
+    id: "generative-ai-solutions",
+    title: "حلول الذكاء الاصطناعي التوليدي",
     icon: "sparkles",
-    summary: "تطوير تطبيقات ويب ومنتجات برمجية مدعومة بالذكاء الاصطناعي ببنية قابلة للصيانة.",
-    bullets: ["React + TypeScript + Node", "تنسيق النماذج اللغوية", "مسارات بيانات منظّمة"],
-    accent: "violet",
-    span: "md:col-span-2",
+    summary:
+      "تطوير تطبيقات ومنتجات رقمية مدعومة بالنماذج اللغوية ومتعددة الوسائط باستخدام React و TypeScript و Python وواجهات API الحديثة.",
+    bullets: ["مسارات النماذج اللغوية والبصرية", "React و TypeScript و Python", "بنية جاهزة للإنتاج"],
+    ctaLabel: "ناقش حلاً بالذكاء الاصطناعي",
+    contactSubject: "استفسار حول حلول الذكاء الاصطناعي التوليدي",
+    accent: "accent",
     status: "published",
   },
   {
-    id: "ai-agents",
-    title: "وكلاء الذكاء الاصطناعي",
+    id: "ai-agents-automation",
+    title: "وكلاء الذكاء الاصطناعي والأتمتة",
     icon: "bot",
-    summary: "بناء وكلاء سير عمل باستخدام Gemini و GPT و Claude و LangChain.",
-    bullets: ["استدلال متعدد الخطوات", "تكامل مع الأدوات", "ضوابط وتحقق"],
-    accent: "cyan",
-    status: "published",
-  },
-  {
-    id: "ai-video",
-    title: "إنتاج الفيديو بالذكاء الاصطناعي",
-    icon: "video",
-    summary: "إعلانات وعروض منتجات ومواد مرئية منتجة بأدوات الذكاء الاصطناعي التوليدي.",
-    bullets: ["Runway • Kling • Flux", "بناء القصة البصرية", "المونتاج والإخراج"],
-    accent: "violet",
-    status: "published",
-  },
-  {
-    id: "creative-ai",
-    title: "التصميم الإبداعي بالذكاء الاصطناعي",
-    icon: "palette",
-    summary: "استكشاف الهويات البصرية وتصور المنتجات والأنظمة الإبداعية للحملات.",
-    bullets: ["Midjourney • ComfyUI", "أنظمة الحملات", "التوجيه البصري"],
-    accent: "cyan",
-    span: "md:col-span-2",
+    summary:
+      "بناء وكلاء أذكياء متعددي الخطوات وأتمتة سير العمل لربط أدوات الأعمال وأنظمة إدارة العملاء والتجارة الإلكترونية.",
+    bullets: ["وكلاء متصلون بالأدوات", "Make و n8n وواجهات مخصصة", "ضوابط ومراجعة بشرية"],
+    ctaLabel: "أتمت عملياتك الآن",
+    contactSubject: "استفسار حول وكلاء الذكاء الاصطناعي والأتمتة",
+    accent: "primary",
     status: "published",
   },
   {
     id: "prompt-engineering",
     title: "هندسة الأوامر",
     icon: "message-square-code",
-    summary: "تصميم أوامر منظّمة ومكتبات قابلة لإعادة الاستخدام وتقييم متسق للمخرجات.",
-    bullets: ["مكتبات أوامر", "مخرجات مهيكلة", "توجيه النماذج"],
-    accent: "violet",
+    summary:
+      "تصميم أنظمة أوامر مهيكلة ومكتبات قابلة لإعادة الاستخدام ومخرجات مضبوطة بمخططات واضحة وتقييم متسق.",
+    bullets: ["مكتبات وأدلة الأوامر", "مخرجات JSON موثوقة", "توجيه متعدد النماذج"],
+    ctaLabel: "طوّر أنظمة الأوامر",
+    contactSubject: "استفسار حول هندسة الأوامر",
+    accent: "accent",
     status: "published",
   },
   {
-    id: "automation-systems",
-    title: "أنظمة الأتمتة",
+    id: "ai-content-creation",
+    title: "صناعة المحتوى بالذكاء الاصطناعي",
+    icon: "video",
+    summary:
+      "إنتاج صور تجارية وعروض منتجات وحملات إعلانية وفيديوهات توليدية متسقة مع هوية العلامة التجارية.",
+    bullets: ["مرئيات الحملات بالذكاء الاصطناعي", "مسارات Runway و Kling و Flux", "الإخراج والمونتاج"],
+    ctaLabel: "خطّط لإنتاج المحتوى",
+    contactSubject: "استفسار حول صناعة المحتوى بالذكاء الاصطناعي",
+    accent: "primary",
+    status: "published",
+  },
+  {
+    id: "creative-technology",
+    title: "التقنية الإبداعية",
+    icon: "palette",
+    summary:
+      "الجمع بين أنظمة التصميم والويب التفاعلي وأدوات التوليد البصري لتقديم سرد بصري وتجارب رقمية متميزة.",
+    bullets: ["التوجيه البصري والهوية", "منصات العلامات التفاعلية", "أنظمة التصميم التوليدي"],
+    ctaLabel: "استكشف التقنية الإبداعية",
+    contactSubject: "استفسار حول التقنية الإبداعية",
+    accent: "accent",
+    status: "published",
+  },
+  {
+    id: "digital-business-innovation",
+    title: "الابتكار التجاري الرقمي",
     icon: "workflow",
-    summary: "أتمتة العمليات التجارية والتجارة الإلكترونية والتسويق وإنتاج المحتوى.",
-    bullets: ["Zapier • Make • n8n", "ربط واجهات API", "رفع الكفاءة التشغيلية"],
-    accent: "cyan",
+    summary:
+      "تحول رقمي بقيادة عملية يجمع تشغيل التجارة الإلكترونية وأنظمة التسويق والبنية التقنية والتحديث بالذكاء الاصطناعي.",
+    bullets: ["التجارة الإلكترونية والقنوات الرقمية", "تحديث العمليات التشغيلية", "تنفيذ متكامل"],
+    ctaLabel: "ابدأ التحول الرقمي",
+    contactSubject: "استفسار حول الابتكار التجاري الرقمي",
+    accent: "primary",
     status: "published",
   },
 ];
 
 export const arCreativeGallery: CreativeGalleryItem[] = [
-  { slug: "rentalmarks", title: "RentalMarks", category: "الذكاء الاصطناعي الإبداعي", summary: "هوية بصرية وحملة إطلاق (بانتظار الأعمال الأصلية ورابط مشروع Behance).", tools: ["Midjourney", "Illustrator"], status: "draft" },
-  { slug: "forex-shark", title: "Forex Shark", category: "الذكاء الاصطناعي الإبداعي", summary: "نظام هوية مالية (بانتظار الأعمال الأصلية ورابط مشروع Behance).", tools: ["Flux", "After Effects"], status: "draft" },
-  { slug: "ad-master", title: "Ad-Master", category: "الذكاء الاصطناعي الإبداعي", summary: "إبداعات إعلانية مدعومة بالذكاء الاصطناعي (بانتظار الأعمال الأصلية والرابط المباشر).", tools: ["Midjourney", "CapCut"], status: "draft" },
-  { slug: "al-rayan", title: "Al-Rayan", category: "الذكاء الاصطناعي الإبداعي", summary: "هوية مستوحاة من التراث (بانتظار الأعمال الأصلية والرابط المباشر).", tools: ["Midjourney", "Illustrator"], status: "draft" },
-  { slug: "relax", title: "Relax", category: "الذكاء الاصطناعي الإبداعي", summary: "مرئيات لعلامة عناية ورفاهية (بانتظار الأعمال الأصلية والرابط المباشر).", tools: ["Flux", "Photoshop"], status: "draft" },
-  { slug: "al-qadi", title: "Al-Qadi", category: "الذكاء الاصطناعي الإبداعي", summary: "حملة تحريرية بصرية (بانتظار الأعمال الأصلية والرابط المباشر).", tools: ["Midjourney", "InDesign"], status: "draft" },
-  { slug: "hearty", title: "Hearty", category: "الذكاء الاصطناعي الإبداعي", summary: "إطلاق علامة أسلوب حياة (بانتظار الأعمال الأصلية والرابط المباشر).", tools: ["Midjourney", "Figma"], status: "draft" },
-  { slug: "panda-beauty", title: "Panda Beauty", category: "الذكاء الاصطناعي الإبداعي", summary: "حملة تصور منتجات تجميل (بانتظار الأعمال الأصلية والرابط المباشر).", tools: ["Flux", "Kling"], status: "draft" },
+  {
+    slug: "rentalmarks",
+    title: "RentalMarks",
+    category: "generative-design",
+    summary: "هوية بصرية وحملة إطلاق (بانتظار الأعمال الأصلية ورابط مشروع Behance).",
+    tools: ["Midjourney", "Illustrator"],
+    status: "draft",
+  },
+  {
+    slug: "forex-shark",
+    title: "Forex Shark",
+    category: "generative-design",
+    summary: "نظام هوية مالية (بانتظار الأعمال الأصلية ورابط مشروع Behance).",
+    tools: ["Flux", "After Effects"],
+    status: "draft",
+  },
+  {
+    slug: "ad-master",
+    title: "Ad-Master",
+    category: "ai-advertising",
+    summary: "إبداعات إعلانية مدعومة بالذكاء الاصطناعي (بانتظار الأعمال الأصلية والرابط المباشر).",
+    tools: ["Midjourney", "CapCut"],
+    status: "draft",
+  },
+  {
+    slug: "al-rayan",
+    title: "Al-Rayan",
+    category: "creative-compositions",
+    summary: "هوية مستوحاة من التراث (بانتظار الأعمال الأصلية والرابط المباشر).",
+    tools: ["Midjourney", "Illustrator"],
+    status: "draft",
+  },
+  {
+    slug: "relax",
+    title: "Relax",
+    category: "ai-images",
+    summary: "مرئيات لعلامة عناية ورفاهية (بانتظار الأعمال الأصلية والرابط المباشر).",
+    tools: ["Flux", "Photoshop"],
+    status: "draft",
+  },
+  {
+    slug: "al-qadi",
+    title: "Al-Qadi",
+    category: "creative-compositions",
+    summary: "حملة تحريرية بصرية (بانتظار الأعمال الأصلية والرابط المباشر).",
+    tools: ["Midjourney", "InDesign"],
+    status: "draft",
+  },
+  {
+    slug: "hearty",
+    title: "Hearty",
+    category: "ai-advertising",
+    summary: "إطلاق علامة أسلوب حياة (بانتظار الأعمال الأصلية والرابط المباشر).",
+    tools: ["Midjourney", "Figma"],
+    status: "draft",
+  },
+  {
+    slug: "panda-beauty",
+    title: "Panda Beauty",
+    category: "ai-video",
+    summary: "حملة تصور منتجات تجميل (بانتظار الأعمال الأصلية والرابط المباشر).",
+    tools: ["Flux", "Kling"],
+    status: "draft",
+  },
 ];
 
 export const arVideos: VideoRecord[] = [
@@ -148,7 +232,7 @@ export const arSocials: SocialProfile[] = [
 export const arNavigation: NavigationItem[] = [
   { key: "home", label: "الرئيسية", path: "/" },
   { key: "projects", label: "المشاريع", path: "/projects" },
-  { key: "creative", label: "الأعمال الإبداعية", path: "/creative" },
+  { key: "creative", label: "المختبر الإبداعي", path: "/creative" },
   { key: "about", label: "نبذة عني", path: "/about" },
   { key: "contact", label: "تواصل", path: "/contact" },
 ];
@@ -177,39 +261,39 @@ export const arWorkflows: WorkflowContent = {
 
 export const arSeo: Record<RouteKey, SeoMeta> = {
   home: {
-    title: "محمود علي — مهندس ذكاء اصطناعي توليدي وتقني إبداعي",
+    title: "محمود علي — المؤسس والرئيس التنفيذي لـ Mobile Magic | خبير استراتيجيات الذكاء الاصطناعي وتقني إبداعي",
     description:
-      "الموقع الشخصي ثنائي اللغة لمحمود علي: تطبيقات الذكاء الاصطناعي، الوكلاء الذكيون، أتمتة الأعمال، والإنتاج الإبداعي.",
+      "المنصة الشخصية ثنائية اللغة لمحمود علي: المؤسس والرئيس التنفيذي لـ Mobile Magic، وخبير استراتيجيات الذكاء الاصطناعي، وتقني إبداعي، وقائد الابتكار الرقمي في القاهرة، مصر.",
     ogType: "website",
   },
   projects: {
     title: "المشاريع ودراسات الحالة — محمود علي",
     description:
-      "تطبيقات ذكاء اصطناعي ووكلاء ذكيون ودراسات حالة هندسية موثّقة لمحمود علي.",
+      "تطبيقات الذكاء الاصطناعي الموثّقة، والوكلاء الأذكياء، ودراسات حالة التحول الرقمي لمحمود علي.",
     ogType: "website",
   },
   projectDetail: {
     title: "دراسة حالة — محمود علي",
     description:
-      "البنية التقنية وخطوات التنفيذ والنتائج الموثّقة لمشروع مختار لمحمود علي.",
+      "البنية التقنية ومسار التنفيذ والنتائج الموثّقة لمشروع مختار لمحمود علي.",
     ogType: "article",
   },
   creative: {
-    title: "الأعمال الإبداعية والمرئية — محمود علي",
+    title: "المختبر الإبداعي وإنتاج الذكاء الاصطناعي — محمود علي",
     description:
-      "أنظمة بصرية وحملات إبداعية ومحتوى YouTube مدعوم بالذكاء الاصطناعي لمحمود علي.",
+      "التوجيه البصري بالذكاء الاصطناعي، والإعلانات التوليدية، وأنظمة التصميم، وإنتاج الفيديو وتجارب التقنية الإبداعية لمحمود علي.",
     ogType: "website",
   },
   about: {
-    title: "نبذة عني — محمود علي",
+    title: "نبذة عن محمود علي — المؤسس والرئيس التنفيذي لـ Mobile Magic | خبير استراتيجيات الذكاء الاصطناعي",
     description:
-      "السيرة المهنية والركائز الهندسية والمهارات والشهادات الموثّقة لمحمود علي في القاهرة، مصر.",
+      "خلفية متعددة التخصصات تجمع إدارة الأعمال وريادة الأعمال والبنية التحتية لتقنية المعلومات وبرمجة Python والذكاء الاصطناعي التوليدي والتقنية الإبداعية.",
     ogType: "profile",
   },
   contact: {
-    title: "تواصل معي — محمود علي",
+    title: "تواصل مع محمود علي — استراتيجية الذكاء الاصطناعي والأتمتة والتقنية الإبداعية",
     description:
-      "تواصل مع محمود علي لمشاريع هندسة الذكاء الاصطناعي وأتمتة الأعمال والتقنية الإبداعية.",
+      "ابدأ محادثة مع محمود علي حول استراتيجية الذكاء الاصطناعي، أو حلول الذكاء الاصطناعي التوليدي، أو وكلاء الأتمتة، أو التقنية الإبداعية، أو الابتكار التجاري الرقمي.",
     ogType: "website",
   },
   notFound: {

@@ -64,7 +64,7 @@ export function HomePage() {
                       to={localizedPath("/projects")}
                       className="group inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3.5 font-heading text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-white shadow-[0_0_30px_hsl(0_0%_100%/0.1)]"
                     >
-                      <span>{t.common.viewProjects}</span>
+                      <span>{t.common.exploreMyWork}</span>
                       <ArrowRight
                         className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
                         aria-hidden="true"
@@ -84,7 +84,7 @@ export function HomePage() {
                       className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-6 py-3.5 font-heading text-sm font-semibold text-primary-foreground shadow-glow transition hover:opacity-90"
                     >
                       <Sparkles className="h-4 w-4" aria-hidden="true" />
-                      <span>{t.common.hireMe}</span>
+                      <span>{t.common.contactMe}</span>
                     </Link>
                   </div>
                 </div>
@@ -164,7 +164,7 @@ export function HomePage() {
             to={localizedPath("/projects")}
             className="inline-flex items-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-foreground hover:bg-white/[0.06] md:self-auto"
           >
-            <span>{t.common.viewProjects}</span>
+            <span>{t.common.exploreMyWork}</span>
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
@@ -198,10 +198,10 @@ export function HomePage() {
         <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           {services.map((service, i) => {
             const Icon = getServiceIcon(service.icon);
-            const accent = service.accent === "violet" ? "text-primary" : "text-accent";
-            const accentBg = service.accent === "violet" ? "bg-primary/10" : "bg-accent/10";
+            const accent = service.accent === "primary" ? "text-primary" : "text-accent";
+            const accentBg = service.accent === "primary" ? "bg-primary/10" : "bg-accent/10";
             return (
-              <Reveal key={service.id} delay={i * 60} className={service.span}>
+              <Reveal key={service.id} delay={i * 60}>
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/5 bg-surface p-7 text-start transition-all duration-500 hover:-translate-y-1 hover:border-primary/30">
                   <div className={`mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl ${accentBg}`}>
                     <Icon className={`h-5 w-5 ${accent}`} aria-hidden="true" />
@@ -213,7 +213,7 @@ export function HomePage() {
                       <li key={bullet} className="flex items-center gap-2 text-xs text-muted-foreground">
                         <span
                           className={`h-1 w-1 shrink-0 rounded-full ${
-                            service.accent === "violet" ? "bg-primary" : "bg-accent"
+                            service.accent === "primary" ? "bg-primary" : "bg-accent"
                           }`}
                         />
                         <span>{bullet}</span>

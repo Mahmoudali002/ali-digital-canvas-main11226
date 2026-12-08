@@ -42,16 +42,26 @@ describe("Content schemas, publication-state filtering, and validation rules", (
     assert.equal(enMobileMagic.status, "draft");
     assert.equal(arMobileMagic.status, "draft");
     assert.deepEqual(enMobileMagic.results, []);
-    assert.deepEqual(enMobileMagic.ecommerceDetails?.verifiedBusinessResults, []);
-    assert.deepEqual(arMobileMagic.ecommerceDetails?.verifiedBusinessResults, []);
-    assert.ok(enMobileMagic.ecommerceDetails?.businessBackground);
-    assert.ok(enMobileMagic.ecommerceDetails?.ecommercePresence);
-    assert.ok(enMobileMagic.ecommerceDetails?.digitalMarketingStrategy);
-    assert.ok(enMobileMagic.ecommerceDetails?.aiContentCreation);
-    assert.ok(enMobileMagic.ecommerceDetails?.automationWorkflows);
-    assert.ok(enMobileMagic.ecommerceDetails?.productPresentation);
-    assert.ok(enMobileMagic.ecommerceDetails?.websiteDevelopment);
-    assert.ok(enMobileMagic.ecommerceDetails?.operationalImprovements);
+    assert.deepEqual(enMobileMagic.ecommerceDetails?.verifiedOutcomes, []);
+    assert.deepEqual(arMobileMagic.ecommerceDetails?.verifiedOutcomes, []);
+    assert.ok(enMobileMagic.ecommerceDetails?.businessOverview);
+    assert.ok(enMobileMagic.ecommerceDetails?.brandIdentity);
+    assert.ok(enMobileMagic.ecommerceDetails?.websiteAndEcommerce);
+    assert.ok(enMobileMagic.ecommerceDetails?.digitalMarketing);
+    assert.ok(enMobileMagic.ecommerceDetails?.aiContentProduction);
+    assert.ok(enMobileMagic.ecommerceDetails?.automation);
+    assert.ok(enMobileMagic.ecommerceDetails?.technicalImplementation);
+  });
+
+  it("publishes all 7 core executive services with CTAs across EN and AR", () => {
+    const enServices = defaultContentRepository.getPublishedServices("en");
+    const arServices = defaultContentRepository.getPublishedServices("ar");
+    assert.equal(enServices.length, 7);
+    assert.equal(arServices.length, 7);
+    for (const service of [...enServices, ...arServices]) {
+      assert.ok(service.ctaLabel.trim().length > 0);
+      assert.ok(service.contactSubject.trim().length > 0);
+    }
   });
 
   it("rejects incomplete or placeholder-backed records if marked published", () => {

@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Bot,
+  Compass,
   Github,
   Instagram,
   Linkedin,
@@ -15,11 +16,12 @@ import {
 import type { ServiceIconId, SocialIconId } from "@/content/types";
 
 const SERVICE_ICONS: Record<ServiceIconId, LucideIcon> = {
+  compass: Compass,
   sparkles: Sparkles,
   bot: Bot,
+  "message-square-code": MessageSquareCode,
   video: Video,
   palette: Palette,
-  "message-square-code": MessageSquareCode,
   workflow: Workflow,
 };
 
