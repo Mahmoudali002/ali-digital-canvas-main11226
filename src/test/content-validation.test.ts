@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { arContent } from "@/content/ar";
+import { defaultContentRepository } from "@/content/default-repository";
+import { enContent } from "@/content/en";
+import type { CaseStudyRecord, CertificationRecord, ProjectRecord } from "@/content/types";
+import {
+  validateContentBundle,
+  validateCrossLocaleParity,
+  validatePublishedCaseStudy,
+  validatePublishedCertification,
+  validatePublishedProject,
+} from "@/content/validators";
+
+describe("Content schemas, publication-state filtering, and validation rules", () => {
+  it("validates production EN and AR content bundles with zero errors and full parity", () => {
+    const enResult = validateContentBundle(enContent);
+    const arResult = validateContentBundle(arContent);
+    const parity = validateCrossLocaleParity(enContent, arContent);
+
+    assert.equal(enResult.valid, true, JSON.stringify(enResult.issues));
+    assert.equal(arResult.valid, true, JSON.stringify(arResult.issues));
+    assert.equal(parity.valid, true, JSON.stringify(parity.issues));
+  });
+
+  it("hides all unverified projects, drafts, certifications, creative items, and Mobile Magic draft from public queries", () => {
+    assert.equal(defaultContentRepository.getPublishedProjects("en").length, 0);
+    assert.equal(defaultContentRepository.getPublishedProjects("ar").length, 0);
+    assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("en", "mobile-magic"), null);
+    assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("ar", "mobile-magic"), null);
+    assert.equal(defaultContentRepository.getPublishedCertifications("en").length, 0);
+    assert.equal(defaultContentRepository.getPublishedCreativeItems("en").length, 0);
+    assert.equal(defaultContentRepository.getPublishedTestimonials("en").length, 0);
+  });
+
+  it("maintains the dedicated Mobile Magic case study in draft state with zero invented results", () => {
+    const enMobileMagic = enContent.caseStudies.find((c) => c.slug === "mobile-magic");
+    const arMobileMagic = arContent.caseStudies.find((c) => c.slug === "mobile-magic");
+
+    assert.ok(enMobileMagic);
+    assert.ok(arMobileMagic);
+    assert.equal(enMobileMagic.status, "draft");
+    assert.equal(arMobileMagic.status, "draft");
+    assert.deepEqual(enMobileMagic.results, []);
+    assert.deepEqual(enMobileMagic.ecommerceDetails?.verifiedBusinessResults, []);
+    assert.deepEqual(arMobileMagic.ecommerceDetails?.verifiedBusinessResults, []);
+    assert.ok(enMobileMagic.ecommerceDetails?.businessBackground);
+    assert.ok(enMobileMagic.ecommerceDetails?.ecommercePresence);
+    assert.ok(enMobileMagic.ecommerceDetails?.digitalMarketingStrategy);
+    assert.ok(enMobileMagic.ecommerceDetails?.aiContentCreation);
+    assert.ok(enMobileMagic.ecommerceDetails?.automationWorkflows);
+    assert.ok(enMobileMagic.ecommerceDetails?.productPresentation);
+    assert.ok(enMobileMagic.ecommerceDetails?.websiteDevelopment);
+    assert.ok(enMobileMagic.ecommerceDetails?.operationalImprovements);
+  });
+
+  it("rejects incomplete or placeholder-backed records if marked published", () => {
+    const badProject: ProjectRecord = {
+      slug: "bad-project",
+      title: "Bad Project",
+      summary: "Too short",
+      category: "ai-applications",
+      status: "published",
+      featured: true,
+      stack: [],
+      coverImage: {
+        src: "https://images.unsplash.com/photo-123",
+        alt: "",
+      },
+      links: {
+        liveDemo: "#",
+        repository: "https://github.com/mahmoudali002",
+        behance: "https://www.behance.net/mahmoudali002",
+      },
+    };
+
+    const projectIssues = validatePublishedProject(badProject);
+    const codes = new Set(projectIssues.map((i) => i.code));
+    assert.ok(codes.has("INCOMPLETE_SUMMARY"));
+    assert.ok(codes.has("MISSING_STACK"));
+    assert.ok(codes.has("MISSING_VERIFIED_COVER"));
+    assert.ok(codes.has("INVALID_DEMO_URL"));
+    assert.ok(codes.has("GENERIC_PROFILE_LINK"));
+
+    const badCaseStudy: CaseStudyRecord = {
+      slug: "incomplete-cs",
+      title: "Incomplete Case Study",
+      shortSummary: "Short",
+      category: "ai-agents",
+      status: "published",
+      toolsAndTechnologies: [],
+    };
+    const csCodes = new Set(validatePublishedCaseStudy(badCaseStudy).map((i) => i.code));
+    assert.ok(csCodes.has("INCOMPLETE_SUMMARY"));
+    assert.ok(csCodes.has("INCOMPLETE_CASE_STUDY"));
+    assert.ok(csCodes.has("MISSING_TOOLS"));
+
+    const badCert: CertificationRecord = {
+      id: "unverified-cert",
+      title: "Some Cert",
+      organization: "Org",
+      year: "2024",
+      status: "published",
+    };
+    assert.equal(validatePublishedCertification(badCert)[0]?.code, "MISSING_VERIFICATION_URL");
+  });
+});

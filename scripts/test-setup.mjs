@@ -38,6 +38,8 @@ defineGlobal("DocumentFragment", window.DocumentFragment);
 defineGlobal("getComputedStyle", window.getComputedStyle.bind(window));
 defineGlobal("requestAnimationFrame", (cb) => setTimeout(() => cb(Date.now()), 16));
 defineGlobal("cancelAnimationFrame", (id) => clearTimeout(id));
+window.scrollTo = () => {};
+defineGlobal("scrollTo", () => {});
 
 const defaultMatchMedia = (query) => ({
   matches: false,
