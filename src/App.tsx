@@ -1,3 +1,4 @@
+import { BASE_PATH } from "@/lib/asset-url";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -60,7 +61,7 @@ const App = () => (
     <ThemeProvider>
       <ContentProvider>
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter basename={BASE_PATH || undefined}>
           <AppRoutes />
         </BrowserRouter>
       </ContentProvider>

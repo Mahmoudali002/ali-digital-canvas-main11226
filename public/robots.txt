@@ -1,6 +1,3 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-
-# Update with final canonical domain URL prior to production deployment (Phase 4).
-Sitemap: /sitemap.xml

@@ -1,7 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const rawOrigin = (process.env.SITE_URL || "https://example.com").trim().replace(/\/+$/, "");
+if (!process.env.SITE_URL) {
+  console.log("SITE_URL not set: leaving public/sitemap.xml and public/robots.txt unchanged.");
+  process.exit(0);
+}
+const rawOrigin = process.env.SITE_URL.trim().replace(/\/+$/, "");
 const publicRoutes = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/projects", changefreq: "weekly", priority: "0.9" },
@@ -52,3 +56,9 @@ const xml = [
 const target = path.join(process.cwd(), "public", "sitemap.xml");
 fs.writeFileSync(target, xml, "utf8");
 console.log(`Generated ${target} for origin ${rawOrigin}`);
+
+fs.writeFileSync(
+  path.join(process.cwd(), "public", "robots.txt"),
+  `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${rawOrigin}/sitemap.xml\n`,
+  "utf8",
+);

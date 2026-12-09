@@ -1,3 +1,4 @@
+import { BASE_PATH } from "@/lib/asset-url";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import type { CaseStudyRecord, RouteKey } from "@/content/types";
@@ -77,12 +78,13 @@ export function SeoHead({
       typeof window !== "undefined" && window.location.origin && window.location.origin !== "null"
         ? window.location.origin
         : "";
+    const siteBase = `${origin}${BASE_PATH}`;
     const enPath = swapLocaleInPath(location.pathname, "en");
     const arPath = swapLocaleInPath(location.pathname, "ar");
     const canonicalPath = locale === "ar" ? arPath : enPath;
-    const canonicalUrl = `${origin}${canonicalPath}`;
+    const canonicalUrl = `${siteBase}${canonicalPath}`;
     const ogImagePath = locale === "ar" ? "/og/og-ar.png" : "/og/og-en.png";
-    const ogImageUrl = `${origin}${ogImagePath}`;
+    const ogImageUrl = `${siteBase}${ogImagePath}`;
 
     document.title = title;
     upsertMeta("name", "description", description);
@@ -104,9 +106,9 @@ export function SeoHead({
     upsertMeta("name", "twitter:image", ogImageUrl);
 
     upsertLink("canonical", canonicalUrl);
-    upsertLink("alternate", `${origin}${enPath}`, "en");
-    upsertLink("alternate", `${origin}${arPath}`, "ar");
-    upsertLink("alternate", `${origin}${enPath}`, "x-default");
+    upsertLink("alternate", `${siteBase}${enPath}`, "en");
+    upsertLink("alternate", `${siteBase}${arPath}`, "ar");
+    upsertLink("alternate", `${siteBase}${enPath}`, "x-default");
 
     // Verified Schema.org JSON-LD (zero fabricated awards, ratings, or unverified credentials)
     const sameAs = socials

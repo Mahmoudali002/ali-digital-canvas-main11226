@@ -46,7 +46,6 @@ export function HomePage() {
   const skills = repo.getPublishedSkills(locale);
   const experience = repo.getPublishedExperience(locale);
   const certifications = repo.getPublishedCertifications(locale);
-  const workflows = repo.getWorkflows(locale);
   const videos = repo.getPublishedVideos(locale);
   const socials = repo.getSocials(locale);
   const githubProfile = socials.find((s) => s.id === "github");
@@ -259,9 +258,6 @@ export function HomePage() {
           {services.map((service, i) => {
             const Icon = getServiceIcon(service.icon);
             const isPrimary = service.accent === "primary";
-            const contactHref = `${localizedPath("/contact")}?subject=${encodeURIComponent(
-              service.contactSubject,
-            )}`;
 
             return (
               <Reveal
@@ -287,32 +283,6 @@ export function HomePage() {
                     {service.summary}
                   </p>
 
-                  <ul className="mt-5 space-y-2">
-                    {service.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-center gap-2 text-xs font-medium text-muted-foreground"
-                      >
-                        <span
-                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                            isPrimary ? "bg-primary" : "bg-accent"
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto border-t border-border pt-4">
-                    <Link
-                      to={contactHref}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition hover:underline"
-                    >
-                      <span>{service.ctaLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
-                    </Link>
-                  </div>
                 </article>
               </Reveal>
             );
@@ -486,16 +456,7 @@ export function HomePage() {
               </article>
             ))}
           </div>
-        ) : (
-          <div className="executive-card mt-6 rounded-2xl p-6 text-start md:p-8">
-            <h3 className="font-heading text-base font-semibold text-foreground">
-              {t.creative.emptyStateTitle}
-            </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              {t.creative.emptyStateBody}
-            </p>
-          </div>
-        )}
+        ) : null}
       </section>
 
       {/* 3.6 Experience, Skills & Certifications */}
@@ -543,7 +504,9 @@ export function HomePage() {
           ))}
         </div>
 
+        {(experience.length > 0 || certifications.length > 0) && (
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {experience.length > 0 && (
           <div className="executive-card rounded-2xl p-6 text-start">
             <h3 className="font-heading text-base font-semibold text-foreground">
               {t.about.experienceTitle}
@@ -565,7 +528,9 @@ export function HomePage() {
               </p>
             )}
           </div>
+          )}
 
+          {certifications.length > 0 && (
           <div className="executive-card rounded-2xl p-6 text-start">
             <h3 className="font-heading text-base font-semibold text-foreground">
               {t.about.certificationsTitle}
@@ -603,66 +568,9 @@ export function HomePage() {
               </p>
             )}
           </div>
+          )}
         </div>
-      </section>
-
-      {/* Execution Workflows */}
-      <section id="workflow" className="container-custom section-padding border-t border-border/70">
-        <SectionHeader
-          eyebrow={t.home.workflowEyebrow}
-          title={t.home.workflowTitle}
-          description={t.home.workflowDescription}
-        />
-
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="executive-card rounded-2xl p-6 text-start md:p-8">
-            <div className="mb-6 flex items-center gap-3">
-              <div className="h-1 w-8 rounded-full bg-primary" />
-              <h3 className="font-heading text-lg font-semibold text-foreground">
-                {t.home.aiWorkflowTitle}
-              </h3>
-            </div>
-            <ol className="relative space-y-2.5">
-              {workflows.aiWorkflow.map((step, idx) => (
-                <Reveal
-                  as="li"
-                  key={step}
-                  delay={idx * 40}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-surface-elevated/70 p-3.5"
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/12 font-heading text-xs font-bold text-primary">
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <div className="font-heading text-sm font-semibold text-foreground">{step}</div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-
-          <div className="executive-card rounded-2xl p-6 text-start md:p-8">
-            <div className="mb-6 flex items-center gap-3">
-              <div className="h-1 w-8 rounded-full bg-accent" />
-              <h3 className="font-heading text-lg font-semibold text-foreground">
-                {t.home.creativePipelineTitle}
-              </h3>
-            </div>
-            <ol className="relative space-y-2.5">
-              {workflows.creativePipeline.map((step, idx) => (
-                <Reveal
-                  as="li"
-                  key={step}
-                  delay={idx * 40}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-surface-elevated/70 p-3.5"
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 font-heading text-xs font-bold text-accent">
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <div className="font-heading text-sm font-semibold text-foreground">{step}</div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </div>
+        )}
       </section>
 
       {/* Verified YouTube Sessions & Media */}
@@ -735,7 +643,10 @@ export function HomePage() {
                     </span>
                   </a>
                   <a
-                    href={`tel:${profile.phone}`}
+                    href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
                     className="flex items-center gap-3 text-foreground transition hover:text-primary"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />

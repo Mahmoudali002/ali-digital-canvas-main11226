@@ -74,8 +74,11 @@ describe("Contact form UI & server-backed POST /api/contact handler", () => {
       </ContentProvider>,
     );
 
-    const subjectInput = (await screen.findByLabelText(/Subject/i)) as HTMLInputElement;
-    assert.equal(subjectInput.value, "AI Strategy Inquiry");
+    // The form is switched off on static hosting: WhatsApp and email are shown instead.
+    await screen.findByRole("heading", { level: 1 });
+    assert.equal(screen.queryByLabelText(/Subject/i), null);
+    assert.ok(document.querySelector('a[href="https://wa.me/201064010060"]'));
+    assert.ok(document.querySelector('a[href^="mailto:"]'));
     unmount();
 
     const captured: ContactSubmissionInput[] = [];

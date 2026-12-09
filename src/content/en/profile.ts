@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import type { ProfileContent } from "../types";
 
 export const enProfile: ProfileContent = {
@@ -19,8 +20,8 @@ export const enProfile: ProfileContent = {
   phone: "+201064010060",
   cvUrl: "https://drive.google.com/file/d/1lWuOhNXDV5fWC67D9L5D_qc1VIBj8qBC/view?usp=sharing",
   portrait: {
-    src: "/images/portrait/mahmoud-about.jpg",
-    srcSetWebp: "/images/portrait/mahmoud-about-480.webp 480w, /images/portrait/mahmoud-about-896.webp 896w",
+    src: assetUrl("/images/portrait/mahmoud-about.jpg"),
+    srcSetWebp: `${assetUrl("/images/portrait/mahmoud-about-480.webp")} 480w, ${assetUrl("/images/portrait/mahmoud-about-896.webp")} 896w`,
     alt: "Portrait of Mahmoud Ali",
     width: 896,
     height: 1200,

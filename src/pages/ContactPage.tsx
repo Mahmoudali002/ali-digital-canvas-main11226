@@ -7,6 +7,9 @@ import SectionHeader from "@/components/portfolio/SectionHeader";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
 
+/** The contact form needs a server function; keep it off on static hosting. */
+const SHOW_CONTACT_FORM = false;
+
 export function ContactPage() {
   const { locale, t } = useLocale();
   const repo = useContentRepository();
@@ -18,7 +21,7 @@ export function ContactPage() {
 
   const channels = [
     { icon: Mail, label: t.contact.emailLabel, value: profile.email, href: `mailto:${profile.email}` },
-    { icon: Phone, label: t.contact.phoneLabel, value: profile.phone, href: `tel:${profile.phone}` },
+    { icon: Phone, label: "WhatsApp", value: profile.phone, href: `https://wa.me/${profile.phone.replace(/\D/g, "")}` },
     { icon: MapPin, label: t.contact.locationLabel, value: profile.location },
   ];
 
@@ -43,7 +46,28 @@ export function ContactPage() {
               </span>
             </div>
 
-            <ContactForm initialSubject={initialSubject} />
+            {SHOW_CONTACT_FORM ? (
+              <ContactForm initialSubject={initialSubject} />
+            ) : (
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface-elevated px-5 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>{profile.email}</span>
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="space-y-4 lg:col-span-5">

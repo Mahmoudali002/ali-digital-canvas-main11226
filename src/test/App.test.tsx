@@ -89,17 +89,14 @@ describe("App smoke, functional, and accessibility tests", () => {
     assert.equal(screen.queryByRole("dialog"), null);
   });
 
-  it("renders valid ordered list semantics in Workflow and avoids target=_blank on mailto in Footer", async () => {
+  it("has no workflow section, shows WhatsApp link, and avoids target=_blank on mailto in Footer", async () => {
     render(<App />);
     await screen.findByRole("heading", { level: 1, name: /Mahmoud Ali/i });
 
-    const orderedLists = document.querySelectorAll("#workflow ol");
-    assert.equal(orderedLists.length, 2);
-    orderedLists.forEach((ol) => {
-      Array.from(ol.children).forEach((child) => {
-        assert.equal(child.tagName, "LI");
-      });
-    });
+    assert.equal(document.querySelectorAll("#workflow").length, 0);
+    const wa = document.querySelector('a[href="https://wa.me/201064010060"]');
+    assert.ok(wa, "phone number is a WhatsApp link, not a tel: link");
+    assert.equal(document.querySelectorAll('a[href^="tel:"]').length, 0);
 
     const footer = document.querySelector("footer");
     assert.ok(footer);

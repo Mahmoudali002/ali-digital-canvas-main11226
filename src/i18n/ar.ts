@@ -67,7 +67,7 @@ export const ar: TranslationDictionary = {
     contactTitleAccent: "نمو رقمي مدعوم بالذكاء الاصطناعي",
     contactTitleTrail: "؟",
     contactDescription:
-      "شاركني أهدافك ونطاق مشروعك مباشرة عبر نموذج التواصل أو من خلال القنوات الرسمية.",
+      "شاركني أهدافك ونطاق مشروعك مباشرة عبر واتساب أو البريد الإلكتروني.",
     contactCta: "تواصل معي",
   },
   projects: {

@@ -67,7 +67,7 @@ export const en: TranslationDictionary = {
     contactTitleAccent: "AI-driven growth",
     contactTitleTrail: "?",
     contactDescription:
-      "Share your goals, timeline, and scope directly via the inquiry form or reach out through official channels.",
+      "Share your goals, timeline, and scope directly on WhatsApp or by email.",
     contactCta: "Contact Me",
   },
   projects: {
