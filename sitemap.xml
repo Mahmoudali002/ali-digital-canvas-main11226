@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Bilingual public route sitemap for Mahmoud Ali Portfolio 2027.
+  Hosting provider and production domain remain intentionally open until Phase 4.
+  Before deployment, set SITE_URL and run: node scripts/generate-sitemap.mjs
+  Draft/unpublished routes (including /projects/mobile-magic) are strictly excluded.
+-->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/projects" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/projects" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/projects" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/projects" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/creative</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/creative" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/creative" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/creative" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/creative</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/creative" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/creative" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/creative" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/about" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/about" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/contact" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/contact" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
