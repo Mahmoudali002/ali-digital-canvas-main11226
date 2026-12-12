@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-
-Sitemap: https://mahmoudali002.github.io/ali-digital-canvas-main11226/sitemap.xml
