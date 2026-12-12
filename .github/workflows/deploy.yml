@@ -1,0 +1,69 @@
+name: Build and deploy the portfolio
+
+# Manual for now: run it from the Actions tab. It never runs on its own, so it
+# cannot replace the live site by accident. After the source branch is merged
+# into the default branch, add:
+#
+#   push:
+#     branches: [feat/phase3-visual-experience]
+#
+# to the `on:` block below.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-portfolio
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Guard - refuse to publish a source tree that is not the published site
+        run: |
+          node -e '
+            const fs = require("fs");
+            const src = fs.readFileSync("src/content/en/projects.ts", "utf8");
+            const published = (src.match(/"status"\s*:\s*"published"/g) || []).length;
+            if (published < 4) {
+              console.error("Only " + published + " published projects in the source. This is the old draft content; refusing to deploy.");
+              process.exit(1);
+            }
+            console.log("Guard passed: " + published + " published projects in the source.");
+          '
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        env:
+          VITE_BASE: /ali-digital-canvas-main11226/
+          SITE_URL: https://mahmoudali002.github.io/ali-digital-canvas-main11226
+        run: npm run build
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./dist
+          commit_message: "Deploy ${{ github.sha }}"
