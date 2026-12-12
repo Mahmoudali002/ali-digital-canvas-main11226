@@ -6,6 +6,7 @@ import {
   type CreativeCategoryId,
   type CreativeGalleryItem,
   type LocaleContentBundle,
+  type ProjectCategoryId,
   type ProjectRecord,
   type PublicationStatus,
   type TestimonialRecord,
@@ -160,19 +161,29 @@ export function validatePublishedProject(
     });
   }
 
-  if (!project.stack || project.stack.length === 0) {
+  // Marketing case studies carry no software stack; require one only where the
+  // work is a technical build.
+  const technicalCategories: ProjectCategoryId[] = ["ai-applications", "ai-agents", "creative-ai", "web-development"];
+  if (technicalCategories.includes(project.category) && (!project.stack || project.stack.length === 0)) {
     issues.push({
       path: `${basePath}.stack`,
       code: "MISSING_STACK",
-      message: "Published project requires at least one verified technology in stack.",
+      message: "Published technical project requires at least one verified technology in stack.",
     });
   }
 
-  if (!project.coverImage || !isValidLocalAssetPath(project.coverImage.src) || !project.coverImage.alt.trim()) {
+  // Evidence for a published card can be a verified cover image or an outbound
+  // link to the live work; a marketing case has no screenshot of ours to show.
+  const hasCover =
+    project.coverImage &&
+    isValidLocalAssetPath(project.coverImage.src) &&
+    Boolean(project.coverImage.alt.trim());
+  const hasExtraLinks = (project.extraLinks?.length ?? 0) > 0;
+  if (!hasCover && !hasExtraLinks) {
     issues.push({
       path: `${basePath}.coverImage`,
       code: "MISSING_VERIFIED_COVER",
-      message: "Published project requires a verified local coverImage with non-empty alt text.",
+      message: "Published project requires a verified local coverImage or an outbound link to the work.",
     });
   }
 

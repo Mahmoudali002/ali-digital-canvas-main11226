@@ -76,7 +76,9 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
               placeholder={copy.fullNamePlaceholder}
               autoComplete="name"
             />
-            {errors.fullName && <p className="mt-1 text-xs text-destructive">{errors.fullName}</p>}
+            {errors.fullName && (
+              <p className="mt-1 text-xs text-destructive">{copy.validation[errors.fullName]}</p>
+            )}
           </div>
           <div>
             <label htmlFor={`${formId}-email`} className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -92,7 +94,9 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
               autoComplete="email"
               dir="ltr"
             />
-            {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
+            {errors.email && (
+              <p className="mt-1 text-xs text-destructive">{copy.validation[errors.email]}</p>
+            )}
           </div>
         </div>
 
@@ -107,7 +111,9 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
             onChange={(e) => setSubject(e.target.value)}
             placeholder={copy.subjectPlaceholder}
           />
-          {errors.subject && <p className="mt-1 text-xs text-destructive">{errors.subject}</p>}
+          {errors.subject && (
+              <p className="mt-1 text-xs text-destructive">{copy.validation[errors.subject]}</p>
+            )}
         </div>
 
         <div>
@@ -122,7 +128,9 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
             onChange={(e) => setMessage(e.target.value)}
             placeholder={copy.messagePlaceholder}
           />
-          {errors.message && <p className="mt-1 text-xs text-destructive">{errors.message}</p>}
+          {errors.message && (
+              <p className="mt-1 text-xs text-destructive">{copy.validation[errors.message]}</p>
+            )}
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row">

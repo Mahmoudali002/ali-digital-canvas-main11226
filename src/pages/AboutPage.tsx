@@ -157,6 +157,16 @@ export function AboutPage() {
                   <span className="text-xs font-medium text-muted-foreground">{item.period}</span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+                {item.highlights.length > 0 && (
+                  <ul className="mt-3 list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-muted-foreground">
+                    {item.highlights.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                )}
+                {item.location && (
+                  <p className="mt-3 text-xs text-muted-foreground">{item.location}</p>
+                )}
               </article>
             ))}
           </div>

@@ -23,7 +23,6 @@ import SectionHeader from "@/components/portfolio/SectionHeader";
 import ProjectCard from "@/components/projects/ProjectCard";
 import {
   CREATIVE_CATEGORIES,
-  PROJECT_CATEGORIES,
   type ProjectCategoryId,
 } from "@/content/types";
 import { useContentRepository } from "@/content/use-content";
@@ -31,8 +30,6 @@ import { useLocale } from "@/i18n/use-locale";
 import { assetUrl } from "@/lib/asset-url";
 
 type ProjectFilter = "all" | ProjectCategoryId;
-
-const PROJECT_FILTERS: ProjectFilter[] = ["all", ...PROJECT_CATEGORIES];
 
 export function HomePage() {
   const { locale, t, localizedPath } = useLocale();
@@ -42,6 +39,13 @@ export function HomePage() {
   const profile = repo.getProfile(locale);
   const allPublishedProjects = repo.getPublishedProjects(locale, "all");
   const filteredProjects = repo.getPublishedProjects(locale, projectCategory).slice(0, 6);
+  const homeFilters: ProjectFilter[] = [
+    "all",
+    ...allPublishedProjects.reduce<ProjectCategoryId[]>((acc, project) => {
+      if (!acc.includes(project.category)) acc.push(project.category);
+      return acc;
+    }, []),
+  ];
   const services = repo.getPublishedServices(locale);
   const creativeItems = repo.getPublishedCreativeItems(locale).slice(0, 3);
   const skills = repo.getPublishedSkills(locale);
@@ -315,7 +319,7 @@ export function HomePage() {
           role="group"
           aria-label={t.projects.filterAria}
         >
-          {PROJECT_FILTERS.map((category) => (
+          {homeFilters.map((category) => (
             <button
               key={category}
               type="button"
@@ -560,7 +564,8 @@ export function HomePage() {
             <ul className="mt-4 space-y-2">
               {languages.map((entry) => (
                 <li key={entry.id} className="text-sm text-foreground">
-                  {entry.name} <span className="text-muted-foreground">{entry.level}</span>
+                  <span>{entry.name}</span>
+                  <span className="text-muted-foreground">{entry.level}</span>
                 </li>
               ))}
             </ul>
@@ -638,7 +643,8 @@ export function HomePage() {
 
               <h2 className="mt-5 font-heading text-3xl font-bold leading-tight text-foreground md:text-5xl">
                 {t.home.contactTitleLead}{" "}
-                <span className="text-gradient-primary">{t.home.contactTitleAccent}</span>{" "}
+                <span className="text-gradient-primary">{t.home.contactTitleAccent}</span>
+                {/^[?؟!]/.test(t.home.contactTitleTrail) ? "" : " "}
                 {t.home.contactTitleTrail}
               </h2>
 

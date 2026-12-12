@@ -1,4 +1,4 @@
-import { BASE_PATH } from "@/lib/asset-url";
+import { BASE_PATH, assetUrl } from "@/lib/asset-url";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import type { CaseStudyRecord, RouteKey } from "@/content/types";
@@ -130,7 +130,7 @@ export function SeoHead({
         addressLocality: "Cairo",
         addressCountry: "EG",
       },
-      image: `${origin}${profile.portrait.src}`,
+      image: `${origin}${assetUrl(profile.portrait.src)}`,
       sameAs,
     };
 
