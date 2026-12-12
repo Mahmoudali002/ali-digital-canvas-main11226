@@ -337,7 +337,7 @@ export function HomePage() {
         </div>
 
         {filteredProjects.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {filteredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
