@@ -10,82 +10,82 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
   <url>
-    <loc>https://example.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://example.com/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://example.com/en/projects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/projects" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/projects" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/projects" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/projects" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/projects" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://example.com/ar/projects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/projects" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/projects" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/projects" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/projects" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/projects" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/projects" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://example.com/en/creative</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/creative" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/creative" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/creative" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/creative</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/creative" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/creative" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/creative" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://example.com/ar/creative</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/creative" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/creative" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/creative" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/creative</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/creative" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/creative" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/creative" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://example.com/en/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/about" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/about" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/about" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://example.com/ar/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/about" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/about" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/about" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://example.com/en/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/contact" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/contact" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/contact" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://example.com/ar/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/contact" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/contact" />
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/en/contact" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

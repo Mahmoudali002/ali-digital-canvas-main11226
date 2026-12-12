@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Update with final canonical domain URL prior to production deployment (Phase 4).
-Sitemap: /sitemap.xml
+Sitemap: https://mahmoudali002.github.io/ali-digital-canvas-main11226/preview/sitemap.xml

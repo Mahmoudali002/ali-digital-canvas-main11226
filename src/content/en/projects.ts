@@ -1,100 +1,210 @@
 import type { ProjectRecord } from "../types";
 
-// Strict publication workflow:
-// Only verified projects with real screenshots, verified stacks, and direct links
-// may be promoted to status: "published". All unverified legacy entries and drafts
-// remain hidden from public routes.
+// Only records with status "published" are rendered on public routes.
 export const enProjects: ProjectRecord[] = [
   {
-    slug: "mobile-magic",
-    title: "Mobile Magic",
-    summary:
-      "Draft e-commerce and AI-assisted digital transformation case study awaiting approved documentation and verified business evidence.",
-    category: "ai-applications",
-    status: "draft",
-    featured: false,
-    stack: ["E-Commerce", "AI Content Workflows", "Automation"],
-    caseStudySlug: "mobile-magic",
+    "slug": "mobile-magic-store",
+    "title": "Mobile Magic",
+    "role": "Founder & CEO",
+    "summary": "Built the store and ran all of its marketing from scratch: the pages, the content and the paid campaigns.",
+    "category": "digital-marketing",
+    "status": "published",
+    "featured": true,
+    "stack": [],
+    "extraLinks": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/mobilemagic74"
+      },
+      {
+        "label": "Google Maps",
+        "href": "https://maps.app.goo.gl/5snnHYwzsa3NAAB29"
+      },
+      {
+        "label": "Amazon",
+        "href": "https://www.amazon.eg/s?me=a223blggsax7pc"
+      }
+    ]
   },
   {
-    slug: "video-generation-with-vision-ai",
-    title: "Video Generation with Vision AI",
-    summary: "Experimental pipeline prototype awaiting repository link and verified demo media.",
-    category: "ai-applications",
-    status: "prototype",
-    featured: false,
-    stack: ["Vision AI", "Runway", "Node.js", "React"],
+    "slug": "haircare-page",
+    "title": "Haircare Page",
+    "role": "Marketing & Content",
+    "summary": "Took over a page that had stalled and rebuilt it with content and paid campaigns.",
+    "category": "digital-marketing",
+    "status": "published",
+    "featured": true,
+    "stack": [],
+    "extraLinks": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/3ae2ahanem"
+      }
+    ]
   },
   {
-    slug: "content-strategist-agent",
-    title: "Content Strategist Agent",
-    summary: "Consolidated agent prototype awaiting verified stack confirmation and repository URL.",
-    category: "ai-agents",
-    status: "prototype",
-    featured: false,
-    stack: ["LangChain", "Gemini"],
+    "slug": "elqady-mattresses",
+    "title": "ElQady Mattresses",
+    "role": "Digital Marketing",
+    "summary": "A mattress brand with a showroom in Hadayek Helwan that had gone completely quiet: a week to ten days with no orders at all.",
+    "category": "digital-marketing",
+    "status": "published",
+    "featured": true,
+    "stack": [],
+    "extraLinks": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/people/%D8%A7%D9%84%D9%82%D8%A7%D8%B6%D9%8A-%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%AA%D8%A8-ElQady/61564932592955/"
+      }
+    ]
   },
   {
-    slug: "captioncraft-ai",
-    title: "CaptionCraft AI",
-    summary: "Caption generation prototype awaiting verified repository and live preview link.",
-    category: "ai-applications",
-    status: "prototype",
-    featured: false,
-    stack: ["Gemini", "React", "Tailwind CSS"],
+    "slug": "portfolio-platform",
+    "title": "This Portfolio",
+    "role": "Development",
+    "summary": "A bilingual Arabic and English site built with React and TypeScript, with full RTL support and an automated test suite.",
+    "result": "Live on GitHub Pages with every page reachable directly.",
+    "category": "web-development",
+    "status": "published",
+    "featured": true,
+    "stack": [
+      "React",
+      "TypeScript"
+    ],
+    "extraLinks": [
+      {
+        "label": "Live site",
+        "href": "https://mahmoudali002.github.io/ali-digital-canvas-main11226/"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Mahmoudali002/ali-digital-canvas-main11226"
+      }
+    ]
   },
   {
-    slug: "promptpack",
-    title: "PromptPack",
-    summary: "Prompt library prototype awaiting verified repository URL and screenshots.",
-    category: "ai-applications",
-    status: "prototype",
-    featured: false,
-    stack: ["React", "TypeScript"],
+    "slug": "mobile-magic",
+    "title": "Mobile Magic",
+    "summary": "Draft e-commerce and AI-assisted digital transformation case study awaiting approved documentation and verified business evidence.",
+    "category": "ai-applications",
+    "status": "draft",
+    "featured": false,
+    "stack": [
+      "E-Commerce",
+      "AI Content Workflows",
+      "Automation"
+    ],
+    "caseStudySlug": "mobile-magic"
   },
   {
-    slug: "smart-proposal-builder",
-    title: "Smart Proposal Builder",
-    summary: "Proposal automation prototype awaiting verification and real UI screenshots.",
-    category: "ai-applications",
-    status: "prototype",
-    featured: false,
-    stack: ["React", "Node.js"],
+    "slug": "video-generation-with-vision-ai",
+    "title": "Video Generation with Vision AI",
+    "summary": "Experimental pipeline prototype awaiting repository link and verified demo media.",
+    "category": "ai-applications",
+    "status": "prototype",
+    "featured": false,
+    "stack": [
+      "Vision AI",
+      "Runway",
+      "Node.js",
+      "React"
+    ]
   },
   {
-    slug: "ai-video-script-generator",
-    title: "AI Video Script Generator",
-    summary: "Concept entry held off public routes until implemented and verified.",
-    category: "ai-applications",
-    status: "concept",
-    featured: false,
-    stack: ["Claude", "Node.js"],
+    "slug": "content-strategist-agent",
+    "title": "Content Strategist Agent",
+    "summary": "Consolidated agent prototype awaiting verified stack confirmation and repository URL.",
+    "category": "ai-agents",
+    "status": "prototype",
+    "featured": false,
+    "stack": [
+      "LangChain",
+      "Gemini"
+    ]
   },
   {
-    slug: "brand-assistant",
-    title: "Brand Assistant",
-    summary: "Concept entry held off public routes until implemented and verified.",
-    category: "ai-agents",
-    status: "concept",
-    featured: false,
-    stack: ["LLM", "Vector Search"],
+    "slug": "captioncraft-ai",
+    "title": "CaptionCraft AI",
+    "summary": "Caption generation prototype awaiting verified repository and live preview link.",
+    "category": "ai-applications",
+    "status": "prototype",
+    "featured": false,
+    "stack": [
+      "Gemini",
+      "React",
+      "Tailwind CSS"
+    ]
   },
   {
-    slug: "workflow-builder",
-    title: "Workflow Builder",
-    summary: "Concept entry held off public routes until implemented and verified.",
-    category: "ai-agents",
-    status: "concept",
-    featured: false,
-    stack: ["TypeScript", "LangChain"],
+    "slug": "promptpack",
+    "title": "PromptPack",
+    "summary": "Prompt library prototype awaiting verified repository URL and screenshots.",
+    "category": "ai-applications",
+    "status": "prototype",
+    "featured": false,
+    "stack": [
+      "React",
+      "TypeScript"
+    ]
   },
   {
-    slug: "research-assistant",
-    title: "Research Assistant",
-    summary: "Concept entry held off public routes until implemented and verified.",
-    category: "ai-agents",
-    status: "concept",
-    featured: false,
-    stack: ["Claude", "Playwright"],
+    "slug": "smart-proposal-builder",
+    "title": "Smart Proposal Builder",
+    "summary": "Proposal automation prototype awaiting verification and real UI screenshots.",
+    "category": "ai-applications",
+    "status": "prototype",
+    "featured": false,
+    "stack": [
+      "React",
+      "Node.js"
+    ]
   },
+  {
+    "slug": "ai-video-script-generator",
+    "title": "AI Video Script Generator",
+    "summary": "Concept entry held off public routes until implemented and verified.",
+    "category": "ai-applications",
+    "status": "concept",
+    "featured": false,
+    "stack": [
+      "Claude",
+      "Node.js"
+    ]
+  },
+  {
+    "slug": "brand-assistant",
+    "title": "Brand Assistant",
+    "summary": "Concept entry held off public routes until implemented and verified.",
+    "category": "ai-agents",
+    "status": "concept",
+    "featured": false,
+    "stack": [
+      "LLM",
+      "Vector Search"
+    ]
+  },
+  {
+    "slug": "workflow-builder",
+    "title": "Workflow Builder",
+    "summary": "Concept entry held off public routes until implemented and verified.",
+    "category": "ai-agents",
+    "status": "concept",
+    "featured": false,
+    "stack": [
+      "TypeScript",
+      "LangChain"
+    ]
+  },
+  {
+    "slug": "research-assistant",
+    "title": "Research Assistant",
+    "summary": "Concept entry held off public routes until implemented and verified.",
+    "category": "ai-agents",
+    "status": "concept",
+    "featured": false,
+    "stack": [
+      "Claude",
+      "Playwright"
+    ]
+  }
 ];

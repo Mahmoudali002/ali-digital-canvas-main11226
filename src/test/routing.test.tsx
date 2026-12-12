@@ -45,11 +45,11 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
   it("supports direct route loading across all localized routes with per-route SEO metadata and hreflang", async () => {
     const routes: Array<{ path: string; expectedTitlePart: string; expectedLocale: string }> = [
       { path: "/en/", expectedTitlePart: "Mahmoud Ali", expectedLocale: "en_US" },
-      { path: "/en/projects", expectedTitlePart: "Projects & Case Studies", expectedLocale: "en_US" },
+      { path: "/en/projects", expectedTitlePart: "Projects", expectedLocale: "en_US" },
       { path: "/en/creative", expectedTitlePart: "Creative Lab & AI Media", expectedLocale: "en_US" },
       { path: "/en/about", expectedTitlePart: "About Mahmoud Ali", expectedLocale: "en_US" },
       { path: "/en/contact", expectedTitlePart: "Contact Mahmoud Ali", expectedLocale: "en_US" },
-      { path: "/ar/projects", expectedTitlePart: "المشاريع ودراسات الحالة", expectedLocale: "ar_EG" },
+      { path: "/ar/projects", expectedTitlePart: "المشاريع", expectedLocale: "ar_EG" },
       { path: "/ar/contact", expectedTitlePart: "تواصل مع محمود علي", expectedLocale: "ar_EG" },
     ];
 

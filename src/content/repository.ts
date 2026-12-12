@@ -4,7 +4,9 @@ import type {
   CertificationRecord,
   CreativeCategoryId,
   CreativeGalleryItem,
+  EducationRecord,
   ExperienceRecord,
+  LanguageRecord,
   LocaleContentBundle,
   NavigationItem,
   ProfileContent,
@@ -30,6 +32,8 @@ export interface ContentRepository {
   getPublishedServices(locale: Locale): ServiceRecord[];
   getPublishedSkills(locale: Locale): SkillGroup[];
   getPublishedExperience(locale: Locale): ExperienceRecord[];
+  getPublishedEducation(locale: Locale): EducationRecord[];
+  getPublishedLanguages(locale: Locale): LanguageRecord[];
   getPublishedCertifications(locale: Locale): CertificationRecord[];
   getPublishedCreativeItems(locale: Locale, category?: CreativeCategoryId | "all"): CreativeGalleryItem[];
   getPublishedVideos(locale: Locale): VideoRecord[];
@@ -95,6 +99,14 @@ export class LocalContentRepository implements ContentRepository {
 
   getPublishedExperience(locale: Locale): ExperienceRecord[] {
     return this.bundles[locale].experience.filter((e) => e.status === "published");
+  }
+
+  getPublishedEducation(locale: Locale): EducationRecord[] {
+    return this.bundles[locale].education.filter((e) => e.status === "published");
+  }
+
+  getPublishedLanguages(locale: Locale): LanguageRecord[] {
+    return this.bundles[locale].languages.filter((l) => l.status === "published");
   }
 
   getPublishedCertifications(locale: Locale): CertificationRecord[] {

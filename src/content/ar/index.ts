@@ -3,7 +3,9 @@ import { arCaseStudies } from "./case-studies";
 import {
   arCertifications,
   arCreativeGallery,
+  arEducation,
   arExperience,
+  arLanguages,
   arNavigation,
   arSeo,
   arServices,
@@ -22,6 +24,8 @@ export const arContent: LocaleContentBundle = {
   projects: arProjects,
   caseStudies: arCaseStudies,
   experience: arExperience,
+  education: arEducation,
+  languages: arLanguages,
   skills: arSkills,
   certifications: arCertifications,
   services: arServices,

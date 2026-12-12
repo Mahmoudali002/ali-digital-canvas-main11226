@@ -36,18 +36,19 @@ describe("App smoke, functional, and accessibility tests", () => {
 
     const filterGroup = await screen.findByRole("group", { name: /Filter projects by category/i });
     const allBtn = within(filterGroup).getByRole("button", { name: "All" });
-    const agentsBtn = within(filterGroup).getByRole("button", { name: "AI Agents" });
+    // Only categories that have published work get a filter.
+    const marketingBtn = within(filterGroup).getByRole("button", { name: "Digital Marketing" });
+    assert.equal(within(filterGroup).queryByRole("button", { name: "AI Agents" }), null);
 
     assert.equal(allBtn.getAttribute("aria-pressed"), "true");
-    assert.equal(agentsBtn.getAttribute("aria-pressed"), "false");
+    assert.equal(marketingBtn.getAttribute("aria-pressed"), "false");
 
-    await user.click(agentsBtn);
+    await user.click(marketingBtn);
 
     assert.equal(allBtn.getAttribute("aria-pressed"), "false");
-    assert.equal(agentsBtn.getAttribute("aria-pressed"), "true");
+    assert.equal(marketingBtn.getAttribute("aria-pressed"), "true");
     // Unverified drafts/concepts must remain hidden on public production routes
     assert.equal(screen.queryByRole("heading", { name: "Brand Assistant" }), null);
-    assert.equal(screen.queryByRole("heading", { name: "Mobile Magic" }), null);
   });
 
   it("toggles mobile navigation with aria-expanded and closes on Escape", async () => {
@@ -89,17 +90,14 @@ describe("App smoke, functional, and accessibility tests", () => {
     assert.equal(screen.queryByRole("dialog"), null);
   });
 
-  it("renders valid ordered list semantics in Workflow and avoids target=_blank on mailto in Footer", async () => {
+  it("has no workflow section, shows WhatsApp link, and avoids target=_blank on mailto in Footer", async () => {
     render(<App />);
     await screen.findByRole("heading", { level: 1, name: /Mahmoud Ali/i });
 
-    const orderedLists = document.querySelectorAll("#workflow ol");
-    assert.equal(orderedLists.length, 2);
-    orderedLists.forEach((ol) => {
-      Array.from(ol.children).forEach((child) => {
-        assert.equal(child.tagName, "LI");
-      });
-    });
+    assert.equal(document.querySelectorAll("#workflow").length, 0);
+    const wa = document.querySelector('a[href="https://wa.me/201064010060"]');
+    assert.ok(wa, "phone number is a WhatsApp link, not a tel: link");
+    assert.equal(document.querySelectorAll('a[href^="tel:"]').length, 0);
 
     const footer = document.querySelector("footer");
     assert.ok(footer);

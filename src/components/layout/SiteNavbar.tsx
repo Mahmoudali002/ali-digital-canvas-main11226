@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
 import { useTheme } from "@/theme/use-theme";
+import { assetUrl } from "@/lib/asset-url";
 
 export function SiteNavbar() {
   const { locale, t, switchLocale, localizedPath } = useLocale();
@@ -119,7 +120,7 @@ export function SiteNavbar() {
 
             {profile.cvUrl && (
               <a
-                href={profile.cvUrl}
+                href={assetUrl(profile.cvUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden h-9 items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3 text-xs font-medium text-foreground transition hover:border-primary/40 md:inline-flex"
@@ -187,7 +188,7 @@ export function SiteNavbar() {
                 </Link>
                 {profile.cvUrl && (
                   <a
-                    href={profile.cvUrl}
+                    href={assetUrl(profile.cvUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 rounded-lg border border-border bg-surface-elevated px-3.5 py-2.5 text-sm font-medium text-foreground"

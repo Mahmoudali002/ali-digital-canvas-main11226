@@ -23,15 +23,13 @@ import SectionHeader from "@/components/portfolio/SectionHeader";
 import ProjectCard from "@/components/projects/ProjectCard";
 import {
   CREATIVE_CATEGORIES,
-  PROJECT_CATEGORIES,
   type ProjectCategoryId,
 } from "@/content/types";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
+import { assetUrl } from "@/lib/asset-url";
 
 type ProjectFilter = "all" | ProjectCategoryId;
-
-const PROJECT_FILTERS: ProjectFilter[] = ["all", ...PROJECT_CATEGORIES];
 
 export function HomePage() {
   const { locale, t, localizedPath } = useLocale();
@@ -41,12 +39,20 @@ export function HomePage() {
   const profile = repo.getProfile(locale);
   const allPublishedProjects = repo.getPublishedProjects(locale, "all");
   const filteredProjects = repo.getPublishedProjects(locale, projectCategory).slice(0, 6);
+  const homeFilters: ProjectFilter[] = [
+    "all",
+    ...allPublishedProjects.reduce<ProjectCategoryId[]>((acc, project) => {
+      if (!acc.includes(project.category)) acc.push(project.category);
+      return acc;
+    }, []),
+  ];
   const services = repo.getPublishedServices(locale);
   const creativeItems = repo.getPublishedCreativeItems(locale).slice(0, 3);
   const skills = repo.getPublishedSkills(locale);
   const experience = repo.getPublishedExperience(locale);
   const certifications = repo.getPublishedCertifications(locale);
-  const workflows = repo.getWorkflows(locale);
+  const education = repo.getPublishedEducation(locale);
+  const languages = repo.getPublishedLanguages(locale);
   const videos = repo.getPublishedVideos(locale);
   const socials = repo.getSocials(locale);
   const githubProfile = socials.find((s) => s.id === "github");
@@ -125,7 +131,7 @@ export function HomePage() {
 
                 {profile.cvUrl && (
                   <a
-                    href={profile.cvUrl}
+                    href={assetUrl(profile.cvUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3.5 font-heading text-sm font-medium text-muted-foreground transition hover:border-primary/35 hover:text-foreground"
@@ -200,7 +206,7 @@ export function HomePage() {
               </Link>
               {profile.cvUrl && (
                 <a
-                  href={profile.cvUrl}
+                  href={assetUrl(profile.cvUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
@@ -259,9 +265,6 @@ export function HomePage() {
           {services.map((service, i) => {
             const Icon = getServiceIcon(service.icon);
             const isPrimary = service.accent === "primary";
-            const contactHref = `${localizedPath("/contact")}?subject=${encodeURIComponent(
-              service.contactSubject,
-            )}`;
 
             return (
               <Reveal
@@ -287,32 +290,6 @@ export function HomePage() {
                     {service.summary}
                   </p>
 
-                  <ul className="mt-5 space-y-2">
-                    {service.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-center gap-2 text-xs font-medium text-muted-foreground"
-                      >
-                        <span
-                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                            isPrimary ? "bg-primary" : "bg-accent"
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-auto border-t border-border pt-4">
-                    <Link
-                      to={contactHref}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition hover:underline"
-                    >
-                      <span>{service.ctaLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
-                    </Link>
-                  </div>
                 </article>
               </Reveal>
             );
@@ -342,7 +319,7 @@ export function HomePage() {
           role="group"
           aria-label={t.projects.filterAria}
         >
-          {PROJECT_FILTERS.map((category) => (
+          {homeFilters.map((category) => (
             <button
               key={category}
               type="button"
@@ -360,7 +337,7 @@ export function HomePage() {
         </div>
 
         {filteredProjects.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {filteredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
@@ -486,16 +463,7 @@ export function HomePage() {
               </article>
             ))}
           </div>
-        ) : (
-          <div className="executive-card mt-6 rounded-2xl p-6 text-start md:p-8">
-            <h3 className="font-heading text-base font-semibold text-foreground">
-              {t.creative.emptyStateTitle}
-            </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              {t.creative.emptyStateBody}
-            </p>
-          </div>
-        )}
+        ) : null}
       </section>
 
       {/* 3.6 Experience, Skills & Certifications */}
@@ -543,7 +511,9 @@ export function HomePage() {
           ))}
         </div>
 
+        {(experience.length > 0 || certifications.length > 0) && (
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {experience.length > 0 && (
           <div className="executive-card rounded-2xl p-6 text-start">
             <h3 className="font-heading text-base font-semibold text-foreground">
               {t.about.experienceTitle}
@@ -565,7 +535,44 @@ export function HomePage() {
               </p>
             )}
           </div>
+          )}
 
+          {education.length > 0 && (
+          <div className="executive-card rounded-2xl p-6 text-start">
+            <h3 className="font-heading text-base font-semibold text-foreground">
+              {t.about.educationTitle}
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {education.map((entry) => (
+                <li key={entry.id}>
+                  <div className="font-heading text-sm font-semibold text-foreground">
+                    {entry.degree}
+                  </div>
+                  <div className="text-xs text-muted-foreground">{entry.period}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">{entry.institution}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          )}
+
+          {languages.length > 0 && (
+          <div className="executive-card rounded-2xl p-6 text-start">
+            <h3 className="font-heading text-base font-semibold text-foreground">
+              {t.about.languagesTitle}
+            </h3>
+            <ul className="mt-4 space-y-2">
+              {languages.map((entry) => (
+                <li key={entry.id} className="text-sm text-foreground">
+                  <span>{entry.name}</span>
+                  <span className="text-muted-foreground">{entry.level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          )}
+
+          {certifications.length > 0 && (
           <div className="executive-card rounded-2xl p-6 text-start">
             <h3 className="font-heading text-base font-semibold text-foreground">
               {t.about.certificationsTitle}
@@ -603,66 +610,9 @@ export function HomePage() {
               </p>
             )}
           </div>
+          )}
         </div>
-      </section>
-
-      {/* Execution Workflows */}
-      <section id="workflow" className="container-custom section-padding border-t border-border/70">
-        <SectionHeader
-          eyebrow={t.home.workflowEyebrow}
-          title={t.home.workflowTitle}
-          description={t.home.workflowDescription}
-        />
-
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="executive-card rounded-2xl p-6 text-start md:p-8">
-            <div className="mb-6 flex items-center gap-3">
-              <div className="h-1 w-8 rounded-full bg-primary" />
-              <h3 className="font-heading text-lg font-semibold text-foreground">
-                {t.home.aiWorkflowTitle}
-              </h3>
-            </div>
-            <ol className="relative space-y-2.5">
-              {workflows.aiWorkflow.map((step, idx) => (
-                <Reveal
-                  as="li"
-                  key={step}
-                  delay={idx * 40}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-surface-elevated/70 p-3.5"
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/12 font-heading text-xs font-bold text-primary">
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <div className="font-heading text-sm font-semibold text-foreground">{step}</div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-
-          <div className="executive-card rounded-2xl p-6 text-start md:p-8">
-            <div className="mb-6 flex items-center gap-3">
-              <div className="h-1 w-8 rounded-full bg-accent" />
-              <h3 className="font-heading text-lg font-semibold text-foreground">
-                {t.home.creativePipelineTitle}
-              </h3>
-            </div>
-            <ol className="relative space-y-2.5">
-              {workflows.creativePipeline.map((step, idx) => (
-                <Reveal
-                  as="li"
-                  key={step}
-                  delay={idx * 40}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-surface-elevated/70 p-3.5"
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 font-heading text-xs font-bold text-accent">
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-                  <div className="font-heading text-sm font-semibold text-foreground">{step}</div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </div>
+        )}
       </section>
 
       {/* Verified YouTube Sessions & Media */}
@@ -693,7 +643,8 @@ export function HomePage() {
 
               <h2 className="mt-5 font-heading text-3xl font-bold leading-tight text-foreground md:text-5xl">
                 {t.home.contactTitleLead}{" "}
-                <span className="text-gradient-primary">{t.home.contactTitleAccent}</span>{" "}
+                <span className="text-gradient-primary">{t.home.contactTitleAccent}</span>
+                {/^[?؟!]/.test(t.home.contactTitleTrail) ? "" : " "}
                 {t.home.contactTitleTrail}
               </h2>
 
@@ -735,7 +686,10 @@ export function HomePage() {
                     </span>
                   </a>
                   <a
-                    href={`tel:${profile.phone}`}
+                    href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
                     className="flex items-center gap-3 text-foreground transition hover:text-primary"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />

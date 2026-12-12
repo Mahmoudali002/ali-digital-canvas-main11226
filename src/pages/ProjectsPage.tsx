@@ -9,8 +9,6 @@ import { useLocale } from "@/i18n/use-locale";
 
 type CategoryFilter = "all" | ProjectCategoryId;
 
-const FILTER_OPTIONS: CategoryFilter[] = ["all", ...PROJECT_CATEGORIES];
-
 function parseCategoryParam(raw: string | null): CategoryFilter {
   if (raw && (PROJECT_CATEGORIES as readonly string[]).includes(raw)) {
     return raw as ProjectCategoryId;
@@ -25,6 +23,11 @@ export function ProjectsPage() {
 
   const activeCategory = parseCategoryParam(searchParams.get("category"));
   const allPublished = repo.getPublishedProjects(locale, "all");
+  const presentCategories = allPublished.reduce<ProjectCategoryId[]>((acc, project) => {
+    if (!acc.includes(project.category)) acc.push(project.category);
+    return acc;
+  }, []);
+  const filterOptions: CategoryFilter[] = ["all", ...presentCategories];
   const filtered = repo.getPublishedProjects(locale, activeCategory);
   const githubProfile = repo.getSocials(locale).find((s) => s.id === "github");
 
@@ -54,7 +57,7 @@ export function ProjectsPage() {
           role="group"
           aria-label={t.projects.filterAria}
         >
-          {FILTER_OPTIONS.map((category) => (
+          {filterOptions.map((category) => (
             <button
               key={category}
               type="button"
@@ -72,7 +75,7 @@ export function ProjectsPage() {
         </div>
 
         {filtered.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {filtered.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}

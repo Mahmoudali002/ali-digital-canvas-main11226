@@ -77,7 +77,10 @@ export interface TranslationDictionary {
       "ai-applications": string;
       "ai-agents": string;
       "creative-ai": string;
+      "digital-marketing": string;
+      "web-development": string;
     };
+    resultLabel: string;
     emptyStateTitle: string;
     emptyStateBody: string;
     emptyCategoryBody: string;
@@ -160,6 +163,10 @@ export interface TranslationDictionary {
     certificationsTitle: string;
     certificationsEmpty: string;
     verifyCredential: string;
+    educationEyebrow: string;
+    educationTitle: string;
+    languagesEyebrow: string;
+    languagesTitle: string;
   };
   contact: {
     eyebrow: string;
@@ -171,6 +178,8 @@ export interface TranslationDictionary {
     phoneLabel: string;
     locationLabel: string;
     socialHeading: string;
+    whatsappLabel: string;
+    whatsappCta: string;
     form: {
       heading: string;
       subheading: string;
@@ -183,13 +192,10 @@ export interface TranslationDictionary {
       messageLabel: string;
       messagePlaceholder: string;
       submitLabel: string;
-      submittingLabel: string;
-      successDeliveredTitle: string;
-      successDeliveredBody: string;
-      successDryRunTitle: string;
-      successDryRunBody: string;
-      rateLimitError: string;
-      genericError: string;
+      handoffTitle: string;
+      handoffBody: string;
+      whatsappAction: string;
+      whatsappHint: string;
       validation: {
         fullNameRequired: string;
         fullNameLength: string;

@@ -5,6 +5,8 @@ import { contactApiPlugin } from "./server/vite-contact-middleware";
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Set VITE_BASE=/repo-name/ for GitHub Pages project sites; defaults to /
+  base: process.env.VITE_BASE || "/",
   server: {
     host: "127.0.0.1",
     port: 8080,

@@ -6,6 +6,7 @@ import Reveal from "@/components/portfolio/Reveal";
 import SectionHeader from "@/components/portfolio/SectionHeader";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
+import { assetUrl } from "@/lib/asset-url";
 
 export function AboutPage() {
   const { locale, t } = useLocale();
@@ -15,6 +16,8 @@ export function AboutPage() {
   const skills = repo.getPublishedSkills(locale);
   const experience = repo.getPublishedExperience(locale);
   const certifications = repo.getPublishedCertifications(locale);
+  const education = repo.getPublishedEducation(locale);
+  const languages = repo.getPublishedLanguages(locale);
 
   return (
     <>
@@ -92,7 +95,7 @@ export function AboutPage() {
             {profile.cvUrl && (
               <div>
                 <a
-                  href={profile.cvUrl}
+                  href={assetUrl(profile.cvUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-heading text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
@@ -154,6 +157,16 @@ export function AboutPage() {
                   <span className="text-xs font-medium text-muted-foreground">{item.period}</span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+                {item.highlights.length > 0 && (
+                  <ul className="mt-3 list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-muted-foreground">
+                    {item.highlights.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                )}
+                {item.location && (
+                  <p className="mt-3 text-xs text-muted-foreground">{item.location}</p>
+                )}
               </article>
             ))}
           </div>
@@ -208,6 +221,50 @@ export function AboutPage() {
           </p>
         )}
       </section>
+      {/* Education & Languages */}
+      {(education.length > 0 || languages.length > 0) && (
+        <section className="container-custom section-padding border-t border-border/70 text-start">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {education.length > 0 && (
+              <div className="executive-card rounded-2xl p-6">
+                <ul className="space-y-4">
+                  {education.map((item) => (
+                    <li key={item.id}>
+                      <div className="font-heading text-sm font-semibold text-foreground">
+                        {item.degree}
+                      </div>
+                      <div className="text-xs text-muted-foreground">{item.period}</div>
+                      <div className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        {item.institution}
+                      </div>
+                      {item.location && (
+                        <div className="mt-1 text-xs text-muted-foreground">{item.location}</div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {languages.length > 0 && (
+              <div className="executive-card rounded-2xl p-6">
+                <ul className="space-y-3">
+                  {languages.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex items-baseline justify-between gap-3 border-t border-border pt-3 first:border-0 first:pt-0"
+                    >
+                      <span className="text-sm font-medium text-foreground">{item.name}</span>
+                      <span className="text-xs text-muted-foreground">{item.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
     </>
   );
 }
