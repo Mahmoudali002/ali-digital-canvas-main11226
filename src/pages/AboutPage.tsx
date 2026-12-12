@@ -177,48 +177,6 @@ export function AboutPage() {
         )}
       </section>
 
-      {/* Education */}
-      {education.length > 0 && (
-        <section className="container-custom section-padding border-t border-border/70 text-start">
-          <SectionHeader eyebrow={t.about.educationEyebrow} title={t.about.educationTitle} />
-          <div className="mt-10 space-y-4">
-            {education.map((item) => (
-              <article key={item.id} className="executive-card rounded-2xl p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-heading text-lg font-semibold text-foreground">
-                    {item.degree}
-                  </h3>
-                  <span className="text-xs font-medium text-muted-foreground">{item.period}</span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.institution}
-                </p>
-                {item.location && (
-                  <p className="mt-1 text-xs text-muted-foreground">{item.location}</p>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Languages */}
-      {languages.length > 0 && (
-        <section className="container-custom section-padding border-t border-border/70 text-start">
-          <SectionHeader eyebrow={t.about.languagesEyebrow} title={t.about.languagesTitle} />
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {languages.map((item) => (
-              <li
-                key={item.id}
-                className="rounded-lg border border-border bg-surface-elevated px-3 py-1.5 text-sm font-medium text-foreground"
-              >
-                {item.name} <span className="text-muted-foreground">{item.level}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {/* Certifications */}
       <section className="container-custom section-padding border-t border-border/70 text-start">
         <SectionHeader
@@ -263,6 +221,50 @@ export function AboutPage() {
           </p>
         )}
       </section>
+      {/* Education & Languages */}
+      {(education.length > 0 || languages.length > 0) && (
+        <section className="container-custom section-padding border-t border-border/70 text-start">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {education.length > 0 && (
+              <div className="executive-card rounded-2xl p-6">
+                <ul className="space-y-4">
+                  {education.map((item) => (
+                    <li key={item.id}>
+                      <div className="font-heading text-sm font-semibold text-foreground">
+                        {item.degree}
+                      </div>
+                      <div className="text-xs text-muted-foreground">{item.period}</div>
+                      <div className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        {item.institution}
+                      </div>
+                      {item.location && (
+                        <div className="mt-1 text-xs text-muted-foreground">{item.location}</div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {languages.length > 0 && (
+              <div className="executive-card rounded-2xl p-6">
+                <ul className="space-y-3">
+                  {languages.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex items-baseline justify-between gap-3 border-t border-border pt-3 first:border-0 first:pt-0"
+                    >
+                      <span className="text-sm font-medium text-foreground">{item.name}</span>
+                      <span className="text-xs text-muted-foreground">{item.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
     </>
   );
 }

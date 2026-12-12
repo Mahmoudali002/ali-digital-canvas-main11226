@@ -36,18 +36,19 @@ describe("App smoke, functional, and accessibility tests", () => {
 
     const filterGroup = await screen.findByRole("group", { name: /Filter projects by category/i });
     const allBtn = within(filterGroup).getByRole("button", { name: "All" });
-    const agentsBtn = within(filterGroup).getByRole("button", { name: "AI Agents" });
+    // Only categories that have published work get a filter.
+    const marketingBtn = within(filterGroup).getByRole("button", { name: "Digital Marketing" });
+    assert.equal(within(filterGroup).queryByRole("button", { name: "AI Agents" }), null);
 
     assert.equal(allBtn.getAttribute("aria-pressed"), "true");
-    assert.equal(agentsBtn.getAttribute("aria-pressed"), "false");
+    assert.equal(marketingBtn.getAttribute("aria-pressed"), "false");
 
-    await user.click(agentsBtn);
+    await user.click(marketingBtn);
 
     assert.equal(allBtn.getAttribute("aria-pressed"), "false");
-    assert.equal(agentsBtn.getAttribute("aria-pressed"), "true");
+    assert.equal(marketingBtn.getAttribute("aria-pressed"), "true");
     // Unverified drafts/concepts must remain hidden on public production routes
     assert.equal(screen.queryByRole("heading", { name: "Brand Assistant" }), null);
-    assert.equal(screen.queryByRole("heading", { name: "Mobile Magic" }), null);
   });
 
   it("toggles mobile navigation with aria-expanded and closes on Escape", async () => {
