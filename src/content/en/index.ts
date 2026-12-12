@@ -3,7 +3,9 @@ import { enCaseStudies } from "./case-studies";
 import {
   enCertifications,
   enCreativeGallery,
+  enEducation,
   enExperience,
+  enLanguages,
   enNavigation,
   enSeo,
   enServices,
@@ -22,6 +24,8 @@ export const enContent: LocaleContentBundle = {
   projects: enProjects,
   caseStudies: enCaseStudies,
   experience: enExperience,
+  education: enEducation,
+  languages: enLanguages,
   skills: enSkills,
   certifications: enCertifications,
   services: enServices,

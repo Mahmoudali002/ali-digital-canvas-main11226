@@ -6,6 +6,7 @@ import Reveal from "@/components/portfolio/Reveal";
 import SectionHeader from "@/components/portfolio/SectionHeader";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
+import { assetUrl } from "@/lib/asset-url";
 
 export function AboutPage() {
   const { locale, t } = useLocale();
@@ -15,6 +16,8 @@ export function AboutPage() {
   const skills = repo.getPublishedSkills(locale);
   const experience = repo.getPublishedExperience(locale);
   const certifications = repo.getPublishedCertifications(locale);
+  const education = repo.getPublishedEducation(locale);
+  const languages = repo.getPublishedLanguages(locale);
 
   return (
     <>
@@ -92,7 +95,7 @@ export function AboutPage() {
             {profile.cvUrl && (
               <div>
                 <a
-                  href={profile.cvUrl}
+                  href={assetUrl(profile.cvUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-heading text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
@@ -163,6 +166,48 @@ export function AboutPage() {
           </p>
         )}
       </section>
+
+      {/* Education */}
+      {education.length > 0 && (
+        <section className="container-custom section-padding border-t border-border/70 text-start">
+          <SectionHeader eyebrow={t.about.educationEyebrow} title={t.about.educationTitle} />
+          <div className="mt-10 space-y-4">
+            {education.map((item) => (
+              <article key={item.id} className="executive-card rounded-2xl p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-heading text-lg font-semibold text-foreground">
+                    {item.degree}
+                  </h3>
+                  <span className="text-xs font-medium text-muted-foreground">{item.period}</span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.institution}
+                </p>
+                {item.location && (
+                  <p className="mt-1 text-xs text-muted-foreground">{item.location}</p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Languages */}
+      {languages.length > 0 && (
+        <section className="container-custom section-padding border-t border-border/70 text-start">
+          <SectionHeader eyebrow={t.about.languagesEyebrow} title={t.about.languagesTitle} />
+          <ul className="mt-8 flex flex-wrap gap-3">
+            {languages.map((item) => (
+              <li
+                key={item.id}
+                className="rounded-lg border border-border bg-surface-elevated px-3 py-1.5 text-sm font-medium text-foreground"
+              >
+                {item.name} <span className="text-muted-foreground">{item.level}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Certifications */}
       <section className="container-custom section-padding border-t border-border/70 text-start">

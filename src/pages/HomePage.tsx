@@ -28,6 +28,7 @@ import {
 } from "@/content/types";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
+import { assetUrl } from "@/lib/asset-url";
 
 type ProjectFilter = "all" | ProjectCategoryId;
 
@@ -46,6 +47,8 @@ export function HomePage() {
   const skills = repo.getPublishedSkills(locale);
   const experience = repo.getPublishedExperience(locale);
   const certifications = repo.getPublishedCertifications(locale);
+  const education = repo.getPublishedEducation(locale);
+  const languages = repo.getPublishedLanguages(locale);
   const videos = repo.getPublishedVideos(locale);
   const socials = repo.getSocials(locale);
   const githubProfile = socials.find((s) => s.id === "github");
@@ -124,7 +127,7 @@ export function HomePage() {
 
                 {profile.cvUrl && (
                   <a
-                    href={profile.cvUrl}
+                    href={assetUrl(profile.cvUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3.5 font-heading text-sm font-medium text-muted-foreground transition hover:border-primary/35 hover:text-foreground"
@@ -199,7 +202,7 @@ export function HomePage() {
               </Link>
               {profile.cvUrl && (
                 <a
-                  href={profile.cvUrl}
+                  href={assetUrl(profile.cvUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
@@ -527,6 +530,40 @@ export function HomePage() {
                 {t.about.experienceEmpty}
               </p>
             )}
+          </div>
+          )}
+
+          {education.length > 0 && (
+          <div className="executive-card rounded-2xl p-6 text-start">
+            <h3 className="font-heading text-base font-semibold text-foreground">
+              {t.about.educationTitle}
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {education.map((entry) => (
+                <li key={entry.id}>
+                  <div className="font-heading text-sm font-semibold text-foreground">
+                    {entry.degree}
+                  </div>
+                  <div className="text-xs text-muted-foreground">{entry.period}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">{entry.institution}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          )}
+
+          {languages.length > 0 && (
+          <div className="executive-card rounded-2xl p-6 text-start">
+            <h3 className="font-heading text-base font-semibold text-foreground">
+              {t.about.languagesTitle}
+            </h3>
+            <ul className="mt-4 space-y-2">
+              {languages.map((entry) => (
+                <li key={entry.id} className="text-sm text-foreground">
+                  {entry.name} <span className="text-muted-foreground">{entry.level}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           )}
 

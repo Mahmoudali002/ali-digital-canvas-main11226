@@ -14,6 +14,8 @@ export const PROJECT_CATEGORIES = [
   "ai-applications",
   "ai-agents",
   "creative-ai",
+  "digital-marketing",
+  "web-development",
 ] as const;
 
 export type ProjectCategoryId = (typeof PROJECT_CATEGORIES)[number];
@@ -101,9 +103,11 @@ export interface ProjectRecord {
   year?: string;
   role?: string;
   client?: string;
+  result?: string;
   stack: string[];
   coverImage?: ImageAsset;
   links?: ProjectLinks;
+  extraLinks?: { label: string; href: string }[];
   caseStudySlug?: string;
 }
 
@@ -148,6 +152,22 @@ export interface ExperienceRecord {
   location?: string;
   summary: string;
   highlights: string[];
+  status: PublicationStatus;
+}
+
+export interface EducationRecord {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  location?: string;
+  status: PublicationStatus;
+}
+
+export interface LanguageRecord {
+  id: string;
+  name: string;
+  level: string;
   status: PublicationStatus;
 }
 
@@ -240,6 +260,8 @@ export interface LocaleContentBundle {
   projects: ProjectRecord[];
   caseStudies: CaseStudyRecord[];
   experience: ExperienceRecord[];
+  education: EducationRecord[];
+  languages: LanguageRecord[];
   skills: SkillGroup[];
   certifications: CertificationRecord[];
   services: ServiceRecord[];
