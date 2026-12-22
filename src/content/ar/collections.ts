@@ -342,93 +342,158 @@ export const arServices: ServiceRecord[] = [
 
 export const arCreativeGallery: CreativeGalleryItem[] = [
   {
-    "slug": "rentalmarks",
-    "title": "RentalMarks",
-    "category": "generative-design",
-    "summary": "هوية بصرية وحملة إطلاق (بانتظار الأعمال الأصلية ورابط مشروع Behance).",
+    "slug": "cinematic-ai-motion",
+    "title": "مشاهد سينمائية بالذكاء الاصطناعي — أنيميشن توليدي",
+    "category": "ai-video",
+    "summary": "مشاهد متحركة مولّدة بالذكاء الاصطناعي لسرد قصص المنتجات والعلامات، بأدوات Flux وMidjourney وRunway وKling.",
     "tools": [
+      "Flux AI",
       "Midjourney",
-      "Illustrator"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "forex-shark",
-    "title": "Forex Shark",
-    "category": "generative-design",
-    "summary": "نظام هوية مالية (بانتظار الأعمال الأصلية ورابط مشروع Behance).",
-    "tools": [
-      "Flux",
-      "After Effects"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "ad-master",
-    "title": "Ad-Master",
-    "category": "ai-advertising",
-    "summary": "إبداعات إعلانية مدعومة بالذكاء الاصطناعي (بانتظار الأعمال الأصلية والرابط المباشر).",
-    "tools": [
-      "Midjourney",
+      "Runway ML",
+      "Kling",
+      "Helio AI",
       "CapCut"
     ],
-    "status": "draft"
+    "coverImage": {
+      "src": "/images/creative/cinematic-ai-motion.webp",
+      "alt": "غلاف مشروع مشاهد سينمائية بالذكاء الاصطناعي — أنيميشن توليدي على Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/223687537/Cinematic-AI-Motion-Scenes-Generative-Animation",
+    "status": "published"
   },
   {
-    "slug": "al-rayan",
-    "title": "Al-Rayan",
-    "category": "creative-compositions",
-    "summary": "هوية مستوحاة من التراث (بانتظار الأعمال الأصلية والرابط المباشر).",
-    "tools": [
-      "Midjourney",
-      "Illustrator"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "relax",
-    "title": "Relax",
-    "category": "ai-images",
-    "summary": "مرئيات لعلامة عناية ورفاهية (بانتظار الأعمال الأصلية والرابط المباشر).",
-    "tools": [
-      "Flux",
-      "Photoshop"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "al-qadi",
-    "title": "Al-Qadi",
-    "category": "creative-compositions",
-    "summary": "حملة تحريرية بصرية (بانتظار الأعمال الأصلية والرابط المباشر).",
-    "tools": [
-      "Midjourney",
-      "InDesign"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "hearty",
-    "title": "Hearty",
+    "slug": "ai-product-ads",
+    "title": "إعلانات منتجات بالذكاء الاصطناعي (صور حقيقية + AI)",
     "category": "ai-advertising",
-    "summary": "إطلاق علامة أسلوب حياة (بانتظار الأعمال الأصلية والرابط المباشر).",
+    "summary": "إعلانات فيديو للمنتجات تجمع التصوير الحقيقي مع التحسين والتحريك والمونتاج بالذكاء الاصطناعي.",
     "tools": [
+      "Flux AI",
       "Midjourney",
-      "Figma"
+      "Runway ML",
+      "Kling",
+      "Haiper",
+      "CapCut"
     ],
-    "status": "draft"
+    "coverImage": {
+      "src": "/images/creative/ai-product-ads.webp",
+      "alt": "غلاف مشروع إعلانات منتجات بالذكاء الاصطناعي (صور حقيقية + AI) على Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/223685261/AI-Generated-Product-Ads-(Real-AI-Hybrid)",
+    "status": "published"
+  },
+  {
+    "slug": "logo-animation",
+    "title": "شعارات متحركة بالذكاء الاصطناعي",
+    "category": "ai-video",
+    "summary": "مقدمات متحركة لشعارات علامات، مصممة بالذكاء الاصطناعي التوليدي وحرّكها Runway وKling وHelio AI.",
+    "tools": [
+      "Runway ML",
+      "Kling",
+      "Helio AI"
+    ],
+    "coverImage": {
+      "src": "/images/creative/logo-animation.webp",
+      "alt": "غلاف مشروع شعارات متحركة بالذكاء الاصطناعي على Behance",
+      "width": 1200,
+      "height": 750
+    },
+    "behanceUrl": "https://www.behance.net/gallery/223675647/AI-Powered-Logo-Animation-Showcase",
+    "status": "published"
+  },
+  {
+    "slug": "mattress-poster-series",
+    "title": "سلسلة بوسترات تخفيضات المراتب",
+    "category": "ai-advertising",
+    "summary": "سلسلة بوسترات عمودية بعنوان «MATTRESS SALE»: كل بوستر بسرير في غرفة مؤثثة، وعنوان كبير تحته شريط نص. نفس التخطيط متكرر بثلاث لوحات ألوان: رمادي هادي، وردي باستيل، وأزرق مخضر.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/mattress-poster-series.webp",
+      "alt": "غلاف مشروع سلسلة بوسترات تخفيضات المراتب على Behance",
+      "width": 1200,
+      "height": 675
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222580987/Dreamy-Comfort-Mattress-Sale-Poster-Series",
+    "status": "published"
+  },
+  {
+    "slug": "hyperrealistic-mattress-ad",
+    "title": "إعلان مراتب بواقعية فائقة",
+    "category": "ai-advertising",
+    "summary": "مشاهد خارجية شبه فوتوغرافية لسرير مراتب في الطبيعة: جانب بحيرة صغيرة في حديقة جبلية بألوان الخريف، وتراس مطل على الجبال، وسرير دائري على حافة مسبح. إضاءة طبيعية وتفاصيل عالية، من غير نصوص أو شعارات.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/hyperrealistic-mattress-ad.webp",
+      "alt": "غلاف مشروع إعلان مراتب بواقعية فائقة على Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222578795/Hyperrealistic-Mattress-Advertisement-Design",
+    "status": "published"
+  },
+  {
+    "slug": "golden-biotin-packaging",
+    "title": "تغليف Golden Biotin للعناية بالشعر والبشرة",
+    "category": "ai-images",
+    "summary": "تغليف أزرق داكن بلمسات ذهبية لخط عناية بالشعر: زجاجتان بمضخة وبرطمان، وعلامة Golden Biotin مطبوعة على العبوة. الخلفية ليلية فيها هلال وفوانيس مضيئة، والعبوات على سطح لامع.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/golden-biotin-packaging.webp",
+      "alt": "غلاف مشروع تغليف Golden Biotin للعناية بالشعر والبشرة على Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222577119/Golden-Biotin-Elegant-Packaging-for-Hair-Skin-Wellness",
+    "status": "published"
   },
   {
     "slug": "panda-beauty",
-    "title": "Panda Beauty",
-    "category": "ai-video",
-    "summary": "حملة تصور منتجات تجميل (بانتظار الأعمال الأصلية والرابط المباشر).",
-    "tools": [
-      "Flux",
-      "Kling"
-    ],
-    "status": "draft"
-  }
+    "title": "PANDA Beauty — تصميم مستوحى من الطبيعة",
+    "category": "ai-images",
+    "summary": "أربع عبوات صفراء بعلامة Panda Hair Care على طاولة خشبية، حواليها أوراق استوائية وفوانيس معلقة وزهور بيضاء. الخلفية خضراء ضبابية والإضاءة دافئة، وتفاصيل العبوات واضحة.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/panda-beauty.webp",
+      "alt": "غلاف مشروع PANDA Beauty — تصميم مستوحى من الطبيعة على Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222577081/PANDA-Beauty-Harmonizing-Nature-and-Elegant-Design",
+    "status": "published"
+  },
+  {
+    "slug": "cosmic-canopy-banner",
+    "title": "بانر ويب Cosmos Canopy",
+    "category": "creative-compositions",
+    "summary": "بانرات أفقية للويب فيها رائد فضاء ببدلة بيضاء وواقي وجه متوهج، واقف في غابة استوائية بين صخور وأزهار وردية. في بعض اللقطات طير جارح بني واقف على يده أو على فرع، والإضاءة بين الظل والشمس.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/cosmic-canopy-banner.webp",
+      "alt": "غلاف مشروع بانر ويب Cosmos Canopy على Behance",
+      "width": 1200,
+      "height": 670
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222578271/Cosmic-Canopy-Futuristic-Exploration-Web-Banner",
+    "status": "published"
+  },
+  {
+    "slug": "ai-art",
+    "title": "فن بالذكاء الاصطناعي",
+    "category": "ai-images",
+    "summary": "غروب شمس من نافذة على شكل قوس: مآذن وقبة جامع في الخلفية، وأمامها أرضية خشبية عليها فانوس مضيء وطبق تمر. ألوان دافئة وسماء برتقالية.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/ai-art.webp",
+      "alt": "غلاف مشروع فن بالذكاء الاصطناعي على Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222058865/AI-ART",
+    "status": "published"
+  },
 ];
 
 export const arVideos: VideoRecord[] = [

@@ -29,7 +29,16 @@ describe("Content schemas, publication-state filtering, and validation rules", (
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("en", "mobile-magic"), null);
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("ar", "mobile-magic"), null);
     assert.equal(defaultContentRepository.getPublishedCertifications("en").length, 0);
-    assert.equal(defaultContentRepository.getPublishedCreativeItems("en").length, 0);
+    // The Creative Lab now shows the verified Behance work: every published item
+    // must carry local artwork and its own gallery URL.
+    const creativeEn = defaultContentRepository.getPublishedCreativeItems("en");
+    const creativeAr = defaultContentRepository.getPublishedCreativeItems("ar");
+    assert.equal(creativeEn.length, 9);
+    assert.equal(creativeAr.length, 9);
+    for (const item of [...creativeEn, ...creativeAr]) {
+      assert.ok(item.coverImage && item.coverImage.src.startsWith("/images/creative/"));
+      assert.ok(item.behanceUrl && /behance\.net\/gallery\//.test(item.behanceUrl));
+    }
     assert.equal(defaultContentRepository.getPublishedTestimonials("en").length, 0);
   });
 

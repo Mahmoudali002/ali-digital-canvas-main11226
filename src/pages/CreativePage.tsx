@@ -17,6 +17,7 @@ import {
 } from "@/content/types";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
+import { assetUrl } from "@/lib/asset-url";
 
 type CreativeFilter = "all" | CreativeCategoryId;
 
@@ -112,7 +113,7 @@ export function CreativePage() {
                     aria-label={`${t.common.viewDetails}: ${item.title}`}
                   >
                     <img
-                      src={item.coverImage.src}
+                      src={assetUrl(item.coverImage.src)}
                       alt={item.coverImage.alt}
                       width={item.coverImage.width}
                       height={item.coverImage.height}
@@ -187,7 +188,7 @@ export function CreativePage() {
               {selectedItem.coverImage && (
                 <div className="max-h-[60vh] overflow-hidden bg-surface-elevated">
                   <img
-                    src={selectedItem.coverImage.src}
+                    src={assetUrl(selectedItem.coverImage.src)}
                     alt={selectedItem.coverImage.alt}
                     width={selectedItem.coverImage.width}
                     height={selectedItem.coverImage.height}

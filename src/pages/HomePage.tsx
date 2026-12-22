@@ -441,7 +441,7 @@ export function HomePage() {
                 {item.coverImage && (
                   <div className="aspect-[4/3] overflow-hidden bg-surface-elevated">
                     <img
-                      src={item.coverImage.src}
+                      src={assetUrl(item.coverImage.src)}
                       alt={item.coverImage.alt}
                       width={item.coverImage.width}
                       height={item.coverImage.height}

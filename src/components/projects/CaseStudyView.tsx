@@ -2,6 +2,7 @@ import { ArrowLeft, CheckCircle2, ExternalLink, Github, Palette } from "lucide-r
 import { Link } from "react-router-dom";
 import type { CaseStudyRecord, EcommerceCaseStudyDetails, ProjectRecord } from "@/content/types";
 import { useLocale } from "@/i18n/use-locale";
+import { assetUrl } from "@/lib/asset-url";
 import ProjectCard from "./ProjectCard";
 
 interface CaseStudyViewProps {
@@ -237,7 +238,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                     className="overflow-hidden rounded-xl border border-border bg-surface-elevated"
                   >
                     <img
-                      src={shot.src}
+                      src={assetUrl(shot.src)}
                       alt={shot.alt}
                       width={shot.width}
                       height={shot.height}

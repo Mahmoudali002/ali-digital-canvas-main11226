@@ -342,93 +342,158 @@ export const enServices: ServiceRecord[] = [
 
 export const enCreativeGallery: CreativeGalleryItem[] = [
   {
-    "slug": "rentalmarks",
-    "title": "RentalMarks",
-    "category": "generative-design",
-    "summary": "Brand identity and launch visuals (awaiting verified artwork and Behance project URL).",
+    "slug": "cinematic-ai-motion",
+    "title": "Cinematic AI Motion Scenes — Generative Animation",
+    "category": "ai-video",
+    "summary": "AI-generated motion scenes for product and brand storytelling, built with Flux, Midjourney, Runway and Kling.",
     "tools": [
+      "Flux AI",
       "Midjourney",
-      "Illustrator"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "forex-shark",
-    "title": "Forex Shark",
-    "category": "generative-design",
-    "summary": "Financial brand system (awaiting verified artwork and Behance project URL).",
-    "tools": [
-      "Flux",
-      "After Effects"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "ad-master",
-    "title": "Ad-Master",
-    "category": "ai-advertising",
-    "summary": "AI-assisted performance ad creatives (awaiting verified artwork and direct URL).",
-    "tools": [
-      "Midjourney",
+      "Runway ML",
+      "Kling",
+      "Helio AI",
       "CapCut"
     ],
-    "status": "draft"
+    "coverImage": {
+      "src": "/images/creative/cinematic-ai-motion.webp",
+      "alt": "Cover artwork for Cinematic AI Motion Scenes — Generative Animation on Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/223687537/Cinematic-AI-Motion-Scenes-Generative-Animation",
+    "status": "published"
   },
   {
-    "slug": "al-rayan",
-    "title": "Al-Rayan",
-    "category": "creative-compositions",
-    "summary": "Heritage-inspired identity system (awaiting verified artwork and direct URL).",
-    "tools": [
-      "Midjourney",
-      "Illustrator"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "relax",
-    "title": "Relax",
-    "category": "ai-images",
-    "summary": "Wellness brand visuals (awaiting verified artwork and direct URL).",
-    "tools": [
-      "Flux",
-      "Photoshop"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "al-qadi",
-    "title": "Al-Qadi",
-    "category": "creative-compositions",
-    "summary": "Editorial visual campaign (awaiting verified artwork and direct URL).",
-    "tools": [
-      "Midjourney",
-      "InDesign"
-    ],
-    "status": "draft"
-  },
-  {
-    "slug": "hearty",
-    "title": "Hearty",
+    "slug": "ai-product-ads",
+    "title": "AI-Generated Product Ads (Real + AI Hybrid)",
     "category": "ai-advertising",
-    "summary": "Lifestyle brand rollout (awaiting verified artwork and direct URL).",
+    "summary": "Product video ads that pair real photography with AI enhancement, motion and editing.",
     "tools": [
+      "Flux AI",
       "Midjourney",
-      "Figma"
+      "Runway ML",
+      "Kling",
+      "Haiper",
+      "CapCut"
     ],
-    "status": "draft"
+    "coverImage": {
+      "src": "/images/creative/ai-product-ads.webp",
+      "alt": "Cover artwork for AI-Generated Product Ads (Real + AI Hybrid) on Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/223685261/AI-Generated-Product-Ads-(Real-AI-Hybrid)",
+    "status": "published"
+  },
+  {
+    "slug": "logo-animation",
+    "title": "AI-Powered Logo Animation Showcase",
+    "category": "ai-video",
+    "summary": "Animated logo intros for brands, designed with generative AI and animated with Runway, Kling and Helio AI.",
+    "tools": [
+      "Runway ML",
+      "Kling",
+      "Helio AI"
+    ],
+    "coverImage": {
+      "src": "/images/creative/logo-animation.webp",
+      "alt": "Cover artwork for AI-Powered Logo Animation Showcase on Behance",
+      "width": 1200,
+      "height": 750
+    },
+    "behanceUrl": "https://www.behance.net/gallery/223675647/AI-Powered-Logo-Animation-Showcase",
+    "status": "published"
+  },
+  {
+    "slug": "mattress-poster-series",
+    "title": "Dreamy Comfort: Mattress Sale Poster Series",
+    "category": "ai-advertising",
+    "summary": "A series of vertical posters titled MATTRESS SALE. Each one shows a bed in a styled room with a large headline and a text band underneath. The same layout repeats in three colour themes: soft grey, pastel pink and teal.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/mattress-poster-series.webp",
+      "alt": "Cover artwork for Dreamy Comfort: Mattress Sale Poster Series on Behance",
+      "width": 1200,
+      "height": 675
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222580987/Dreamy-Comfort-Mattress-Sale-Poster-Series",
+    "status": "published"
+  },
+  {
+    "slug": "hyperrealistic-mattress-ad",
+    "title": "Hyperrealistic Mattress Advertisement Design",
+    "category": "ai-advertising",
+    "summary": "Photoreal outdoor scenes of a mattress in nature: beside a small pond in an autumn mountain garden, a terrace facing the mountains, and a round daybed at the edge of a pool. Natural light and high detail, with no text or logos.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/hyperrealistic-mattress-ad.webp",
+      "alt": "Cover artwork for Hyperrealistic Mattress Advertisement Design on Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222578795/Hyperrealistic-Mattress-Advertisement-Design",
+    "status": "published"
+  },
+  {
+    "slug": "golden-biotin-packaging",
+    "title": "Golden Biotin — Elegant Packaging for Hair & Skin Wellness",
+    "category": "ai-images",
+    "summary": "Dark blue packaging with gold accents for a hair-care line: two pump bottles and a jar, with the Golden Biotin mark on the pack. The background is a night scene with a crescent and glowing lanterns, and the products sit on a reflective surface.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/golden-biotin-packaging.webp",
+      "alt": "Cover artwork for Golden Biotin — Elegant Packaging for Hair & Skin Wellness on Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222577119/Golden-Biotin-Elegant-Packaging-for-Hair-Skin-Wellness",
+    "status": "published"
   },
   {
     "slug": "panda-beauty",
-    "title": "Panda Beauty",
-    "category": "ai-video",
-    "summary": "Product visualization campaign (awaiting verified artwork and direct URL).",
-    "tools": [
-      "Flux",
-      "Kling"
-    ],
-    "status": "draft"
-  }
+    "title": "PANDA Beauty: Harmonizing Nature and Elegant Design",
+    "category": "ai-images",
+    "summary": "Four yellow containers marked Panda Hair Care on a wooden table, framed by tropical leaves, hanging lanterns and white flowers. The background is a soft green blur with warm light, and the label details stay sharp.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/panda-beauty.webp",
+      "alt": "Cover artwork for PANDA Beauty: Harmonizing Nature and Elegant Design on Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222577081/PANDA-Beauty-Harmonizing-Nature-and-Elegant-Design",
+    "status": "published"
+  },
+  {
+    "slug": "cosmic-canopy-banner",
+    "title": "Cosmic Canopy: Futuristic Exploration Web Banner",
+    "category": "creative-compositions",
+    "summary": "Widescreen web banners with an astronaut in a white suit and a glowing visor, standing in a tropical forest among rocks and pink flowers. In some frames a brown bird of prey perches on the hand or on a branch, lit between shade and sun.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/cosmic-canopy-banner.webp",
+      "alt": "Cover artwork for Cosmic Canopy: Futuristic Exploration Web Banner on Behance",
+      "width": 1200,
+      "height": 670
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222578271/Cosmic-Canopy-Futuristic-Exploration-Web-Banner",
+    "status": "published"
+  },
+  {
+    "slug": "ai-art",
+    "title": "AI ART",
+    "category": "ai-images",
+    "summary": "A sunset seen through an arched window: mosque minarets and a dome in the background, with a lit lantern and a plate of dates on the wooden sill in front. Warm tones and an orange sky.",
+    "tools": [],
+    "coverImage": {
+      "src": "/images/creative/ai-art.webp",
+      "alt": "Cover artwork for AI ART on Behance",
+      "width": 1024,
+      "height": 1024
+    },
+    "behanceUrl": "https://www.behance.net/gallery/222058865/AI-ART",
+    "status": "published"
+  },
 ];
 
 export const enVideos: VideoRecord[] = [
