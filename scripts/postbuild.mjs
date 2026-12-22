@@ -30,13 +30,37 @@ if (fs.existsSync(manifestPath) && base) {
 // app shell; without them those URLs return 404 to crawlers and link previews.
 const ROUTES = ["", "projects", "creative", "about", "contact"];
 const LOCALES = ["en", "ar"];
-for (const locale of LOCALES) {
-  for (const route of ROUTES) {
-    const dir = path.join(dist, locale, route);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.copyFileSync(path.join(dist, "index.html"), path.join(dir, "index.html"));
+
+// Published case-study detail routes: read the slugs straight from the content
+// so every published project page gets its own shell too.
+const publishedSlugs = [];
+try {
+  const src = fs.readFileSync(
+    path.join(process.cwd(), "src", "content", "en", "case-studies.ts"),
+    "utf8",
+  );
+  const blocks = src.split(/"slug": "/).slice(1);
+  for (const block of blocks) {
+    const slug = block.slice(0, block.indexOf('"'));
+    const status = (block.match(/"status": "([^"]+)"/) || [])[1];
+    if (slug && status === "published") publishedSlugs.push(slug);
   }
+} catch {
+  // Content file unavailable: fall back to the static routes only.
 }
+
+const shell = (dir) => {
+  fs.mkdirSync(dir, { recursive: true });
+  fs.copyFileSync(path.join(dist, "index.html"), path.join(dir, "index.html"));
+};
+
+for (const locale of LOCALES) {
+  for (const route of ROUTES) shell(path.join(dist, locale, route));
+  for (const slug of publishedSlugs) shell(path.join(dist, locale, "projects", slug));
+}
+
+// Unprefixed entries the app redirects into a locale.
+for (const route of ROUTES.filter(Boolean)) shell(path.join(dist, route));
 
 // 5. Sitemap from the deployed URL, with hreflang alternates.
 if (site) {
@@ -66,4 +90,4 @@ ${entries.join("\n")}
   fs.writeFileSync(path.join(dist, "sitemap.xml"), xml);
 }
 
-console.log(`postbuild: 404.html, ${LOCALES.length * ROUTES.length} route shells${site ? ", sitemap" : ""} (base "${base || "/"}")`);
+console.log(`postbuild: 404.html, ${LOCALES.length * ROUTES.length + LOCALES.length * publishedSlugs.length + ROUTES.length - 1} route shells${site ? ", sitemap" : ""} (base "${base || "/"}")`);
