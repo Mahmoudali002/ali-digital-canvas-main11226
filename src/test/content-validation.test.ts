@@ -33,8 +33,8 @@ describe("Content schemas, publication-state filtering, and validation rules", (
     // must carry local artwork and its own gallery URL.
     const creativeEn = defaultContentRepository.getPublishedCreativeItems("en");
     const creativeAr = defaultContentRepository.getPublishedCreativeItems("ar");
-    assert.equal(creativeEn.length, 10);
-    assert.equal(creativeAr.length, 10);
+    assert.equal(creativeEn.length, 12);
+    assert.equal(creativeAr.length, 12);
     for (const item of [...creativeEn, ...creativeAr]) {
       assert.ok(item.coverImage && item.coverImage.src.startsWith("/images/creative/"));
       // Items imported from Behance must link to their own gallery; original
