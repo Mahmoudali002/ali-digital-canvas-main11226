@@ -4,6 +4,7 @@ import type { ProjectRecord } from "../types";
 export const enProjects: ProjectRecord[] = [
   {
     "slug": "mobile-magic-store",
+    "caseStudySlug": "mobile-magic-store",
     "title": "Mobile Magic",
     "role": "Founder & CEO",
     "summary": "Built the store and ran all of its marketing from scratch: the pages, the content and the paid campaigns.",
@@ -28,6 +29,7 @@ export const enProjects: ProjectRecord[] = [
   },
   {
     "slug": "haircare-page",
+    "caseStudySlug": "haircare-page",
     "title": "Haircare Page",
     "role": "Marketing & Content",
     "summary": "Took over a page that had stalled and rebuilt it with content and paid campaigns.",
@@ -44,6 +46,7 @@ export const enProjects: ProjectRecord[] = [
   },
   {
     "slug": "elqady-mattresses",
+    "caseStudySlug": "elqady-mattresses",
     "title": "ElQady Mattresses",
     "role": "Digital Marketing",
     "summary": "A mattress brand with a showroom in Hadayek Helwan that had gone completely quiet: a week to ten days with no orders at all.",
@@ -59,14 +62,30 @@ export const enProjects: ProjectRecord[] = [
     ]
   },
   {
+    "slug": "mobile-magic-ecommerce",
+    "title": "The Mobile Magic online store",
+    "role": "Build and development",
+    "summary": "A complete online store for the Mobile Magic inventory: a category catalogue with phone-model filtering, a cart, and a cash-on-delivery checkout.",
+    "result": "A demo build connected from browsing to checkout, not officially launched yet.",
+    "category": "web-development",
+    "status": "published",
+    "featured": true,
+    "stack": ["React", "Supabase", "Cloudflare Pages"],
+    "links": { "liveDemo": "https://mobile-magic-store.pages.dev/" },
+    "extraLinks": [{ "label": "Live store", "href": "https://mobile-magic-store.pages.dev/" }],
+    "caseStudySlug": "mobile-magic-ecommerce"
+  },
+  {
     "slug": "portfolio-platform",
+    "caseStudySlug": "portfolio-platform",
+    "featured": false,
     "title": "This Portfolio",
     "role": "Development",
     "summary": "A bilingual Arabic and English site built with React and TypeScript, with full RTL support and an automated test suite.",
     "result": "Live on GitHub Pages with every page reachable directly.",
     "category": "web-development",
     "status": "published",
-    "featured": true,
+    
     "stack": [
       "React",
       "TypeScript"

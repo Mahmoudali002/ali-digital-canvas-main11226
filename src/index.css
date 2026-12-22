@@ -131,6 +131,10 @@
     letter-spacing: 0;
   }
 
+  html[dir="rtl"] :is(h1, h2, h3, h4, h5, h6) :is(span, a, strong, em, b, i) {
+    unicode-bidi: isolate;
+  }
+
   .section-padding {
     @apply py-16 md:py-24;
   }
@@ -141,6 +145,15 @@
 }
 
 @layer utilities {
+  /* Arabic script must not carry negative tracking: neutralise the heading tracking utilities in RTL. */
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] h5,
+  html[dir="rtl"] h6 {
+    letter-spacing: 0;
+  }
   .text-gradient-primary {
     background: var(--gradient-text);
     -webkit-background-clip: text;

@@ -24,8 +24,8 @@ describe("Content schemas, publication-state filtering, and validation rules", (
   });
 
   it("hides all unverified projects, drafts, certifications, creative items, and Mobile Magic draft from public queries", () => {
-    assert.equal(defaultContentRepository.getPublishedProjects("en").length, 4);
-    assert.equal(defaultContentRepository.getPublishedProjects("ar").length, 4);
+    assert.equal(defaultContentRepository.getPublishedProjects("en").length, 5);
+    assert.equal(defaultContentRepository.getPublishedProjects("ar").length, 5);
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("en", "mobile-magic"), null);
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("ar", "mobile-magic"), null);
     assert.equal(defaultContentRepository.getPublishedCertifications("en").length, 0);
@@ -53,11 +53,11 @@ describe("Content schemas, publication-state filtering, and validation rules", (
     assert.ok(enMobileMagic.ecommerceDetails?.technicalImplementation);
   });
 
-  it("publishes all 7 core executive services with CTAs across EN and AR", () => {
+  it("publishes all 11 executive services with CTAs across EN and AR", () => {
     const enServices = defaultContentRepository.getPublishedServices("en");
     const arServices = defaultContentRepository.getPublishedServices("ar");
-    assert.equal(enServices.length, 7);
-    assert.equal(arServices.length, 7);
+    assert.equal(enServices.length, 11);
+    assert.equal(arServices.length, 11);
     for (const service of [...enServices, ...arServices]) {
       assert.ok(service.ctaLabel.trim().length > 0);
       assert.ok(service.contactSubject.trim().length > 0);

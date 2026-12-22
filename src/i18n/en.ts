@@ -39,7 +39,7 @@ export const en: TranslationDictionary = {
     "featuredEmptyTitle": "Verified case studies are in final review",
     "featuredEmptyBody": "To uphold portfolio integrity, legacy placeholders were moved to draft/prototype status. Approved case studies with verified screenshots and architecture documentation will publish here.",
     "servicesEyebrow": "Services & Expertise",
-    "servicesTitle": "Seven disciplines bridging executive strategy, AI engineering, and creative production.",
+    "servicesTitle": "Disciplines bridging executive strategy, AI engineering, and creative production.",
     "servicesDescription": "Practical engagements structured for founders, growth teams, and digital-first businesses.",
     "creativeLabEyebrow": "Creative Lab",
     "creativeLabTitle": "Applied generative visuals, brand direction, and AI video.",

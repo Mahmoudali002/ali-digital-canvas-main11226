@@ -148,6 +148,12 @@ export const enSkills: SkillGroup[] = [
       "GitHub"
     ],
     "status": "published"
+  },
+  {
+    "id": "systems-networks",
+    "group": "Systems, networks and security",
+    "items": ["Linux and Windows server administration", "Network and system administration", "Docker", "Penetration testing with Kali Linux"],
+    "status": "published"
   }
 ];
 
@@ -285,6 +291,50 @@ export const enServices: ServiceRecord[] = [
     ],
     "ctaLabel": "Transform Your Business",
     "contactSubject": "Digital Business Innovation Inquiry",
+    "accent": "primary",
+    "status": "published"
+  },
+  {
+    "id": "digital-marketing-management",
+    "title": "Digital marketing and page management",
+    "icon": "palette",
+    "summary": "Running the brand pages from content to paid campaign, on a plan built from the product and the audience.",
+    "bullets": ["Product content ready to publish", "Paid campaigns on Facebook and Instagram", "Page management on Facebook, Instagram and TikTok"],
+    "ctaLabel": "Ask for a marketing plan",
+    "contactSubject": "Digital marketing and page management enquiry",
+    "accent": "accent",
+    "status": "published"
+  },
+  {
+    "id": "ecommerce-operations",
+    "title": "Online stores and digital commerce",
+    "icon": "workflow",
+    "summary": "Running the store on a ready sales channel or a standalone shop, from product display to the order arriving.",
+    "bullets": ["Catalogue setup and product display", "A sales channel on Amazon Egypt", "Connecting the store to the pages and the campaigns"],
+    "ctaLabel": "Get your store running",
+    "contactSubject": "Online stores and digital commerce enquiry",
+    "accent": "primary",
+    "status": "published"
+  },
+  {
+    "id": "it-infrastructure",
+    "title": "Technical infrastructure and networks",
+    "icon": "compass",
+    "summary": "Setting up and maintaining the technical base of an office or a shop: servers, networks and machines that keep running.",
+    "bullets": ["Linux and Windows server administration", "Network and system administration", "Docker, deployment and operations"],
+    "ctaLabel": "Review your technical base",
+    "contactSubject": "Technical infrastructure and networks enquiry",
+    "accent": "accent",
+    "status": "published"
+  },
+  {
+    "id": "web-development",
+    "title": "Website building and web development",
+    "icon": "message-square-code",
+    "summary": "Fast Arabic and English sites on code that can be maintained, with deployment and follow-up.",
+    "bullets": ["React and TypeScript", "Full Arabic right-to-left support", "Deploying the site and following it after handover"],
+    "ctaLabel": "Build your site",
+    "contactSubject": "Website building and web development enquiry",
     "accent": "primary",
     "status": "published"
   }

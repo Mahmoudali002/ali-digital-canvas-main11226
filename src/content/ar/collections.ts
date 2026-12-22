@@ -148,6 +148,12 @@ export const arSkills: SkillGroup[] = [
       "GitHub"
     ],
     "status": "published"
+  },
+  {
+    "id": "systems-networks",
+    "group": "الأنظمة والشبكات والأمن",
+    "items": ["إدارة خوادم لينكس وويندوز", "إدارة الشبكات والأنظمة", "Docker", "اختبار الاختراق بأدوات Kali Linux"],
+    "status": "published"
   }
 ];
 
@@ -285,6 +291,50 @@ export const arServices: ServiceRecord[] = [
     ],
     "ctaLabel": "ابدأ التحول الرقمي",
     "contactSubject": "استفسار حول الابتكار التجاري الرقمي",
+    "accent": "primary",
+    "status": "published"
+  },
+  {
+    "id": "digital-marketing-management",
+    "title": "التسويق الرقمي وإدارة الصفحات",
+    "icon": "palette",
+    "summary": "إدارة صفحات العلامة من المحتوى إلى الحملة الممولة، بخطة تُبنى على المنتج والجمهور.",
+    "bullets": ["محتوى منتجات قابل للنشر", "حملات ممولة على فيسبوك وإنستغرام", "إدارة الصفحات على فيسبوك وإنستغرام وتيك توك"],
+    "ctaLabel": "اطلب خطة تسويق",
+    "contactSubject": "استفسار حول التسويق الرقمي وإدارة الصفحات",
+    "accent": "accent",
+    "status": "published"
+  },
+  {
+    "id": "ecommerce-operations",
+    "title": "المتاجر الإلكترونية والتجارة الرقمية",
+    "icon": "workflow",
+    "summary": "تشغيل المتجر على قناة بيع جاهزة أو متجر مستقل، من عرض المنتج إلى وصول الطلب.",
+    "bullets": ["إعداد الكتالوج وعرض المنتجات", "قناة بيع على أمازون مصر", "ربط المتجر بالصفحات والحملات"],
+    "ctaLabel": "شغّل متجرك",
+    "contactSubject": "استفسار حول المتاجر الإلكترونية والتجارة الرقمية",
+    "accent": "primary",
+    "status": "published"
+  },
+  {
+    "id": "it-infrastructure",
+    "title": "البنية التقنية والشبكات",
+    "icon": "compass",
+    "summary": "تأسيس وصيانة البنية التقنية للمكتب أو المتجر: خوادم وشبكات وأجهزة تعمل بلا انقطاع.",
+    "bullets": ["إدارة خوادم لينكس وويندوز", "إدارة الشبكات والأنظمة", "Docker والنشر والتشغيل"],
+    "ctaLabel": "راجع بنيتك التقنية",
+    "contactSubject": "استفسار حول البنية التقنية والشبكات",
+    "accent": "accent",
+    "status": "published"
+  },
+  {
+    "id": "web-development",
+    "title": "بناء المواقع وتطوير الويب",
+    "icon": "message-square-code",
+    "summary": "مواقع عربية وإنجليزية سريعة على كود يمكن صيانته، مع النشر والمتابعة.",
+    "bullets": ["React وTypeScript", "دعم كامل للعربية والكتابة من اليمين إلى اليسار", "نشر الموقع ومتابعته بعد التسليم"],
+    "ctaLabel": "ابنِ موقعك",
+    "contactSubject": "استفسار حول بناء المواقع وتطوير الويب",
     "accent": "primary",
     "status": "published"
   }

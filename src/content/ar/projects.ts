@@ -4,6 +4,7 @@ import type { ProjectRecord } from "../types";
 export const arProjects: ProjectRecord[] = [
   {
     "slug": "mobile-magic-store",
+    "caseStudySlug": "mobile-magic-store",
     "title": "موبايل ماجيك",
     "role": "المؤسس والرئيس التنفيذي",
     "summary": "بنى المتجر وأدار كل التسويق من الصفر: الصفحات والمحتوى والحملات الممولة.",
@@ -28,6 +29,7 @@ export const arProjects: ProjectRecord[] = [
   },
   {
     "slug": "haircare-page",
+    "caseStudySlug": "haircare-page",
     "title": "صفحة العناية بالشعر",
     "role": "تسويق ومحتوى",
     "summary": "استلم صفحة شبه متوقفة وأعاد تشغيلها بالمحتوى والحملات الممولة.",
@@ -44,6 +46,7 @@ export const arProjects: ProjectRecord[] = [
   },
   {
     "slug": "elqady-mattresses",
+    "caseStudySlug": "elqady-mattresses",
     "title": "القاضي للمراتب",
     "role": "تسويق رقمي",
     "summary": "براند مراتب له معرض في حدائق حلوان، كان في ركود تام: أسبوع لعشرة أيام من غير أوردر.",
@@ -59,14 +62,30 @@ export const arProjects: ProjectRecord[] = [
     ]
   },
   {
+    "slug": "mobile-magic-ecommerce",
+    "title": "متجر موبايل ماجيك الإلكتروني",
+    "role": "بناء وتطوير",
+    "summary": "متجر إلكتروني كامل لمخزون موبايل ماجيك: كتالوج بأقسام وفلترة بموديل الموبايل، وسلة، وإتمام طلب بالدفع عند الاستلام.",
+    "result": "نسخة تجريبية متصلة من التصفح إلى إتمام الطلب، ولم تُنشر رسميًا بعد.",
+    "category": "web-development",
+    "status": "published",
+    "featured": true,
+    "stack": ["React", "Supabase", "Cloudflare Pages"],
+    "links": { "liveDemo": "https://mobile-magic-store.pages.dev/" },
+    "extraLinks": [{ "label": "الموقع", "href": "https://mobile-magic-store.pages.dev/" }],
+    "caseStudySlug": "mobile-magic-ecommerce"
+  },
+  {
     "slug": "portfolio-platform",
+    "caseStudySlug": "portfolio-platform",
+    "featured": false,
     "title": "منصة البورتفوليو دي",
     "role": "تطوير",
     "summary": "موقع عربي وإنجليزي مبني بـReact وTypeScript، بدعم RTL كامل واختبارات آلية.",
     "result": "منشور على جيت هاب بيدج، وكل صفحة بتفتح مباشرة.",
     "category": "web-development",
     "status": "published",
-    "featured": true,
+    
     "stack": [
       "React",
       "TypeScript"

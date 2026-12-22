@@ -43,4 +43,121 @@ export const enCaseStudies: CaseStudyRecord[] = [
       "verifiedOutcomes": []
     }
   }
+  ,
+  {
+    "slug": "mobile-magic-ecommerce",
+    "title": "The Mobile Magic online store",
+    "shortSummary": "A complete online store for the Mobile Magic inventory: a catalogue split into categories with phone-model filtering, a cart, and a cash-on-delivery checkout.",
+    "category": "web-development",
+    "status": "published",
+    "role": "Build and development",
+    "client": "Mobile Magic",
+    "objectives": [
+      "Build a complete online store with an Arabic interface.",
+      "A catalogue that takes a customer to the product that fits their phone model.",
+      "A buying path that suits the Egyptian market, with cash on delivery."
+    ],
+    "businessProblem": "The inventory lives in the shop and on ready-made sales channels. What was missing is a store of its own that shows the full catalogue and takes the order directly.",
+    "proposedSolution": "A React storefront: a home page, a catalogue split into categories, search and filtering by category, brand and price, a phone-model picker, a wishlist and a cart, a separate page for every product, and a checkout across Egypt governorates with cash on delivery.",
+    "technicalArchitecture": "A React front end, a Supabase data layer, and hosting on Cloudflare Pages.",
+    "toolsAndTechnologies": ["React", "TypeScript", "Supabase", "Cloudflare Pages"],
+    "implementationWorkflow": [
+      "Building the interface and the home page",
+      "The catalogue, categories and model filtering",
+      "Product page, specifications and reviews",
+      "Cart and checkout",
+      "Cash on delivery and the WhatsApp confirmation page"
+    ],
+    "results": [
+      "The path is connected from browsing through to the checkout page.",
+      "The store is a demo build and has not been officially launched."
+    ],
+    "links": {
+      "liveDemo": "https://mobile-magic-store.pages.dev/"
+    },
+    "liveDemoLabel": "Visit the store",
+    "relatedSlugs": ["portfolio-platform", "mobile-magic-store"]
+  },
+  {
+    "slug": "mobile-magic-store",
+    "title": "Mobile Magic",
+    "shortSummary": "A mobile accessories store started from nothing: the name and identity, the pages on Facebook, Instagram and TikTok, the content, the paid campaigns, and a presence on Amazon Egypt and Google Maps.",
+    "category": "digital-marketing",
+    "status": "published",
+    "role": "Founder & CEO",
+    "client": "Mobile Magic",
+    "objectives": [
+      "Build a complete commercial presence from nothing.",
+      "Run the store and its sales alongside the marketing.",
+      "Tie the digital channels to daily orders."
+    ],
+    "businessProblem": "Starting from nothing: no pages, no content and no campaigns, and a store that needed a digital presence reaching someone looking for original accessories.",
+    "proposedSolution": "Building the brand and the pages on Facebook, Instagram and TikTok, producing the content, running the paid campaigns, and operating sales channels on Amazon Egypt and Google Maps.",
+    "toolsAndTechnologies": ["Facebook", "Instagram", "TikTok", "Amazon Egypt", "Google Maps"],
+    "implementationWorkflow": [
+      "Building the identity and the pages",
+      "Producing product content",
+      "Running the paid campaigns",
+      "Operating the sales channels",
+      "Following the orders"
+    ],
+    "results": [],
+    "relatedSlugs": ["mobile-magic-ecommerce", "haircare-page", "elqady-mattresses"]
+  },
+  {
+    "slug": "haircare-page",
+    "title": "Haircare page",
+    "shortSummary": "A hair care page that had nearly stopped, brought back with content and paid campaigns.",
+    "category": "digital-marketing",
+    "status": "published",
+    "role": "Marketing & Content",
+    "objectives": [
+      "Bring a nearly stalled page back to work.",
+      "Build a regular product content flow.",
+      "Run paid campaigns on the products."
+    ],
+    "businessProblem": "A page that had nearly stopped, with no regular content and no campaigns, and its sales stopped with it.",
+    "proposedSolution": "Running the content and the paid campaigns on the page products for close to two years.",
+    "toolsAndTechnologies": ["Facebook", "Meta Ads"],
+    "implementationWorkflow": ["Reading the state of the page", "A product content plan", "Paid campaigns", "Following performance"],
+    "results": [],
+    "relatedSlugs": ["elqady-mattresses", "mobile-magic-store"]
+  },
+  {
+    "slug": "elqady-mattresses",
+    "title": "ElQady Mattresses",
+    "shortSummary": "A mattress brand with a showroom in Hadayek Helwan, in complete stagnation: a week to ten days with no order.",
+    "category": "digital-marketing",
+    "status": "published",
+    "role": "Digital Marketing",
+    "objectives": [
+      "Bring orders back to a showroom that had lost them.",
+      "Build a digital presence for the brand beside the showroom."
+    ],
+    "businessProblem": "A week to ten days passed with no order at all.",
+    "proposedSolution": "Digital marketing for the brand: content that shows the product, and paid campaigns that reach the area audience.",
+    "toolsAndTechnologies": ["Facebook", "Meta Ads"],
+    "implementationWorkflow": ["Reading the market and the audience", "Product content", "Paid campaigns", "Following the orders"],
+    "results": [],
+    "relatedSlugs": ["haircare-page", "mobile-magic-store"]
+  },
+  {
+    "slug": "portfolio-platform",
+    "title": "This portfolio platform",
+    "shortSummary": "A bilingual Arabic and English site built with React and TypeScript, with full RTL support and automated tests.",
+    "category": "web-development",
+    "status": "published",
+    "role": "Development",
+    "objectives": [
+      "A bilingual platform that shows the work in Arabic and English.",
+      "Every page opens directly from its own link.",
+      "Tests that protect what was built on every change."
+    ],
+    "businessProblem": "A static profile page is not enough to show the work in Arabic and English, or to keep publishing.",
+    "proposedSolution": "A React and TypeScript platform with full right-to-left support, automated tests, and deployment on GitHub Pages.",
+    "toolsAndTechnologies": ["React", "TypeScript", "Vite", "GitHub Pages"],
+    "implementationWorkflow": ["Building the bilingual interface", "Right-to-left support", "Automated tests", "Deploying to GitHub Pages"],
+    "results": ["Live on GitHub Pages with every page reachable directly."],
+    "relatedSlugs": ["mobile-magic-ecommerce"]
+  }
 ];

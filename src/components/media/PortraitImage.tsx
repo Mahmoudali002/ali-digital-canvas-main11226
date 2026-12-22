@@ -1,5 +1,5 @@
 import type { ImageAsset } from "@/content/types";
-import { assetUrl } from "@/lib/asset-url";
+import { assetSrcSet, assetUrl } from "@/lib/asset-url";
 
 interface PortraitImageProps {
   asset: ImageAsset;
@@ -21,7 +21,7 @@ export function PortraitImage({
   return (
     <picture>
       {asset.srcSetWebp && (
-        <source type="image/webp" srcSet={assetUrl(asset.srcSetWebp)} sizes={sizes} />
+        <source type="image/webp" srcSet={assetSrcSet(asset.srcSetWebp)} sizes={sizes} />
       )}
       <img
         src={assetUrl(asset.src)}

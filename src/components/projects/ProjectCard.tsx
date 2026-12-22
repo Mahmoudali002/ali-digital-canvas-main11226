@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import type { ProjectRecord } from "@/content/types";
 import { useLocale } from "@/i18n/use-locale";
 
@@ -7,7 +8,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { t } = useLocale();
+  const { t, localizedPath } = useLocale();
 
   return (
     <article className="executive-card group relative flex h-full flex-col overflow-hidden rounded-2xl text-start transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40">
@@ -19,7 +20,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
 
         <div className="mt-2 flex items-start justify-between gap-3">
-          <h3 className="font-heading text-lg font-semibold text-foreground">{project.title}</h3>
+          <h3 className="font-heading text-lg font-semibold text-foreground">
+            {project.caseStudySlug ? (
+              <Link
+                to={localizedPath(`/projects/${project.caseStudySlug}`)}
+                className="transition hover:text-primary"
+              >
+                {project.title}
+              </Link>
+            ) : (
+              project.title
+            )}
+          </h3>
         </div>
 
         <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>

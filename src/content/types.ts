@@ -140,6 +140,8 @@ export interface CaseStudyRecord {
   screenshots?: ImageAsset[];
   results?: string[];
   links?: ProjectLinks;
+  /** Optional label override for the case study's live-demo button. */
+  liveDemoLabel?: string;
   relatedSlugs?: string[];
   ecommerceDetails?: EcommerceCaseStudyDetails;
 }
