@@ -342,6 +342,24 @@ export const arServices: ServiceRecord[] = [
 
 export const arCreativeGallery: CreativeGalleryItem[] = [
   {
+    "slug": "generative-pattern",
+    "title": "نظام باترن هندسي متولّد",
+    "category": "generative-design",
+    "summary": "باترن مبني على قاعدة مش مرسوم بالإيد: شبكة مربعة، مثمّن جوه كل خانة، ونجمة ثمانية على كل تقاطع. بذرة ثابتة هي اللي بتحدّد أي خانات تاخد لون الأكسنت وأيها تفضل مفتوحة، والتناظر مرايا بين النصين.",
+    "tools": [
+      "Generative code",
+      "SVG",
+      "Node.js"
+    ],
+    "coverImage": {
+      "src": "/images/creative/generative-pattern.webp",
+      "alt": "باترن هندسي متولّد بمثمّنات ونجوم ثمانية على كحلي",
+      "width": 1600,
+      "height": 1600
+    },
+    "status": "published"
+  },
+  {
     "slug": "cinematic-ai-motion",
     "title": "مشاهد سينمائية بالذكاء الاصطناعي — أنيميشن توليدي",
     "category": "ai-video",

@@ -342,6 +342,24 @@ export const enServices: ServiceRecord[] = [
 
 export const enCreativeGallery: CreativeGalleryItem[] = [
   {
+    "slug": "generative-pattern",
+    "title": "Generative Geometric Pattern System",
+    "category": "generative-design",
+    "summary": "A pattern built from a rule rather than drawn by hand: a square grid, one octagon inside every cell and an eight-point star on every intersection. A fixed seed decides which cells take the accent colour and which stay open, mirrored across both axes.",
+    "tools": [
+      "Generative code",
+      "SVG",
+      "Node.js"
+    ],
+    "coverImage": {
+      "src": "/images/creative/generative-pattern.webp",
+      "alt": "Generative geometric pattern with octagons and eight-point stars on navy",
+      "width": 1600,
+      "height": 1600
+    },
+    "status": "published"
+  },
+  {
     "slug": "cinematic-ai-motion",
     "title": "Cinematic AI Motion Scenes — Generative Animation",
     "category": "ai-video",

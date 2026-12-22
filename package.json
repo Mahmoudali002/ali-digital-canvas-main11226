@@ -11,7 +11,8 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "lint": "eslint .",
     "test": "node scripts/run-tests.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:pattern": "node scripts/generative/pattern.mjs --seed 20261223 --size 2400 --cells 5 --out public/images/creative/generative-pattern.svg"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.1",

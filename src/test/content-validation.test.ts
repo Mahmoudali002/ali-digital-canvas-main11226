@@ -33,11 +33,13 @@ describe("Content schemas, publication-state filtering, and validation rules", (
     // must carry local artwork and its own gallery URL.
     const creativeEn = defaultContentRepository.getPublishedCreativeItems("en");
     const creativeAr = defaultContentRepository.getPublishedCreativeItems("ar");
-    assert.equal(creativeEn.length, 9);
-    assert.equal(creativeAr.length, 9);
+    assert.equal(creativeEn.length, 10);
+    assert.equal(creativeAr.length, 10);
     for (const item of [...creativeEn, ...creativeAr]) {
       assert.ok(item.coverImage && item.coverImage.src.startsWith("/images/creative/"));
-      assert.ok(item.behanceUrl && /behance\.net\/gallery\//.test(item.behanceUrl));
+      // Items imported from Behance must link to their own gallery; original
+      // generative work carries local artwork instead of an external link.
+      if (item.behanceUrl) assert.ok(/behance\.net\/gallery\//.test(item.behanceUrl));
     }
     assert.equal(defaultContentRepository.getPublishedTestimonials("en").length, 0);
   });
