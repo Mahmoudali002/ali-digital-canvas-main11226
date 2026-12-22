@@ -353,7 +353,7 @@ export const enCreativeGallery: CreativeGalleryItem[] = [
     ],
     "coverImage": {
       "src": "/images/creative/generative-pattern.webp",
-      "alt": "Generative geometric pattern with octagons and eight-point stars on navy",
+      "alt": "Generative geometric pattern of interlocking arcs and gold on navy",
       "width": 1600,
       "height": 1600
     },

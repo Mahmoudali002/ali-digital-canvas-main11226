@@ -353,7 +353,7 @@ export const arCreativeGallery: CreativeGalleryItem[] = [
     ],
     "coverImage": {
       "src": "/images/creative/generative-pattern.webp",
-      "alt": "باترن هندسي متولّد بمثمّنات ونجوم ثمانية على كحلي",
+      "alt": "باترن هندسي متولّد بأقواس متداخلة وذهبي على كحلي",
       "width": 1600,
       "height": 1600
     },
