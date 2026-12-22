@@ -345,7 +345,7 @@ export const enCreativeGallery: CreativeGalleryItem[] = [
     "slug": "generative-pattern",
     "title": "Generative Geometric Pattern System",
     "category": "generative-design",
-    "summary": "A pattern built from a rule rather than drawn by hand: a square grid, one octagon inside every cell and an eight-point star on every intersection. A fixed seed decides which cells take the accent colour and which stay open, mirrored across both axes.",
+    "summary": "A pattern built from a rule rather than drawn by hand: three lattices stacked at different scales, each cell holding two arcs that join across cell borders into long flowing lines. A fixed seed sets the arc directions and the point of light, mirrored across both axes, with the gold gathering around one point.",
     "tools": [
       "Generative code",
       "SVG",

@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "test": "node scripts/run-tests.mjs",
     "preview": "vite preview",
-    "gen:pattern": "node scripts/generative/pattern.mjs --seed 20261223 --size 2400 --cells 5 --out public/images/creative/generative-pattern.svg"
+    "gen:pattern": "node scripts/generative/pattern.mjs --seed 20261223 --size 2400 --cells 8 --out /tmp/generative-pattern.svg",
+    "gen:pattern:variants": "node scripts/generative/pattern.mjs --seed 771 --size 2400 --cells 8 --out /tmp/generative-pattern-v1.svg && node scripts/generative/pattern.mjs --seed 4211 --size 2400 --cells 8 --out /tmp/generative-pattern-v2.svg && node scripts/generative/pattern.mjs --seed 9091 --size 2400 --cells 8 --out /tmp/generative-pattern-v3.svg"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.1",

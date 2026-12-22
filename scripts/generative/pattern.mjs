@@ -1,19 +1,25 @@
 #!/usr/bin/env node
 /**
- * Generative geometric pattern — parametric eight-fold tiling.
+ * Generative geometric pattern — multi-scale Truchet lattice.
  *
- * The drawing is produced by rules, not by hand placement:
- *   1. a square grid of cells, each cell holding one octagon inscribed in the cell,
- *   2. the corner gaps between four octagons filled with an eight-point star
- *      built from two squares rotated 45 degrees against each other,
- *   3. a seeded pass that decides, per octagon, whether it stays open, takes an
- *      accent stroke, or is filled,
- *   4. a mirrored symmetry so the left half echoes the right half and the top
- *      echoes the bottom.
+ * The artwork is produced by rules, never by hand placement:
  *
- * Colours are the portfolio's own dark-theme tokens.
+ *   1. a square lattice of cells; inside each cell two quarter-circle arcs run
+ *      from edge midpoint to edge midpoint, in one of two orientations. The
+ *      seeded orientation makes the arcs join across cell borders into long
+ *      flowing paths — a labyrinth, not a repeat;
+ *   2. three lattices are drawn on top of each other at different scales and
+ *      weights (broad, medium, fine), so the surface gains depth and moire;
+ *   3. every lattice is mirrored across both axes, so the flow is ordered while
+ *      the seeded detail stays irregular;
+ *   4. a seeded focal point decides where the gold layer concentrates and how
+ *      strongly each layer reads, so there is one place the eye lands.
  *
- * Usage: node scripts/generative/pattern.mjs --seed 20261223 --out pattern.svg [--size 1600] [--cells 6]
+ * Colours are the portfolio's dark-theme navy plus a gold accent.
+ *
+ * Usage:
+ *   node scripts/generative/pattern.mjs --seed 20261223 --out pattern.svg \
+ *        [--size 2400] [--cells 8] [--focal 0.34,0.62]
  */
 import { writeFileSync } from "node:fs";
 
@@ -24,19 +30,23 @@ for (let i = 0; i < argv.length; i += 1) {
 }
 
 const SEED = Number(args.seed ?? 20261223);
-const SIZE = Number(args.size ?? 1600);
-const CELLS = Number(args.cells ?? 6);
+const SIZE = Number(args.size ?? 2400);
+const BASE = Number(args.cells ?? 8);
 const OUT = args.out ?? "pattern.svg";
 
-// Portfolio dark-theme palette (src/index.css .dark)
 const C = {
-  background: "#060D1A",
+  void: "#040812",
+  deep: "#0A1424",
   surface: "#0B1528",
   elevated: "#122038",
-  border: "#1F314D",
-  primary: "#3B82F6",
-  glow: "#60A5FA",
-  accent: "#22D3EE",
+  lifted: "#182B4D",
+  border: "#24395C",
+  blue: "#2F5FA8",
+  glow: "#7FB4FF",
+  cyan: "#22D3EE",
+  gold: "#E3B25F",
+  goldDeep: "#B98432",
+  goldLight: "#F6D79B",
   ink: "#F8FAFC",
 };
 
@@ -50,102 +60,113 @@ function rng(seed) {
   };
 }
 const rand = rng(SEED);
-const hash = (x, y) => Math.abs(Math.sin(x * 91.7 + y * 47.3 + SEED * 0.013) * 43758.5453) % 1;
+const hash = (x, y, salt = 0) =>
+  Math.abs(Math.sin(x * 91.7 + y * 47.3 + salt * 13.7 + SEED * 0.013) * 43758.5453) % 1;
 
-const pad = SIZE * 0.07; // outer margin, so the tiling never runs off the frame
-const u = (SIZE - pad * 2) / CELLS;
+const focal = args.focal
+  ? args.focal.split(",").map(Number)
+  : [0.3 + rand() * 0.4, 0.3 + rand() * 0.4];
+
+const f = (n) => n.toFixed(2);
 const out = [];
 const add = (s) => out.push(s);
-const f = (n) => n.toFixed(2);
 
-// Regular octagon inscribed in a cell, flat sides facing the axes.
-function octagon(cx, cy, r) {
-  return Array.from({ length: 8 }, (_, i) => {
-    const a = Math.PI / 8 + (i * Math.PI) / 4;
-    return `${f(cx + r * Math.cos(a))},${f(cy + r * Math.sin(a))}`;
-  }).join(" ");
-}
+const nearAt = (x, y) =>
+  Math.max(0, 1 - Math.hypot(x / SIZE - focal[0], y / SIZE - focal[1]) * 2.2);
 
-// Eight-point star from two squares rotated 45 degrees against each other.
-function star(cx, cy, r) {
-  const sq = (rot) =>
-    Array.from({ length: 4 }, (_, i) => {
-      const a = rot + (i * Math.PI) / 2;
-      return `${f(cx + r * Math.cos(a))},${f(cy + r * Math.sin(a))}`;
-    }).join(" ");
-  return [sq(Math.PI / 4), sq(0)];
-}
+/**
+ * One Truchet lattice.
+ * cells  number of cells across
+ * stroke stroke width
+ * colour stroke colour
+ * salt   keeps each lattice's seeded pattern independent
+ */
+function lattice(cells, stroke, colour, salt, opacity, dots, rotateDeg = 0, pull = 1) {
+  const u = SIZE / cells;
+  const r = u / 2;
+  const pad = Math.ceil(cells * 0.42); // extra cells so a rotated lattice still fills the frame
+  const n = cells + pad * 2;
+  const o = -u / 2 - pad * u;
+  const half = cells / 2;
 
-add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" width="${SIZE}" height="${SIZE}">`);
-add(`<defs><radialGradient id="glow" cx="50%" cy="50%" r="60%">
-  <stop offset="0%" stop-color="${C.primary}" stop-opacity="0.16"/>
-  <stop offset="60%" stop-color="${C.primary}" stop-opacity="0.03"/>
-  <stop offset="100%" stop-color="${C.background}" stop-opacity="0"/>
-</radialGradient></defs>`);
-add(`<rect width="${SIZE}" height="${SIZE}" fill="${C.background}"/>`);
-add(`<rect width="${SIZE}" height="${SIZE}" fill="url(#glow)"/>`);
+  if (rotateDeg) {
+    add(`<g transform="rotate(${rotateDeg} ${SIZE / 2} ${SIZE / 2})">`);
+  }
 
-// Faint ground grid: the rule the tiling is built on.
-for (let i = 0; i <= CELLS; i += 1) {
-  const p = pad + i * u;
-  add(`<line x1="${f(p)}" y1="${f(pad)}" x2="${f(p)}" y2="${f(SIZE - pad)}" stroke="${C.border}" stroke-width="1" opacity="0.35"/>`);
-  add(`<line x1="${f(pad)}" y1="${f(p)}" x2="${f(SIZE - pad)}" y2="${f(p)}" stroke="${C.border}" stroke-width="1" opacity="0.35"/>`);
-}
+  for (let y = 0; y < n; y += 1) {
+    for (let x = 0; x < n; x += 1) {
+      const mx = Math.min(x, n - 1 - x);
+      const my = Math.min(y, n - 1 - y);
+      const h = hash(mx, my, salt);
+      const flipped = x >= n / 2;
+      const orient = (h > 0.5) !== flipped;
+      const px = o + x * u;
+      const py = o + y * u;
+      const near = nearAt(px + r, py + r);
 
-const r = (u / 2) * 0.985; // octagon circumradius: neighbours just meet
-const sw = u * 0.018;
+      const d = orient
+        ? `M ${f(px)},${f(py + r)} A ${f(r)} ${f(r)} 0 0 1 ${f(px + r)},${f(py)} M ${f(px + r)},${f(py + u)} A ${f(r)} ${f(r)} 0 0 1 ${f(px + u)},${f(py + r)}`
+        : `M ${f(px + r)},${f(py)} A ${f(r)} ${f(r)} 0 0 1 ${f(px + u)},${f(py + r)} M ${f(px)},${f(py + r)} A ${f(r)} ${f(r)} 0 0 1 ${f(px + r)},${f(py + u)}`;
 
-// Layer 1 + 2: octagons and the stars in the gaps between four of them.
-for (let y = 0; y < CELLS; y += 1) {
-  for (let x = 0; x < CELLS; x += 1) {
-    const mx = x < CELLS / 2 ? x : CELLS - 1 - x;
-    const my = y < CELLS / 2 ? y : CELLS - 1 - y;
-    const h = hash(mx, my);
-    const cx = pad + x * u + u / 2;
-    const cy = pad + y * u + u / 2;
+      add(
+        `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${f(stroke)}" stroke-linecap="round" opacity="${f(Math.min(1, opacity * (0.1 + near ** 1.7 * 1.5 * pull)))}"/>`,
+      );
 
-    let fill = "none";
-    let stroke = C.primary;
-    if (h > 0.82) {
-      fill = C.elevated;
-      stroke = C.accent;
-    } else if (h > 0.62) {
-      stroke = C.accent;
-    } else if (h < 0.14) {
-      fill = C.surface;
-      stroke = C.glow;
+      if (dots && h > 0.72) {
+        add(
+          `<circle cx="${f(px + r)}" cy="${f(py + r)}" r="${f(stroke * 0.9)}" fill="${colour}" opacity="${f(0.25 + near * 0.6)}"/>`,
+        );
+      }
     }
-
-    add(`<polygon points="${octagon(cx, cy, r)}" fill="${fill}" stroke="${stroke}" stroke-width="${f(sw)}"/>`);
-
-    // Inner square turned 45 degrees: the "seal" inside each octagon.
-    const inner = r * 0.52;
-    add(`<polygon points="${Array.from({ length: 4 }, (_, i) => {
-      const a = Math.PI / 4 + (i * Math.PI) / 2;
-      return `${f(cx + inner * Math.cos(a))},${f(cy + inner * Math.sin(a))}`;
-    }).join(" ")}" fill="none" stroke="${h > 0.5 ? C.accent : C.border}" stroke-width="${f(sw * 0.55)}" opacity="0.85"/>`);
   }
+
+  if (rotateDeg) add("</g>");
 }
 
-// Stars sit on the grid intersections between four octagons.
-for (let y = 0; y <= CELLS; y += 1) {
-  for (let x = 0; x <= CELLS; x += 1) {
-    const mx = Math.min(x, CELLS - x);
-    const my = Math.min(y, CELLS - y);
-    const h = hash(mx + 40, my + 40);
-    const cx = pad + x * u;
-    const cy = pad + y * u;
-    const [s1, s2] = star(cx, cy, u * 0.19);
-    const stroke = h > 0.6 ? C.accent : C.glow;
-    add(`<polygon points="${s1}" fill="none" stroke="${stroke}" stroke-width="${f(sw * 0.5)}" opacity="0.9"/>`);
-    add(`<polygon points="${s2}" fill="none" stroke="${stroke}" stroke-width="${f(sw * 0.5)}" opacity="0.55"/>`);
-    add(`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(u * 0.012)}" fill="${C.ink}" opacity="0.5"/>`);
-  }
-}
+add(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" width="${SIZE}" height="${SIZE}">`,
+);
+add(`<defs>
+  <radialGradient id="ground" cx="${f(focal[0] * 100)}%" cy="${f(focal[1] * 100)}%" r="80%">
+    <stop offset="0%" stop-color="#1d3357"/>
+    <stop offset="42%" stop-color="${C.elevated}"/>
+    <stop offset="100%" stop-color="${C.void}"/>
+  </radialGradient>
+  <radialGradient id="warm" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#F0B44A" stop-opacity="0.16"/>
+    <stop offset="60%" stop-color="#C98A2E" stop-opacity="0.05"/>
+    <stop offset="100%" stop-color="${C.goldDeep}" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="74%">
+    <stop offset="50%" stop-color="${C.void}" stop-opacity="0"/>
+    <stop offset="100%" stop-color="${C.void}" stop-opacity="0.88"/>
+  </radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="${f(SIZE * 0.012)}"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="${SEED % 89}"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+</defs>`);
+add(`<rect width="${SIZE}" height="${SIZE}" fill="url(#ground)"/>`);
 
-// Frame
-add(`<rect x="${f(pad * 0.55)}" y="${f(pad * 0.55)}" width="${f(SIZE - pad * 1.1)}" height="${f(SIZE - pad * 1.1)}" fill="none" stroke="${C.border}" stroke-width="2"/>`);
+// A single gold ring drawn from the focal point: the piece's one deliberate line.
+add(
+  `<circle cx="${f(focal[0] * SIZE)}" cy="${f(focal[1] * SIZE)}" r="${f(SIZE * 0.215)}" fill="none" stroke="${C.gold}" stroke-width="${f(SIZE * 0.0016)}" opacity="0.5"/>`,
+);
+
+// Three lattices, coarse to fine.
+lattice(BASE, SIZE * 0.005, C.blue, 1, 0.95, false, 0, 1.15);
+lattice(BASE * 1.75, SIZE * 0.003, C.glow, 2, 0.8, false, -7, 1.1);
+lattice(BASE * 2.9, SIZE * 0.0028, C.gold, 3, 1, true, 11, 1.5);
+
+// Depth: vignette and grain so the surface reads as printed, not plotted.
+add(`<rect width="${SIZE}" height="${SIZE}" fill="url(#vignette)"/>`);
+add(`<rect width="${SIZE}" height="${SIZE}" filter="url(#grain)" opacity="0.06"/>`);
 add("</svg>");
 
 writeFileSync(OUT, out.join("\n"), "utf8");
-console.log(`pattern: seed=${SEED} cells=${CELLS} size=${SIZE} -> ${OUT}`);
+console.log(
+  `pattern: seed=${SEED} base=${BASE} size=${SIZE} focal=${focal.map((n) => n.toFixed(2)).join(",")} -> ${OUT}`,
+);
