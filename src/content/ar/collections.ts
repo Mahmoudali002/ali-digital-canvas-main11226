@@ -341,61 +341,61 @@ export const arServices: ServiceRecord[] = [
 ];
 
 export const arCreativeGallery: CreativeGalleryItem[] = [
-{
-  "slug": "generative-logo-system",
-  "title": "نظام لوجو توليدي — حالات من قاعدة واحدة",
-  "category": "generative-design",
-  "summary": "العلامة مش مرسومة، متولّدة من قاعدة واحدة: مضلّع منتظم بتوصل رؤوسه بخطوة ثابتة فيطلع شكل نجمي، وحلقة ذهبية بنسبة ثابتة جوه كل حالة، ونقطة ذهبية على كل رأس. المعامل الوحيد اللي بيتحرّك هو عدد الأضلاع والخطوة، ومنهم بتيجي الحالات المختلفة على نفس الشيت، وكل واحدة بتفضل من نفس العيلة.",
-  "tools": [
-    "Generative code",
-    "SVG",
-    "Node.js"
-  ],
-  "coverImage": {
-    "src": "/images/creative/generative-logo-system.webp",
-    "alt": "شيت لوجو توليدي بأشكال نجمية زرقاء ونقاط ذهبية على كحلي",
-    "width": 1600,
-    "height": 1600
-  },
-  "status": "published"
-},
-{
-  "slug": "generative-data-poster",
-  "title": "بوستر توليدي من بيانات",
-  "category": "generative-design",
-  "summary": "الأبعاد والألوان والحركة كلها بتتحسب من ملف بيانات، مش مرسومة بالإيد: كل قيمة بتحوّل قوس في حلقة، وسُمك القوس ولونه من نفس القيمة، ونصف قطر الفتحة الوسطى من مجموع السلسلة، وطول الأعمدة تحت من سلسلة تانية. البوستر مافيهوش أرقام ولا أسماء، الشكل هو البيان.",
-  "tools": [
-    "Generative code",
-    "Data visualisation",
-    "SVG"
-  ],
-  "coverImage": {
-    "src": "/images/creative/generative-data-poster.webp",
-    "alt": "بوستر توليدي بحلقات بيانية زرقاء وذهبية وأعمدة على كحلي",
-    "width": 1600,
-    "height": 1600
-  },
-  "status": "published"
-},
   {
-    "slug": "generative-pattern",
-    "title": "نظام باترن هندسي متولّد",
+      "slug": "generative-pattern",
+      "title": "نظام باترن هندسي متولّد",
+      "category": "generative-design",
+      "summary": "باترن مبني على قاعدة مش مرسوم بالإيد: تلات شبكات فوق بعض بمقاسات مختلفة، وفي كل خانة قوسان بيتوصلوا ببعض في خطوط سايبة عبر الخانات. بذرة ثابتة بتحدّد اتجاه الأقواس ونقطة الضوء، والتناظر مرايا بين النصين، والذهبي بيتجمّع حوالين نقطة واحدة.",
+      "tools": [
+        "Generative code",
+        "SVG",
+        "Node.js"
+      ],
+      "coverImage": {
+        "src": "/images/creative/generative-pattern.webp",
+        "alt": "باترن هندسي متولّد بأقواس متداخلة وذهبي على كحلي",
+        "width": 1600,
+        "height": 1600
+      },
+      "status": "published"
+    },
+  {
+    "slug": "generative-logo-system",
+    "title": "نظام لوجو توليدي — حالات من قاعدة واحدة",
     "category": "generative-design",
-    "summary": "باترن مبني على قاعدة مش مرسوم بالإيد: تلات شبكات فوق بعض بمقاسات مختلفة، وفي كل خانة قوسان بيتوصلوا ببعض في خطوط سايبة عبر الخانات. بذرة ثابتة بتحدّد اتجاه الأقواس ونقطة الضوء، والتناظر مرايا بين النصين، والذهبي بيتجمّع حوالين نقطة واحدة.",
+    "summary": "العلامة مش مرسومة، متولّدة من قاعدة واحدة: مضلّع منتظم بتوصل رؤوسه بخطوة ثابتة فيطلع شكل نجمي، وحلقة ذهبية بنسبة ثابتة جوه كل حالة، ونقطة ذهبية على كل رأس. المعامل الوحيد اللي بيتحرّك هو عدد الأضلاع والخطوة، ومنهم بتيجي الحالات المختلفة على نفس الشيت، وكل واحدة بتفضل من نفس العيلة.",
     "tools": [
       "Generative code",
       "SVG",
       "Node.js"
     ],
     "coverImage": {
-      "src": "/images/creative/generative-pattern.webp",
-      "alt": "باترن هندسي متولّد بأقواس متداخلة وذهبي على كحلي",
+      "src": "/images/creative/generative-logo-system.webp",
+      "alt": "شيت لوجو توليدي بأشكال نجمية زرقاء ونقاط ذهبية على كحلي",
       "width": 1600,
       "height": 1600
     },
     "status": "published"
   },
   {
+    "slug": "generative-data-poster",
+    "title": "بوستر توليدي من بيانات",
+    "category": "generative-design",
+    "summary": "الأبعاد والألوان والحركة كلها بتتحسب من ملف بيانات، مش مرسومة بالإيد: كل قيمة بتحوّل قوس في حلقة، وسُمك القوس ولونه من نفس القيمة، ونصف قطر الفتحة الوسطى من مجموع السلسلة، وطول الأعمدة تحت من سلسلة تانية. البوستر مافيهوش أرقام ولا أسماء، الشكل هو البيان.",
+    "tools": [
+      "Generative code",
+      "Data visualisation",
+      "SVG"
+    ],
+    "coverImage": {
+      "src": "/images/creative/generative-data-poster.webp",
+      "alt": "بوستر توليدي بحلقات بيانية زرقاء وذهبية وأعمدة على كحلي",
+      "width": 1600,
+      "height": 1600
+    },
+    "status": "published"
+  },
+{
     "slug": "cinematic-ai-motion",
     "title": "مشاهد سينمائية بالذكاء الاصطناعي — أنيميشن توليدي",
     "category": "ai-video",

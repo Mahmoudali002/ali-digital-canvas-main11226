@@ -341,61 +341,61 @@ export const enServices: ServiceRecord[] = [
 ];
 
 export const enCreativeGallery: CreativeGalleryItem[] = [
-{
-  "slug": "generative-logo-system",
-  "title": "Generative Logo System — States From One Rule",
-  "category": "generative-design",
-  "summary": "The mark isn't drawn, it's derived from one rule: a regular polygon whose vertices are joined at a fixed stride, which turns it into a star polygon, with a gold ring at a fixed ratio inside every state and a gold dot on every vertex. One parameter moves, the vertex count and the stride, and that is what produces the different states on the same sheet while every state stays in the same family.",
-  "tools": [
-    "Generative code",
-    "SVG",
-    "Node.js"
-  ],
-  "coverImage": {
-    "src": "/images/creative/generative-logo-system.webp",
-    "alt": "Generative logo sheet with blue star polygons and gold vertices on navy",
-    "width": 1600,
-    "height": 1600
-  },
-  "status": "published"
-},
-{
-  "slug": "generative-data-poster",
-  "title": "Generative Data Poster",
-  "category": "generative-design",
-  "summary": "Every dimension, colour and movement is calculated from a data file, not drawn by hand: each value turns one arc around a ring, the arc's weight and colour come from that same value, the central aperture's radius comes from the series total, and the bar heights below come from a second series. There are no numerals and no labels on the poster; the shape is the statement.",
-  "tools": [
-    "Generative code",
-    "Data visualisation",
-    "SVG"
-  ],
-  "coverImage": {
-    "src": "/images/creative/generative-data-poster.webp",
-    "alt": "Generative data poster with blue and gold measurement rings and bars on navy",
-    "width": 1600,
-    "height": 1600
-  },
-  "status": "published"
-},
   {
-    "slug": "generative-pattern",
-    "title": "Generative Geometric Pattern System",
+      "slug": "generative-pattern",
+      "title": "Generative Geometric Pattern System",
+      "category": "generative-design",
+      "summary": "A pattern built from a rule rather than drawn by hand: three lattices stacked at different scales, each cell holding two arcs that join across cell borders into long flowing lines. A fixed seed sets the arc directions and the point of light, mirrored across both axes, with the gold gathering around one point.",
+      "tools": [
+        "Generative code",
+        "SVG",
+        "Node.js"
+      ],
+      "coverImage": {
+        "src": "/images/creative/generative-pattern.webp",
+        "alt": "Generative geometric pattern of interlocking arcs and gold on navy",
+        "width": 1600,
+        "height": 1600
+      },
+      "status": "published"
+    },
+  {
+    "slug": "generative-logo-system",
+    "title": "Generative Logo System — States From One Rule",
     "category": "generative-design",
-    "summary": "A pattern built from a rule rather than drawn by hand: three lattices stacked at different scales, each cell holding two arcs that join across cell borders into long flowing lines. A fixed seed sets the arc directions and the point of light, mirrored across both axes, with the gold gathering around one point.",
+    "summary": "The mark isn't drawn, it's derived from one rule: a regular polygon whose vertices are joined at a fixed stride, which turns it into a star polygon, with a gold ring at a fixed ratio inside every state and a gold dot on every vertex. One parameter moves, the vertex count and the stride, and that is what produces the different states on the same sheet while every state stays in the same family.",
     "tools": [
       "Generative code",
       "SVG",
       "Node.js"
     ],
     "coverImage": {
-      "src": "/images/creative/generative-pattern.webp",
-      "alt": "Generative geometric pattern of interlocking arcs and gold on navy",
+      "src": "/images/creative/generative-logo-system.webp",
+      "alt": "Generative logo sheet with blue star polygons and gold vertices on navy",
       "width": 1600,
       "height": 1600
     },
     "status": "published"
   },
   {
+    "slug": "generative-data-poster",
+    "title": "Generative Data Poster",
+    "category": "generative-design",
+    "summary": "Every dimension, colour and movement is calculated from a data file, not drawn by hand: each value turns one arc around a ring, the arc's weight and colour come from that same value, the central aperture's radius comes from the series total, and the bar heights below come from a second series. There are no numerals and no labels on the poster; the shape is the statement.",
+    "tools": [
+      "Generative code",
+      "Data visualisation",
+      "SVG"
+    ],
+    "coverImage": {
+      "src": "/images/creative/generative-data-poster.webp",
+      "alt": "Generative data poster with blue and gold measurement rings and bars on navy",
+      "width": 1600,
+      "height": 1600
+    },
+    "status": "published"
+  },
+{
     "slug": "cinematic-ai-motion",
     "title": "Cinematic AI Motion Scenes — Generative Animation",
     "category": "ai-video",
