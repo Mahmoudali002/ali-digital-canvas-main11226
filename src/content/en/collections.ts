@@ -775,8 +775,8 @@ export const enWorkflows: WorkflowContent = {
 
 export const enSeo: Record<RouteKey, SeoMeta> = {
   "home": {
-    "title": "Mahmoud Ali — Founder & CEO, Mobile Magic | AI Strategist & Creative Technologist",
-    "description": "Executive bilingual portfolio of Mahmoud Ali: Founder & CEO of Mobile Magic, AI Strategist, Creative Technologist, and Digital Innovation Leader in Cairo, Egypt.",
+    "title": "Mahmoud Ali — AI consulting for small and medium businesses",
+    "description": "I help small and medium business owners turn AI into tools that actually work: diagnostic and roadmap, automation and tool building, and team training. Cairo, Egypt.",
     "ogType": "website"
   },
   "projects": {
