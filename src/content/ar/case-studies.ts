@@ -106,8 +106,8 @@ export const arCaseStudies: CaseStudyRecord[] = [
   },
   {
     "slug": "haircare-page",
-    "title": "صفحة العناية بالشعر",
-    "shortSummary": "صفحة عناية بالشعر كانت شبه متوقفة، أُعيد تشغيلها بالمحتوى والحملات الممولة.",
+    "title": "3ae2a Hanem",
+    "shortSummary": "صفحة منتجات عناية بالشعر، مسكتها وشغّلتها حوالي سنتين: محتوى، حملات ممولة، والمبيعات اللي اتبعتت.",
     "category": "digital-marketing",
     "status": "published",
     "role": "تسويق ومحتوى",
@@ -120,7 +120,10 @@ export const arCaseStudies: CaseStudyRecord[] = [
     "proposedSolution": "إدارة المحتوى والحملات الممولة على منتجات الصفحة لمدة تقارب السنتين.",
     "toolsAndTechnologies": ["Facebook", "Meta Ads"],
     "implementationWorkflow": ["تحليل حالة الصفحة", "خطة محتوى منتجات", "حملات ممولة", "متابعة الأداء"],
-    "results": [],
+    "results": [
+      "الصفحة كبرت من ١١ ألف إلى ٤١ ألف متابع.",
+      "المبيعات زادت ١٥٠–٢٠٠٪ خلال فترة إدارة الصفحة وحملاتها."
+    ],
     "relatedSlugs": ["elqady-mattresses", "mobile-magic-store"]
   },
   {

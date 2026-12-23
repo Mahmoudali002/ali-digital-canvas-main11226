@@ -106,8 +106,8 @@ export const enCaseStudies: CaseStudyRecord[] = [
   },
   {
     "slug": "haircare-page",
-    "title": "Haircare page",
-    "shortSummary": "A hair care page that had nearly stopped, brought back with content and paid campaigns.",
+    "title": "3ae2a Hanem",
+    "shortSummary": "A hair-care products page taken over and run for close to two years: content, paid campaigns, and the sales that followed.",
     "category": "digital-marketing",
     "status": "published",
     "role": "Marketing & Content",
@@ -120,7 +120,10 @@ export const enCaseStudies: CaseStudyRecord[] = [
     "proposedSolution": "Running the content and the paid campaigns on the page products for close to two years.",
     "toolsAndTechnologies": ["Facebook", "Meta Ads"],
     "implementationWorkflow": ["Reading the state of the page", "A product content plan", "Paid campaigns", "Following performance"],
-    "results": [],
+    "results": [
+      "The page grew from 11,000 to 41,000 followers.",
+      "Sales rose 150–200% over the period of running the page and its campaigns."
+    ],
     "relatedSlugs": ["elqady-mattresses", "mobile-magic-store"]
   },
   {
