@@ -138,6 +138,7 @@ export interface CaseStudyRecord {
   toolsAndTechnologies: string[];
   implementationWorkflow?: string[];
   screenshots?: ImageAsset[];
+  videos?: VideoRecord[];
   results?: string[];
   links?: ProjectLinks;
   /** Optional label override for the case study's live-demo button. */

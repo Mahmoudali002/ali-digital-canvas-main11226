@@ -552,44 +552,51 @@ export const enCreativeGallery: CreativeGalleryItem[] = [
 
 export const enVideos: VideoRecord[] = [
   {
+    "id": "AizSmaWC2Qk",
+    "title": "A Full AI Ad Made Without a Film Crew (Arabic)",
+    "type": "AI Ad",
+    "url": "https://www.youtube.com/watch?v=AizSmaWC2Qk",
+    "status": "published"
+  },
+  {
     "id": "9jLoij3DZXQ",
-    "title": "AI for Creative Professionals",
-    "type": "Podcast",
+    "title": "AI-Generated Logo Animation | Forex Shark Brand Intro",
+    "type": "Logo Animation",
     "url": "https://www.youtube.com/watch?v=9jLoij3DZXQ",
     "status": "published"
   },
   {
     "id": "LKXknw-pTTM",
-    "title": "Brand Development Process",
-    "type": "YouTube",
+    "title": "Ellavem Hair Growth Serum",
+    "type": "AI Product Ad",
     "url": "https://www.youtube.com/watch?v=LKXknw-pTTM",
     "status": "published"
   },
   {
     "id": "fZUSpuskDxM",
-    "title": "Tech Launch Campaign",
-    "type": "Marketing",
+    "title": "Relax Mattress | AI-Powered Ad Scene",
+    "type": "AI Product Ad",
     "url": "https://www.youtube.com/watch?v=fZUSpuskDxM",
     "status": "published"
   },
   {
     "id": "C_jE0FHW6ZQ",
-    "title": "Future of AI in Marketing",
-    "type": "Podcast",
+    "title": "AI Logo Design & Animated Intro | Ad-Master Branding",
+    "type": "Logo Animation",
     "url": "https://www.youtube.com/watch?v=C_jE0FHW6ZQ",
     "status": "published"
   },
   {
     "id": "Huug1df6Xq8",
-    "title": "AI Short — Design Process",
-    "type": "Short",
+    "title": "AI 3D Logo Animation Intro | Al-Qadi Brand Reveal",
+    "type": "Logo Animation",
     "url": "https://www.youtube.com/shorts/Huug1df6Xq8",
     "status": "published"
   },
   {
     "id": "YDLYVIZwk4M",
-    "title": "AI Short — Brand Reveal",
-    "type": "Short",
+    "title": "Full AI-Enhanced Product Ad | Hair & Skincare Campaign",
+    "type": "AI Product Ad",
     "url": "https://www.youtube.com/shorts/YDLYVIZwk4M",
     "status": "published"
   }

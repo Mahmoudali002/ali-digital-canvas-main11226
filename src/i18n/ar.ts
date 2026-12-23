@@ -100,6 +100,7 @@ export const ar: TranslationDictionary = {
     "toolsAndTechnologies": "الأدوات والتقنيات",
     "implementationWorkflow": "خطوات التنفيذ",
     "verifiedScreenshots": "لقطات شاشة موثّقة",
+    "videos": "فيديو",
     "documentedResults": "النتائج الموثّقة",
     "relatedProjects": "مشاريع ذات صلة",
     "projectLinks": "روابط المشروع",

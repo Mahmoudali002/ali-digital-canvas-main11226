@@ -105,6 +105,7 @@ export interface TranslationDictionary {
     toolsAndTechnologies: string;
     implementationWorkflow: string;
     verifiedScreenshots: string;
+    videos: string;
     documentedResults: string;
     relatedProjects: string;
     projectLinks: string;

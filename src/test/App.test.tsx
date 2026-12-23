@@ -73,17 +73,17 @@ describe("App smoke, functional, and accessibility tests", () => {
     render(<App />);
 
     const videoButton = await screen.findByRole("button", {
-      name: /Play video: AI for Creative Professionals/i,
+      name: /Play video: A Full AI Ad Made Without a Film Crew/i,
     });
     await user.click(videoButton);
 
     const dialog = await screen.findByRole("dialog");
     assert.ok(dialog);
 
-    const iframe = within(dialog).getByTitle("AI for Creative Professionals");
+    const iframe = within(dialog).getByTitle("A Full AI Ad Made Without a Film Crew (Arabic)");
     assert.equal(
       iframe.getAttribute("src"),
-      "https://www.youtube-nocookie.com/embed/9jLoij3DZXQ?autoplay=1",
+      "https://www.youtube-nocookie.com/embed/AizSmaWC2Qk?autoplay=1",
     );
 
     await user.keyboard("{Escape}");

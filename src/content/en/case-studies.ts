@@ -147,7 +147,16 @@ export const enCaseStudies: CaseStudyRecord[] = [
     "proposedSolution": "Digital marketing built on the area itself: read the audience that buys mattresses in Helwan, produce content that shows the product and explains the difference between the ranges, run paid campaigns on Facebook and Meta Ads to that same audience, and follow the orders day by day so it is clear which campaign brings an order and which spends without one.",
     "toolsAndTechnologies": ["Facebook", "Meta Ads"],
     "implementationWorkflow": ["Reading the market and the audience", "A product content plan", "Paid campaigns on Facebook and Meta Ads", "Following the orders day by day", "Optimising the campaigns toward what produces"],
-        "screenshots": [
+            "videos": [
+      {
+        "id": "sy_cPdIgeac",
+        "title": "Al-Qadi AI visual ad",
+        "type": "Short",
+        "url": "https://www.youtube.com/shorts/sy_cPdIgeac",
+        "status": "published"
+      }
+    ],
+"screenshots": [
       {
         "src": "/images/projects/elqady-facebook-page.webp",
         "alt": "The ElQady Mattresses Facebook page: page name, category, follower and post counts"

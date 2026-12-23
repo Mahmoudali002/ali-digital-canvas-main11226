@@ -552,44 +552,51 @@ export const arCreativeGallery: CreativeGalleryItem[] = [
 
 export const arVideos: VideoRecord[] = [
   {
+    "id": "AizSmaWC2Qk",
+    "title": "من غير فريق تصوير: عملت إعلان كامل بالـAI",
+    "type": "إعلان بالـAI",
+    "url": "https://www.youtube.com/watch?v=AizSmaWC2Qk",
+    "status": "published"
+  },
+  {
     "id": "9jLoij3DZXQ",
-    "title": "الذكاء الاصطناعي للمبدعين — AI for Creative Professionals",
-    "type": "بودكاست",
+    "title": "لوجو أنيميشن بالـAI — Forex Shark Brand Intro",
+    "type": "لوجو أنيميشن",
     "url": "https://www.youtube.com/watch?v=9jLoij3DZXQ",
     "status": "published"
   },
   {
     "id": "LKXknw-pTTM",
-    "title": "منهجية تطوير العلامة التجارية — Brand Development Process",
-    "type": "YouTube",
+    "title": "سيروم Ellavem لنمو الشعر",
+    "type": "إعلان منتج بالـAI",
     "url": "https://www.youtube.com/watch?v=LKXknw-pTTM",
     "status": "published"
   },
   {
     "id": "fZUSpuskDxM",
-    "title": "حملة إطلاق تقنية — Tech Launch Campaign",
-    "type": "تسويق",
+    "title": "إعلان Relax Mattress بالـAI",
+    "type": "إعلان منتج بالـAI",
     "url": "https://www.youtube.com/watch?v=fZUSpuskDxM",
     "status": "published"
   },
   {
     "id": "C_jE0FHW6ZQ",
-    "title": "مستقبل الذكاء الاصطناعي في التسويق — Future of AI in Marketing",
-    "type": "بودكاست",
+    "title": "لوجو أنيميشن لـAd-Master",
+    "type": "لوجو أنيميشن",
     "url": "https://www.youtube.com/watch?v=C_jE0FHW6ZQ",
     "status": "published"
   },
   {
     "id": "Huug1df6Xq8",
-    "title": "مقطع قصير — مسار التصميم (AI Short)",
-    "type": "Short",
+    "title": "كشف هوية القاضي بلوجو ثلاثي الأبعاد بالـAI",
+    "type": "لوجو أنيميشن",
     "url": "https://www.youtube.com/shorts/Huug1df6Xq8",
     "status": "published"
   },
   {
     "id": "YDLYVIZwk4M",
-    "title": "مقطع قصير — الكشف عن الهوية (AI Short)",
-    "type": "Short",
+    "title": "إعلان منتجات شعر وعناية بالبشرة بالـAI",
+    "type": "إعلان منتج بالـAI",
     "url": "https://www.youtube.com/shorts/YDLYVIZwk4M",
     "status": "published"
   }

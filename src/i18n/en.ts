@@ -100,6 +100,7 @@ export const en: TranslationDictionary = {
     "toolsAndTechnologies": "Tools & Technologies",
     "implementationWorkflow": "Implementation Workflow",
     "verifiedScreenshots": "Verified Screenshots",
+    "videos": "Video",
     "documentedResults": "Verified Outcomes",
     "relatedProjects": "Related Projects",
     "projectLinks": "Project Links",

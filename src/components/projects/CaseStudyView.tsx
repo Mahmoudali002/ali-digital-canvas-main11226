@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { CaseStudyRecord, EcommerceCaseStudyDetails, ProjectRecord } from "@/content/types";
 import { useLocale } from "@/i18n/use-locale";
 import { assetUrl } from "@/lib/asset-url";
+import { getYoutubeId, isYoutubeShort } from "@/lib/youtube";
 import ProjectCard from "./ProjectCard";
 
 interface CaseStudyViewProps {
@@ -223,6 +224,46 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
                   </li>
                 ))}
               </ol>
+            </section>
+          )}
+
+          {caseStudy.videos && caseStudy.videos.length > 0 && (
+            <section className="executive-card rounded-2xl p-6 md:p-8">
+              <h2 className="font-heading text-xl font-semibold text-foreground">
+                {t.caseStudy.videos}
+              </h2>
+              <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+                {caseStudy.videos.map((video) => {
+                  const ytId = getYoutubeId(video.url) || video.id;
+                  const isShort = isYoutubeShort(video.url);
+                  return (
+                    <figure
+                      key={video.url}
+                      className="overflow-hidden rounded-xl border border-border bg-surface-elevated"
+                    >
+                      <div
+                        className={
+                          isShort
+                            ? "relative mx-auto aspect-[9/16] w-full max-w-[320px] bg-black"
+                            : "relative aspect-video w-full bg-black"
+                        }
+                      >
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${ytId}`}
+                          title={video.title}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          className="absolute inset-0 h-full w-full"
+                        />
+                      </div>
+                      <figcaption className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
+                        {video.title}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
             </section>
           )}
 

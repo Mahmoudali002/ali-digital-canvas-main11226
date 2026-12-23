@@ -147,7 +147,16 @@ export const arCaseStudies: CaseStudyRecord[] = [
     "proposedSolution": "تسويق رقمي مبني على المنطقة نفسها: قراءة الجمهور اللي بيشتري مراتب في حلوان، محتوى بيعرض المنتج ويوضّح الفرق بين الأنواع، وحملات ممولة على فيسبوك وميتا توصل لنفس الجمهور، مع متابعة الطلبات يوم بيوم عشان نعرف أي حملة بتجيب أوردر وأيها بتصرف من غير نتيجة.",
     "toolsAndTechnologies": ["Facebook", "Meta Ads"],
     "implementationWorkflow": ["تحديد حالة السوق والجمهور", "خطة محتوى للمنتجات", "حملات ممولة على فيسبوك وميتا", "متابعة الطلبات يوم بيوم", "تحسين الحملات على اللي بيجيب نتيجة"],
-        "screenshots": [
+            "videos": [
+      {
+        "id": "sy_cPdIgeac",
+        "title": "إعلان القاضي بالـAI",
+        "type": "شورت",
+        "url": "https://www.youtube.com/shorts/sy_cPdIgeac",
+        "status": "published"
+      }
+    ],
+"screenshots": [
       {
         "src": "/images/projects/elqady-facebook-page.webp",
         "alt": "صفحة القاضي للمراتب على فيسبوك: اسم الصفحة والتصنيف وعدد المتابعين والمنشورات"

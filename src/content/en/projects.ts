@@ -70,7 +70,29 @@ export const enProjects: ProjectRecord[] = [
     "category": "digital-marketing",
     "status": "published",
     "featured": true,
-    "stack": []
+    "stack": [],
+    "coverImage": {
+      "src": "/images/projects/admaster-facebook-page.webp",
+      "alt": "The AdMaster Facebook page",
+      "width": 1080,
+      "height": 430
+    }
+  },
+  {
+    "slug": "ai-product-ad-cgi",
+    "title": "AI Product Ad (CGI)",
+    "role": "AI video production",
+    "summary": "A product ad built entirely with AI: Flux visuals and Kling motion, with no film crew and no studio.",
+    "category": "digital-marketing",
+    "status": "published",
+    "featured": false,
+    "stack": ["Flux", "Kling AI", "CapCut"],
+    "extraLinks": [
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/shorts/3R4WQkKAD2U"
+      }
+    ]
   },
   {
     "slug": "mobile-magic-ecommerce",
