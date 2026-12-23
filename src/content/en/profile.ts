@@ -3,7 +3,7 @@ import type { ProfileContent } from "../types";
 export const enProfile: ProfileContent = {
   "name": "Mahmoud Ali",
   "monogram": "MA",
-  "roleBadge": "Founder & CEO, Mobile Magic",
+  "roleBadge": "AI Consultant · Founder, Mobile Magic",
   "titles": [
     "Founder & CEO, Mobile Magic",
     "AI Strategist",

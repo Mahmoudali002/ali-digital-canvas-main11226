@@ -3,7 +3,7 @@ import type { ProfileContent } from "../types";
 export const arProfile: ProfileContent = {
   "name": "محمود علي",
   "monogram": "MA",
-  "roleBadge": "المؤسس والرئيس التنفيذي لـ Mobile Magic",
+  "roleBadge": "مستشار ذكاء اصطناعي · مؤسس Mobile Magic",
   "titles": [
     "المؤسس والرئيس التنفيذي لـ Mobile Magic",
     "خبير استراتيجيات الذكاء الاصطناعي",
