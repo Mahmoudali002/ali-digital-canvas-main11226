@@ -1,0 +1,1 @@
+function n(t){var r;if(!t)return"";const u=/^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/,e=t.match(u);if(e&&((r=e[2])==null?void 0:r.length)===11)return e[2];const o=t.match(/shorts\/([^?&#]+)/);return o&&o[1]?o[1]:""}function s(t){return/youtube\.com\/shorts\//i.test(t)}export{n as g,s as i};
