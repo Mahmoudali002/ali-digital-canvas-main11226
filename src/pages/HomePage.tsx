@@ -47,7 +47,16 @@ export function HomePage() {
     }, []),
   ];
   const services = repo.getPublishedServices(locale);
-  const creativeItems = repo.getPublishedCreativeItems(locale).slice(0, 3);
+  const HOME_CREATIVE_SLUGS = ["ai-product-ads", "logo-animation", "generative-pattern"];
+  const allCreativeItems = repo.getPublishedCreativeItems(locale);
+  const creativeItems = [
+    ...HOME_CREATIVE_SLUGS.map((slug) => allCreativeItems.find((item) => item.slug === slug)),
+    ...allCreativeItems,
+  ]
+    .filter((item, index, arr): item is (typeof allCreativeItems)[number] =>
+      Boolean(item) && arr.findIndex((candidate) => candidate?.slug === item?.slug) === index,
+    )
+    .slice(0, 3);
   const skills = repo.getPublishedSkills(locale);
   const experience = repo.getPublishedExperience(locale);
   const certifications = repo.getPublishedCertifications(locale);
