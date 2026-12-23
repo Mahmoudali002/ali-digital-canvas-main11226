@@ -24,8 +24,8 @@ describe("Content schemas, publication-state filtering, and validation rules", (
   });
 
   it("hides all unverified projects, drafts, certifications, creative items, and Mobile Magic draft from public queries", () => {
-    assert.equal(defaultContentRepository.getPublishedProjects("en").length, 7);
-    assert.equal(defaultContentRepository.getPublishedProjects("ar").length, 7);
+    assert.equal(defaultContentRepository.getPublishedProjects("en").length, 8);
+    assert.equal(defaultContentRepository.getPublishedProjects("ar").length, 8);
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("en", "mobile-magic"), null);
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("ar", "mobile-magic"), null);
     assert.equal(defaultContentRepository.getPublishedCertifications("en").length, 2);

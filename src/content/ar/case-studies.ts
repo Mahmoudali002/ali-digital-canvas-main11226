@@ -2,6 +2,40 @@ import type { CaseStudyRecord } from "../types";
 
 export const arCaseStudies: CaseStudyRecord[] = [
   {
+    "slug": "photoshop-mcp-automation",
+    "title": "أتمتة إنتاج فوتوشوب بالكامل — من أيام لساعات",
+    "shortSummary": "ربط Adobe Photoshop MCP بـGoogle Antigravity، فبقى إنتاج الفوتوشوب في الاستوديو يتم بالأوامر: اللي كان بياخد أيام بقى بيخلص في ساعات.",
+    "category": "ai-agents",
+    "status": "published",
+    "role": "بناء أتمتة وتدريب فريق",
+    "client": "استوديو دريم — شركة دعاية وإعلان",
+    "objectives": [
+      "إخراج إنتاج الفوتوشوب المتكرر من الشغل اليدوي.",
+      "تمكين الفريق كله من تنفيذ التصميم بالأوامر."
+    ],
+    "businessProblem": "شركة دعاية وإعلان بتنتج شغل فوتوشوب بكميات كبيرة، وكل تصميم بيتعمل بإيد. الضغط بيزيد مع كل حملة، والفريق بيقعد أيام على شغل متكرر.",
+    "proposedSolution": "وصّلت Adobe Photoshop MCP بـGoogle Antigravity، وبقى الشغل كله بيتعمل من خلاله — الفريق بيدي الأوامر والتنفيذ بيتم جوه فوتوشوب. ودرّبت الفريق كله يشتغل بالطريقة دي.",
+    "toolsAndTechnologies": ["Google Antigravity", "Adobe Photoshop MCP"],
+    "implementationWorkflow": [
+      "ربط Adobe Photoshop MCP بـGoogle Antigravity.",
+      "تشغيل خطوات الإنتاج من خلال Antigravity بدل الشغل اليدوي.",
+      "تدريب الفريق كله على الطريقة الجديدة."
+    ],
+    "screenshots": [
+      {
+        "src": "/images/projects/photoshop-mcp-automation.svg",
+        "alt": "رسم توضيحي لمسار العمل: Google Antigravity يتصل بـPhotoshop MCP وينتج الملفات النهائية",
+        "caption": "رسم توضيحي لمسار العمل — ليس صورة من شغل الاستوديو.",
+        "width": 1200,
+        "height": 630
+      }
+    ],
+    "results": [
+      "اللي كان بياخد أيام بقى بيخلص في ساعات."
+    ],
+    "relatedSlugs": ["elqady-mattresses", "admaster-page"]
+  },
+  {
     "slug": "mobile-magic",
     "title": "Mobile Magic",
     "shortSummary": "نموذج دراسة حالة متكامل لتوثيق النشاط التجاري لـ Mobile Magic والهوية البصرية والموقع الإلكتروني والتجارة الإلكترونية والتسويق الرقمي وإنتاج المحتوى بالذكاء الاصطناعي والأتمتة — محفوظ في حالة المسودة لحين اعتماد الأدلة.",

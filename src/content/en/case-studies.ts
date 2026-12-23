@@ -2,6 +2,40 @@ import type { CaseStudyRecord } from "../types";
 
 export const enCaseStudies: CaseStudyRecord[] = [
   {
+    "slug": "photoshop-mcp-automation",
+    "title": "Fully automated Photoshop production — from days to hours",
+    "shortSummary": "Connecting Adobe Photoshop MCP to Google Antigravity moved the studio's Photoshop production to commands: work that took days now finishes in hours.",
+    "category": "ai-agents",
+    "status": "published",
+    "role": "Automation build and team training",
+    "client": "Dream Studio — an advertising agency",
+    "objectives": [
+      "Take repetitive Photoshop production out of manual work.",
+      "Get the whole team producing designs through commands."
+    ],
+    "businessProblem": "An advertising agency producing Photoshop work at volume, where every design is made by hand. Pressure rises with every campaign, and the team spends days on repetitive work.",
+    "proposedSolution": "I connected Adobe Photoshop MCP to Google Antigravity, and the work now runs through it — the team gives the commands and execution happens inside Photoshop. I trained the whole team to work this way.",
+    "toolsAndTechnologies": ["Google Antigravity", "Adobe Photoshop MCP"],
+    "implementationWorkflow": [
+      "Connecting Adobe Photoshop MCP to Google Antigravity.",
+      "Running the production steps through Antigravity instead of by hand.",
+      "Training the whole team on the new way of working."
+    ],
+    "screenshots": [
+      {
+        "src": "/images/projects/photoshop-mcp-automation.svg",
+        "alt": "Diagram of the workflow: Google Antigravity connects to Photoshop MCP and produces the final files",
+        "caption": "Illustration of the setup — not a screenshot of the studio's work.",
+        "width": 1200,
+        "height": 630
+      }
+    ],
+    "results": [
+      "Work that took days now finishes in hours."
+    ],
+    "relatedSlugs": ["elqady-mattresses", "admaster-page"]
+  },
+  {
     "slug": "mobile-magic",
     "title": "Mobile Magic",
     "shortSummary": "Executive transformation case study template documenting Mobile Magic's brand identity, e-commerce presence, digital marketing, AI content production, automation, and technical implementation — held in draft pending approved evidence.",

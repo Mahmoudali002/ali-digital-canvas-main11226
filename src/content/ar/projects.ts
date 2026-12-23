@@ -3,6 +3,24 @@ import type { ProjectRecord } from "../types";
 // Only records with status "published" are rendered on public routes.
 export const arProjects: ProjectRecord[] = [
   {
+    "slug": "photoshop-mcp-automation",
+    "caseStudySlug": "photoshop-mcp-automation",
+    "title": "أتمتة إنتاج فوتوشوب بالكامل",
+    "role": "بناء أتمتة وتدريب فريق",
+    "summary": "ربط Adobe Photoshop MCP بـGoogle Antigravity: الفريق بيدي الأوامر والتنفيذ بيتم جوه فوتوشوب، واللي كان بياخد أيام بقى بيخلص في ساعات.",
+    "category": "ai-agents",
+    "status": "published",
+    "featured": true,
+    "stack": ["Google Antigravity", "Adobe Photoshop MCP"],
+    "coverImage": {
+      "src": "/images/projects/photoshop-mcp-automation.svg",
+      "alt": "رسم توضيحي: Google Antigravity ← Photoshop MCP ← الملفات النهائية",
+      "width": 1200,
+      "height": 630
+    },
+    "extraLinks": []
+  },
+  {
     "slug": "mobile-magic-store",
     "caseStudySlug": "mobile-magic-store",
     "title": "موبايل ماجيك",
