@@ -22,14 +22,15 @@ function renderForm() {
   );
 }
 
-describe("Contact form (mailto handoff + WhatsApp)", () => {
+describe("Contact form (direct send + WhatsApp + email fallback)", () => {
   it("renders the four fields and both actions", () => {
     renderForm();
     assert.ok(screen.getByLabelText(/full name/i));
     assert.ok(screen.getByLabelText(/email address/i));
     assert.ok(screen.getByLabelText(/subject/i));
     assert.ok(screen.getByLabelText(/message/i));
-    assert.ok(screen.getByRole("button", { name: /open in my email app/i }));
+    assert.ok(screen.getByRole("button", { name: /send message/i }));
+    assert.ok(screen.getByRole("button", { name: /open it in your email app/i }));
     assert.ok(screen.getByRole("link", { name: /send on whatsapp/i }));
   });
 
@@ -49,7 +50,7 @@ describe("Contact form (mailto handoff + WhatsApp)", () => {
     await user.type(screen.getByLabelText(/email address/i), "someone@example.com");
     await user.type(screen.getByLabelText(/subject/i), "Hello");
     await user.type(screen.getByLabelText(/message/i), "short");
-    await user.click(screen.getByRole("button", { name: /open in my email app/i }));
+    await user.click(screen.getByRole("button", { name: /send message/i }));
     assert.ok(screen.getByText(/message must be between/i));
   });
 });

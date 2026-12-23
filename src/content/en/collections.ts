@@ -186,7 +186,6 @@ export const enServiceOffers: ServiceOfferRecord[] = [
       "Identifying three to five use cases in numbers: the time and cost each one saves.",
       "Delivering a written roadmap: the first automation, the tools needed, the expected monthly cost, and a success measure for each step."
     ],
-    "note": "Price excludes tax. 50% is paid upfront.",
     "icon": "compass",
     "status": "published"
   },

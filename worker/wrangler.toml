@@ -1,0 +1,13 @@
+name = "mahmoud-portfolio-contact"
+main = "telegram-contact.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+# Chat that receives form messages. Fill after the bot's first /start.
+TELEGRAM_CHAT_ID = ""
+# Origins allowed to post to this endpoint.
+ALLOWED_ORIGINS = "https://mahmoudali002.github.io"
+
+# The bot token is a secret, never a var:
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN

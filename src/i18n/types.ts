@@ -210,6 +210,14 @@ export interface TranslationDictionary {
       messageLabel: string;
       messagePlaceholder: string;
       submitLabel: string;
+      sendingLabel: string;
+      deliveredTitle: string;
+      deliveredBody: string;
+      failedTitle: string;
+      failedBody: string;
+      rateLimitedTitle: string;
+      rateLimitedBody: string;
+      emailFallbackLabel: string;
       handoffTitle: string;
       handoffBody: string;
       whatsappAction: string;
