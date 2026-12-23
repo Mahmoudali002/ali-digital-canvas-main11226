@@ -37,6 +37,9 @@ export function isContactEndpointConfigured(): boolean {
 }
 
 export const CONTACT_RATE_LIMIT_MS = 60_000;
+
+/** Never leave a visitor staring at a spinner: give up and offer the fallbacks. */
+export const CONTACT_TIMEOUT_MS = 12_000;
 const RATE_LIMIT_KEY = "mahmoud_portfolio_contact_sent_at";
 
 export function contactRateLimitRemainingMs(now = Date.now()): number {
@@ -71,9 +74,15 @@ export async function submitContactForm(
     `— ${payload.fullName}${payload.email ? ` (${payload.email})` : ""}`,
   ].join("\n");
 
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller
+    ? setTimeout(() => controller.abort(), CONTACT_TIMEOUT_MS)
+    : null;
+
   try {
     const response = await fetchImpl(CONTACT_ENDPOINT, {
       method: "POST",
+      ...(controller ? { signal: controller.signal } : {}),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
@@ -119,6 +128,8 @@ export async function submitContactForm(
 
     return { status: "error", message: data.message };
   } catch {
-    return { status: "error" };
+    return { status: "error", message: "request-failed" };
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
