@@ -179,7 +179,10 @@ export const en: TranslationDictionary = {
     "ctaLabel": "Start this service",
     "termsNote": "Prices exclude tax. 50% is paid upfront.",
     "closingTitle": "Not sure which service fits?",
-    "closingBody": "Send a short description of your business and I will tell you where to start and what the first step is."
+    "closingBody": "Send a short description of your business and I will tell you where to start and what the first step is.",
+    "faqEyebrow": "FAQ",
+    "faqTitle": "The questions that stop the first step.",
+    "faqDescription": "Direct answers on cost, timing, tools, and what I need from you."
   },
   "contact": {
     "eyebrow": "Contact",

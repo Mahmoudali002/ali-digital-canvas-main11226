@@ -185,6 +185,9 @@ export interface TranslationDictionary {
     termsNote: string;
     closingTitle: string;
     closingBody: string;
+    faqEyebrow: string;
+    faqTitle: string;
+    faqDescription: string;
   };
   contact: {
     eyebrow: string;

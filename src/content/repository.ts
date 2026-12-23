@@ -6,6 +6,7 @@ import type {
   CreativeGalleryItem,
   EducationRecord,
   ExperienceRecord,
+  FaqItemRecord,
   LanguageRecord,
   LocaleContentBundle,
   NavigationItem,
@@ -32,6 +33,7 @@ export interface ContentRepository {
   getRelatedProjects(locale: Locale, slug: string): ProjectRecord[];
   getPublishedServices(locale: Locale): ServiceRecord[];
   getPublishedServiceOffers(locale: Locale): ServiceOfferRecord[];
+  getPublishedFaqItems(locale: Locale): FaqItemRecord[];
   getPublishedSkills(locale: Locale): SkillGroup[];
   getPublishedExperience(locale: Locale): ExperienceRecord[];
   getPublishedEducation(locale: Locale): EducationRecord[];
@@ -97,6 +99,10 @@ export class LocalContentRepository implements ContentRepository {
 
   getPublishedServiceOffers(locale: Locale): ServiceOfferRecord[] {
     return this.bundles[locale].serviceOffers.filter((s) => s.status === "published");
+  }
+
+  getPublishedFaqItems(locale: Locale): FaqItemRecord[] {
+    return this.bundles[locale].faqItems.filter((f) => f.status === "published");
   }
 
   getPublishedSkills(locale: Locale): SkillGroup[] {

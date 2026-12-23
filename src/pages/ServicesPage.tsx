@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock, Compass, Workflow, Bot, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Clock, Compass, Workflow, Bot, Sparkles, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import SeoHead from "@/components/layout/SeoHead";
 import Reveal from "@/components/portfolio/Reveal";
@@ -16,6 +16,17 @@ export function ServicesPage() {
   const { locale, t, localizedPath } = useLocale();
   const repo = useContentRepository();
   const offers = repo.getPublishedServiceOffers(locale);
+  const faqItems = repo.getPublishedFaqItems(locale);
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
 
   return (
     <>
@@ -119,6 +130,38 @@ export function ServicesPage() {
           {t.services.termsNote}
         </p>
       </section>
+
+
+      {faqItems.length > 0 && (
+        <section id="faq" className="container-custom pb-20">
+          <SectionHeader
+            eyebrow={t.services.faqEyebrow}
+            title={t.services.faqTitle}
+            description={t.services.faqDescription}
+          />
+          <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {faqItems.map((item) => (
+              <details
+                key={item.id}
+                className="executive-card group rounded-2xl p-5 text-start [&_summary::-webkit-details-marker]:hidden"
+              >
+                <summary className="flex cursor-pointer items-start justify-between gap-3 font-heading text-sm font-semibold text-foreground">
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
+        </section>
+      )}
 
       <section className="container-custom pb-20">
         <div className="executive-card rounded-2xl p-8 md:p-10">

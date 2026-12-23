@@ -1,5 +1,6 @@
 import type {
   CertificationRecord,
+  FaqItemRecord,
   CreativeGalleryItem,
   EducationRecord,
   ExperienceRecord,
@@ -219,6 +220,45 @@ export const enServiceOffers: ServiceOfferRecord[] = [
     ],
     "note": "Up to 20 participants. A full day is EGP 30,000.",
     "icon": "bot",
+    "status": "published"
+  }
+];
+
+export const enFaqItems: FaqItemRecord[] = [
+  {
+    "id": "cost-and-time",
+    "question": "What does it cost and how long does it take?",
+    "answer": "The diagnostic starts at EGP 12,000 and takes two to three weeks. Automation builds start at EGP 25,000 and take three to six weeks. Team training starts at EGP 18,000 and runs for one day. Prices exclude tax, and 50% is paid upfront.",
+    "status": "published"
+  },
+  {
+    "id": "technical-team",
+    "question": "Do I need a technical team or existing infrastructure?",
+    "answer": "No. The work starts from your processes, not from technology. If you have a technical team we work with them; if not, I prepare everything and hand it over documented and ready to run.",
+    "status": "published"
+  },
+  {
+    "id": "existing-tools",
+    "question": "Do you work on my current tools or replace them?",
+    "answer": "I start with what you already use: Excel, WhatsApp, Google Sheets, and whatever CRM you run. I only replace a tool when the tool itself is the problem, and I explain why before changing anything.",
+    "status": "published"
+  },
+  {
+    "id": "what-i-need",
+    "question": "What do you need from me to start?",
+    "answer": "One session with you, a description of the process that eats your time, and access to real data or a sample of it. Nothing technical is required from you.",
+    "status": "published"
+  },
+  {
+    "id": "after-delivery",
+    "question": "What happens after delivery if the tool does not work?",
+    "answer": "Every delivery carries a success measure agreed at the start. During the follow-up month included in the offer, fixing it is on me. If the measure is not met, we go back to the previous step and fix it.",
+    "status": "published"
+  },
+  {
+    "id": "vs-large-company",
+    "question": "What is different from a large company?",
+    "answer": "A large company hands you a team and a big project. I build the first tool myself, so it starts small and grows by the numbers, and everything delivered is documented so you can continue without me.",
     "status": "published"
   }
 ];

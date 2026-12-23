@@ -206,6 +206,14 @@ export interface ServiceRecord {
   status: PublicationStatus;
 }
 
+/** One question and answer in the Services page FAQ. */
+export interface FaqItemRecord {
+  id: string;
+  question: string;
+  answer: string;
+  status: PublicationStatus;
+}
+
 /** A priced service offer on the Services page. */
 export interface ServiceOfferRecord {
   id: string;
@@ -291,6 +299,7 @@ export interface LocaleContentBundle {
   certifications: CertificationRecord[];
   services: ServiceRecord[];
   serviceOffers: ServiceOfferRecord[];
+  faqItems: FaqItemRecord[];
   creativeGallery: CreativeGalleryItem[];
   videos: VideoRecord[];
   testimonials: TestimonialRecord[];
