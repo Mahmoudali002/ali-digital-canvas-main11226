@@ -270,7 +270,7 @@ export function CaseStudyView({ caseStudy, relatedProjects }: CaseStudyViewProps
           {caseStudy.screenshots && caseStudy.screenshots.length > 0 && (
             <section className="executive-card rounded-2xl p-6 md:p-8">
               <h2 className="font-heading text-xl font-semibold text-foreground">
-                {t.caseStudy.verifiedScreenshots}
+                {caseStudy.screenshotsHeading ?? t.caseStudy.verifiedScreenshots}
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-6">
                 {caseStudy.screenshots.map((shot) => (

@@ -139,6 +139,8 @@ export interface CaseStudyRecord {
   toolsAndTechnologies: string[];
   implementationWorkflow?: string[];
   screenshots?: ImageAsset[];
+  /** Optional heading override for the screenshots section. */
+  screenshotsHeading?: string;
   videos?: VideoRecord[];
   results?: string[];
   links?: ProjectLinks;

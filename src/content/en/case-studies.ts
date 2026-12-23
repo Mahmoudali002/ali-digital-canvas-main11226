@@ -21,6 +21,7 @@ export const enCaseStudies: CaseStudyRecord[] = [
       "Running the production steps through Antigravity instead of by hand.",
       "Training the whole team on the new way of working."
     ],
+    "screenshotsHeading": "Illustration of the flow",
     "screenshots": [
       {
         "src": "/images/projects/photoshop-mcp-automation.svg",

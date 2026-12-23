@@ -21,9 +21,10 @@ export const arCaseStudies: CaseStudyRecord[] = [
       "تشغيل خطوات الإنتاج من خلال Antigravity بدل الشغل اليدوي.",
       "تدريب الفريق كله على الطريقة الجديدة."
     ],
+    "screenshotsHeading": "رسم توضيحي للمسار",
     "screenshots": [
       {
-        "src": "/images/projects/photoshop-mcp-automation.svg",
+        "src": "/images/projects/photoshop-mcp-automation-ar.svg",
         "alt": "رسم توضيحي لمسار العمل: Google Antigravity يتصل بـPhotoshop MCP وينتج الملفات النهائية",
         "caption": "رسم توضيحي لمسار العمل — ليس صورة من شغل الاستوديو.",
         "width": 1200,
