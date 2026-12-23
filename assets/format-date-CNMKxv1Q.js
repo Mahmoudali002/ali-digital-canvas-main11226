@@ -1,0 +1,1 @@
+function a(e,t){const n=new Date(`${e}T00:00:00Z`);return Number.isNaN(n.getTime())?e:new Intl.DateTimeFormat(t==="ar"?"ar-EG-u-nu-latn":"en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(n)}export{a as f};
