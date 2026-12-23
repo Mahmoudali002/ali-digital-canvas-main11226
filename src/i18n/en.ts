@@ -148,7 +148,7 @@ export const en: TranslationDictionary = {
   },
   "about": {
     "eyebrow": "About Mahmoud Ali",
-    "title": "Founder & CEO of Mobile Magic — uniting business execution, IT systems, and Generative AI.",
+    "title": "AI consulting for small and medium businesses — from the process to a tool that runs.",
     "portraitAlt": "Portrait of Mahmoud Ali",
     "retailTitle": "From inside commerce, not from outside it",
     "retailBody": "Fifteen years in commerce, running a business myself and working with small retail businesses: mattresses, personal care, and advertising. Their decisions are measured in time, cost and orders, so I start from the process and the number, then pick the tool.",
