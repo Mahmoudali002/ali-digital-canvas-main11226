@@ -134,11 +134,14 @@ export const enCaseStudies: CaseStudyRecord[] = [
       "Bring orders back to a showroom that had lost them.",
       "Build a digital presence for the brand beside the showroom."
     ],
-    "businessProblem": "A week to ten days passed with no order at all.",
-    "proposedSolution": "Digital marketing for the brand: content that shows the product, and paid campaigns that reach the area audience.",
+    "businessProblem": "A mattress showroom in Hadayek Helwan where a week to ten days could pass with no order at all. The product was not the problem: the showroom was there and so was the neighbourhood, but nobody in the area was seeing it.",
+    "proposedSolution": "Digital marketing built on the area itself: read the audience that buys mattresses in Helwan, produce content that shows the product and explains the difference between the ranges, run paid campaigns on Facebook and Meta Ads to that same audience, and follow the orders day by day so it is clear which campaign brings an order and which spends without one.",
     "toolsAndTechnologies": ["Facebook", "Meta Ads"],
-    "implementationWorkflow": ["Reading the market and the audience", "Product content", "Paid campaigns", "Following the orders"],
-    "results": [],
+    "implementationWorkflow": ["Reading the market and the audience", "A product content plan", "Paid campaigns on Facebook and Meta Ads", "Following the orders day by day", "Optimising the campaigns toward what produces"],
+    "results": [
+      "The showroom went from a week to ten days with no order at all, to 3–4 orders a day.",
+      "The brand gained a digital presence beside the showroom, reaching the area it sells in."
+    ],
     "relatedSlugs": ["haircare-page", "mobile-magic-store"]
   },
   {
