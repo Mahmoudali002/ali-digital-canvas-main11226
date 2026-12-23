@@ -216,7 +216,7 @@ export const enArticles: ArticleRecord[] = [
       "A practical guide for shop owners: how to produce professional product images with a phone and AI, what not to do with them, and how to keep the brand looking consistent.",
     excerpt:
       "You do not need a studio or a photographer for every product. You need a clean shot, a repeatable process, and rules that protect the brand.",
-    status: "draft",
+    status: "published",
     publishedAt: "2026-12-23",
     readingMinutes: 6,
     tags: ["product photos", "AI for online shops", "e-commerce"],
@@ -375,7 +375,7 @@ export const enArticles: ArticleRecord[] = [
       "A practical comparison, not a theoretical one: which tool to choose for your email, reports, files and spreadsheets, and how to test it yourself in half an hour before paying for a subscription.",
     excerpt:
       "The question is not which one is strongest. It is which one fits the task in front of you. A decision guide for each office task.",
-    status: "draft",
+    status: "published",
     publishedAt: "2026-12-23",
     readingMinutes: 7,
     tags: ["AI tools", "office work", "choosing tools"],
@@ -487,7 +487,7 @@ export const enArticles: ArticleRecord[] = [
         id: "my-work",
         heading: "From my own work",
         paragraphs: [
-          "I use all three, and each has its place: one for writing and analysis, one for images and the files inside my Google account, and one for long files and code.",
+          "People doing serious work usually use more than one tool, and each has its place: one for writing and analysis, one for images and the files inside a Google account, and one for long files and code.",
           "What I have learned is that the difference is not in the tool, it is in the prompt and in knowing what to ask. The same tool gives a weak result from a weak question.",
           "In companies, the biggest risk is not which tool you choose, it is every employee working with a different tool in a different way. Standardising saves more than upgrading."
         ]
