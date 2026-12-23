@@ -10,7 +10,7 @@ export const enProfile: ProfileContent = {
     "Creative Technologist",
     "Digital Innovation Leader"
   ],
-  "tagline": "Guiding businesses from commercial strategy to practical Generative AI systems, intelligent automation, and creative digital execution.",
+  "tagline": "I help small and medium business owners turn AI into tools that actually work: automated replies and follow-up, less manual work, and faster, cheaper content and marketing.",
   "bio": "I'm Mahmoud Ali — Founder & CEO of Mobile Magic, AI Strategist, Creative Technologist, and Digital Innovation Leader based in Cairo, Egypt. My background unites business administration, entrepreneurship, and commercial trading with IT infrastructure, network administration, Python software development, Generative AI, Prompt Engineering, automation agents, and digital content production.",
   "location": "Cairo, Egypt",
   "email": "mahmoudali002@gmail.com",

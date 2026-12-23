@@ -16,6 +16,7 @@ const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
 const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage"));
 const CreativePage = lazy(() => import("@/pages/CreativePage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
+const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
@@ -37,6 +38,7 @@ export function AppRoutes() {
         <Route path="/projects/:slug" element={<LocaleRedirect targetPath="/projects" useSlugParam />} />
         <Route path="/creative" element={<LocaleRedirect targetPath="/creative" />} />
         <Route path="/about" element={<LocaleRedirect targetPath="/about" />} />
+        <Route path="/services" element={<LocaleRedirect targetPath="/services" />} />
         <Route path="/contact" element={<LocaleRedirect targetPath="/contact" />} />
 
         {/* Canonical localized routes: /en/* and /ar/* */}
@@ -46,6 +48,7 @@ export function AppRoutes() {
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="creative" element={<CreativePage />} />
           <Route path="about" element={<AboutPage />} />
+          <Route path="services" element={<ServicesPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>

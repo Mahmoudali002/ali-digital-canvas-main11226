@@ -29,10 +29,12 @@ export const en: TranslationDictionary = {
     "projects": "Projects",
     "creative": "Creative Lab",
     "about": "About",
+    "services": "Services",
     "contact": "Contact",
     "primaryAria": "Primary navigation"
   },
   "home": {
+    "heroBadge": "AI consulting for small and medium businesses",
     "featuredEyebrow": "Featured Projects",
     "featuredTitle": "Selected work I built or rebuilt myself.",
     "featuredDescription": "The store, the pages and the campaigns: I built them and ran them myself.",
@@ -148,6 +150,8 @@ export const en: TranslationDictionary = {
     "eyebrow": "About Mahmoud Ali",
     "title": "Founder & CEO of Mobile Magic — uniting business execution, IT systems, and Generative AI.",
     "portraitAlt": "Portrait of Mahmoud Ali",
+    "retailTitle": "From inside commerce, not from outside it",
+    "retailBody": "Fifteen years in commerce, running a business myself and working with small retail businesses: mattresses, personal care, and advertising. Their decisions are measured in time, cost and orders, so I start from the process and the number, then pick the tool.",
     "pillarsHeading": "Multidisciplinary Foundation",
     "skillsEyebrow": "Technical & Creative Stack",
     "skillsTitle": "Capabilities spanning software, infrastructure, AI systems, and creative production.",
@@ -163,6 +167,19 @@ export const en: TranslationDictionary = {
     "certificationsTitle": "Certifications and teaching.",
     "certificationsEmpty": "No certifications listed yet.",
     "verifyCredential": "Verify Credential"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Three services, clear steps.",
+    "description": "Each one has a starting price, an expected duration, and three steps that show exactly what happens.",
+    "audienceLabel": "Who it is for",
+    "priceLabel": "Starts from",
+    "durationLabel": "Duration",
+    "stepsLabel": "How it runs",
+    "ctaLabel": "Start this service",
+    "termsNote": "Prices exclude tax. 50% is paid upfront.",
+    "closingTitle": "Not sure which service fits?",
+    "closingBody": "Send a short description of your business and I will tell you where to start and what the first step is."
   },
   "contact": {
     "eyebrow": "Contact",

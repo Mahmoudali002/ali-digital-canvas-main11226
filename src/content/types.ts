@@ -53,6 +53,7 @@ export type RouteKey =
   | "projectDetail"
   | "creative"
   | "about"
+  | "services"
   | "contact"
   | "notFound";
 
@@ -205,6 +206,25 @@ export interface ServiceRecord {
   status: PublicationStatus;
 }
 
+/** A priced service offer on the Services page. */
+export interface ServiceOfferRecord {
+  id: string;
+  title: string;
+  summary: string;
+  /** Who the offer is for, in one line. */
+  audience: string;
+  /** Starting price, already formatted for the locale. */
+  priceFrom: string;
+  /** Expected duration, already formatted for the locale. */
+  duration: string;
+  /** The three delivery steps, in order. */
+  steps: string[];
+  /** Anything the price does not include. */
+  note?: string;
+  icon: ServiceIconId;
+  status: PublicationStatus;
+}
+
 export interface CreativeGalleryItem {
   slug: string;
   title: string;
@@ -243,7 +263,7 @@ export interface SocialProfile {
 }
 
 export interface NavigationItem {
-  key: "home" | "projects" | "creative" | "about" | "contact";
+  key: "home" | "projects" | "creative" | "about" | "services" | "contact";
   label: string;
   path: string;
 }
@@ -270,6 +290,7 @@ export interface LocaleContentBundle {
   skills: SkillGroup[];
   certifications: CertificationRecord[];
   services: ServiceRecord[];
+  serviceOffers: ServiceOfferRecord[];
   creativeGallery: CreativeGalleryItem[];
   videos: VideoRecord[];
   testimonials: TestimonialRecord[];

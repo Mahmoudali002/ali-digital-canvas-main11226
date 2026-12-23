@@ -27,6 +27,7 @@ const STATIC_ROUTES = [
   { key: "projects", segment: "projects", changefreq: "weekly", priority: "0.9" },
   { key: "creative", segment: "creative", changefreq: "weekly", priority: "0.8" },
   { key: "about", segment: "about", changefreq: "monthly", priority: "0.8" },
+  { key: "services", segment: "services", changefreq: "monthly", priority: "0.9" },
   { key: "contact", segment: "contact", changefreq: "monthly", priority: "0.8" },
 ];
 

@@ -34,10 +34,12 @@ export interface TranslationDictionary {
     projects: string;
     creative: string;
     about: string;
+    services: string;
     contact: string;
     primaryAria: string;
   };
   home: {
+    heroBadge: string;
     featuredEyebrow: string;
     featuredTitle: string;
     featuredDescription: string;
@@ -154,6 +156,8 @@ export interface TranslationDictionary {
     title: string;
     portraitAlt: string;
     pillarsHeading: string;
+    retailTitle: string;
+    retailBody: string;
     skillsEyebrow: string;
     skillsTitle: string;
     skillsDescription: string;
@@ -168,6 +172,19 @@ export interface TranslationDictionary {
     educationTitle: string;
     languagesEyebrow: string;
     languagesTitle: string;
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    audienceLabel: string;
+    priceLabel: string;
+    durationLabel: string;
+    stepsLabel: string;
+    ctaLabel: string;
+    termsNote: string;
+    closingTitle: string;
+    closingBody: string;
   };
   contact: {
     eyebrow: string;

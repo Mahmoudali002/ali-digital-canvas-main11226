@@ -7,6 +7,7 @@ import type {
   NavigationItem,
   RouteKey,
   SeoMeta,
+  ServiceOfferRecord,
   ServiceRecord,
   SkillGroup,
   SocialProfile,
@@ -168,6 +169,57 @@ export const enCertifications: CertificationRecord[] = [
   {
     "id": "prompt-engineering-training",
     "title": "Instructor, AI training course on Prompt Engineering",
+    "status": "published"
+  }
+];
+
+export const enServiceOffers: ServiceOfferRecord[] = [
+  {
+    "id": "ai-diagnostic",
+    "title": "AI diagnostic and roadmap",
+    "summary": "A practical review of how your company works that shows where AI saves real time or cost, and ends with an executable roadmap instead of random tool trials.",
+    "audience": "For a company that wants to know where to start before spending on tools.",
+    "priceFrom": "EGP 12,000",
+    "duration": "Two to three weeks",
+    "steps": [
+      "A diagnostic session with you and your operations team, reviewing current processes and tools.",
+      "Identifying three to five use cases in numbers: the time and cost each one saves.",
+      "Delivering a written roadmap: the first automation, the tools needed, the expected monthly cost, and a success measure for each step."
+    ],
+    "note": "Price excludes tax. 50% is paid upfront.",
+    "icon": "compass",
+    "status": "published"
+  },
+  {
+    "id": "automation-build",
+    "title": "Automation and tool building",
+    "summary": "Building the first system that actually runs: replies to enquiries, customer follow-up or invoicing, working on your real data.",
+    "audience": "For a company with a clear process that eats time every day.",
+    "priceFrom": "EGP 25,000",
+    "duration": "Three to six weeks",
+    "steps": [
+      "Choosing the first process: replies to enquiries, customer follow-up, or invoicing.",
+      "Building the workflow and testing it on your real data for a week.",
+      "Handover with documentation, a two-hour team training, and one month of follow-up."
+    ],
+    "note": "Tool and hosting costs are separate, usually USD 30 to 60 a month.",
+    "icon": "workflow",
+    "status": "published"
+  },
+  {
+    "id": "team-training",
+    "title": "Team training",
+    "summary": "A hands-on workshop where each participant builds a workflow on a real task of their own, so the team leaves with something that runs the week after.",
+    "audience": "For a team that needs to use AI in daily work safely.",
+    "priceFrom": "EGP 18,000",
+    "duration": "One day or three sessions",
+    "steps": [
+      "Agreeing the department and the processes the team will work on.",
+      "A hands-on workshop where each participant builds a workflow on a real task of their own.",
+      "An internal usage guide, and a follow-up session two weeks later."
+    ],
+    "note": "Up to 20 participants. A full day is EGP 30,000.",
+    "icon": "bot",
     "status": "published"
   }
 ];
@@ -634,6 +686,11 @@ export const enNavigation: NavigationItem[] = [
     "path": "/"
   },
   {
+    "key": "services",
+    "label": "Services",
+    "path": "/services"
+  },
+  {
     "key": "projects",
     "label": "Projects",
     "path": "/projects"
@@ -702,6 +759,11 @@ export const enSeo: Record<RouteKey, SeoMeta> = {
     "title": "About Mahmoud Ali — Founder & CEO, Mobile Magic | AI Strategist",
     "description": "Multidisciplinary background spanning business administration, entrepreneurship, IT infrastructure, Python engineering, Generative AI, and creative technology.",
     "ogType": "profile"
+  },
+  "services": {
+    "title": "Services — Mahmoud Ali",
+    "description": "Three services for small and medium businesses: an AI diagnostic and roadmap, automation and tool building, and team training, with starting prices and clear steps.",
+    "ogType": "website"
   },
   "contact": {
     "title": "Contact Mahmoud Ali — AI Strategy, Automation & Creative Technology",

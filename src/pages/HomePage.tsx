@@ -90,7 +90,7 @@ export function HomePage() {
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-3.5 py-1.5">
                 <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
                 <span className="text-xs font-semibold tracking-wide text-primary">
-                  {profile.roleBadge}
+                  {t.home.heroBadge}
                 </span>
               </div>
 

@@ -14,6 +14,7 @@ import type {
   ProjectRecord,
   RouteKey,
   SeoMeta,
+  ServiceOfferRecord,
   ServiceRecord,
   SkillGroup,
   SocialProfile,
@@ -30,6 +31,7 @@ export interface ContentRepository {
   getPublishedCaseStudyBySlug(locale: Locale, slug: string): CaseStudyRecord | null;
   getRelatedProjects(locale: Locale, slug: string): ProjectRecord[];
   getPublishedServices(locale: Locale): ServiceRecord[];
+  getPublishedServiceOffers(locale: Locale): ServiceOfferRecord[];
   getPublishedSkills(locale: Locale): SkillGroup[];
   getPublishedExperience(locale: Locale): ExperienceRecord[];
   getPublishedEducation(locale: Locale): EducationRecord[];
@@ -91,6 +93,10 @@ export class LocalContentRepository implements ContentRepository {
 
   getPublishedServices(locale: Locale): ServiceRecord[] {
     return this.bundles[locale].services.filter((s) => s.status === "published");
+  }
+
+  getPublishedServiceOffers(locale: Locale): ServiceOfferRecord[] {
+    return this.bundles[locale].serviceOffers.filter((s) => s.status === "published");
   }
 
   getPublishedSkills(locale: Locale): SkillGroup[] {

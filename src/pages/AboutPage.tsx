@@ -59,6 +59,15 @@ export function AboutPage() {
               description={profile.bio}
             />
 
+            <div className="executive-card rounded-2xl p-5">
+              <h2 className="font-heading text-sm font-semibold text-foreground">
+                {t.about.retailTitle}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t.about.retailBody}
+              </p>
+            </div>
+
             <div>
               <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 {t.about.pillarsHeading}
