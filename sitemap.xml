@@ -243,4 +243,36 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/ai-product-photos-small-shop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/ai-product-photos-small-shop/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/articles/ai-product-photos-small-shop/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/ai-product-photos-small-shop/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/articles/ai-product-photos-small-shop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/ai-product-photos-small-shop/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/articles/ai-product-photos-small-shop/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/ai-product-photos-small-shop/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/chatgpt-gemini-claude-office-work/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/chatgpt-gemini-claude-office-work/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/articles/chatgpt-gemini-claude-office-work/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/chatgpt-gemini-claude-office-work/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/articles/chatgpt-gemini-claude-office-work/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/chatgpt-gemini-claude-office-work/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/articles/chatgpt-gemini-claude-office-work/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/articles/chatgpt-gemini-claude-office-work/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
