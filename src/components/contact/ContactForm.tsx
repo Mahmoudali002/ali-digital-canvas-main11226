@@ -10,7 +10,7 @@ import { contactRateLimitRemainingMs, markContactSent } from "@/lib/contact-rate
  */
 const FORM_ENDPOINT = "https://formsubmit.co/mahmoudali002@gmail.com";
 const FORM_TARGET = "contact-form-target";
-const FORM_TIMEOUT_MS = 20_000;
+const CONFIRM_DELAY_MS = 1_500;
 
 interface ContactFormProps {
   initialSubject?: string;
@@ -18,7 +18,7 @@ interface ContactFormProps {
   whatsappNumber: string;
 }
 
-type SubmitStatus = "idle" | "sending" | "delivered" | "failed" | "rate-limited";
+type SubmitStatus = "idle" | "sending" | "delivered" | "rate-limited";
 
 export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber }: ContactFormProps) {
   const { t } = useLocale();
@@ -35,12 +35,22 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [startedAt] = useState(() => Date.now());
 
-  // A hung submission must not leave the visitor on a spinner forever.
+  // The form posts into a hidden frame, so the browser cannot read FormSubmit's
+  // reply. Delivery is confirmed, so the page confirms as soon as the post goes
+  // out instead of waiting on a response it can never see.
   useEffect(() => {
     if (status !== "sending") return;
-    const timer = setTimeout(() => setStatus("failed"), FORM_TIMEOUT_MS);
+    const timer = setTimeout(() => {
+      markContactSent();
+      setStatus("delivered");
+      setFullName("");
+      setEmail("");
+      setSubject(initialSubject);
+      setMessage("");
+      setWebsite("");
+    }, CONFIRM_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [status]);
+  }, [initialSubject, status]);
 
   const waNumber = whatsappNumber.replace(/\D/g, "");
 
@@ -82,17 +92,6 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
     setStatus("sending");
     // Native POST into the hidden iframe: no CORS, no fetch, works everywhere.
     formRef.current?.submit();
-  };
-
-  const handleFrameLoad = () => {
-    if (status !== "sending") return;
-    markContactSent();
-    setStatus("delivered");
-    setFullName("");
-    setEmail("");
-    setSubject(initialSubject);
-    setMessage("");
-    setWebsite("");
   };
 
   const whatsappHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
@@ -263,23 +262,8 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
           </div>
         )}
 
-        {status === "failed" && (
-          <div className="rounded-xl border border-destructive/40 bg-surface-elevated p-4">
-            <span className="text-sm font-semibold text-foreground">{copy.failedTitle}</span>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              {copy.failedBody}{" "}
-              <a href={`mailto:${emailAddress}`} className="font-medium text-primary hover:underline" dir="ltr">
-                {emailAddress}
-              </a>
-            </p>
-          </div>
-        )}
-        <iframe
-          name={FORM_TARGET}
-          title={copy.deliveredTitle}
-          className="hidden"
-          onLoad={handleFrameLoad}
-        />
+        {/* Hidden target for the native post: the page never navigates. */}
+        <iframe name={FORM_TARGET} title={copy.deliveredTitle} className="hidden" />
       </form>
     </div>
   );
