@@ -30,9 +30,9 @@ export const enProjects: ProjectRecord[] = [
   {
     "slug": "haircare-page",
     "caseStudySlug": "haircare-page",
-    "title": "Haircare Page",
+    "title": "3ae2a Hanem",
     "role": "Marketing & Content",
-    "summary": "Took over a page that had stalled and rebuilt it with content and paid campaigns.",
+    "summary": "Took over a page that had stalled and rebuilt it with content and paid campaigns: from 11K to 41K followers, with sales up 150-200%.",
     "category": "digital-marketing",
     "status": "published",
     "featured": true,
@@ -60,6 +60,17 @@ export const enProjects: ProjectRecord[] = [
         "href": "https://www.facebook.com/people/%D8%A7%D9%84%D9%82%D8%A7%D8%B6%D9%8A-%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%AA%D8%A8-ElQady/61564932592955/"
       }
     ]
+  },
+  {
+    "slug": "admaster-page",
+    "caseStudySlug": "admaster-page",
+    "title": "AdMaster",
+    "role": "Content & Marketing",
+    "summary": "An advertising and marketing page he built himself: regular marketing tips, with his services marketed through it. It reached 3.8K followers.",
+    "category": "digital-marketing",
+    "status": "published",
+    "featured": true,
+    "stack": []
   },
   {
     "slug": "mobile-magic-ecommerce",

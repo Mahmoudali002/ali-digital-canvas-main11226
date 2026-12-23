@@ -30,9 +30,9 @@ export const arProjects: ProjectRecord[] = [
   {
     "slug": "haircare-page",
     "caseStudySlug": "haircare-page",
-    "title": "صفحة العناية بالشعر",
+    "title": "3ae2a Hanem",
     "role": "تسويق ومحتوى",
-    "summary": "استلم صفحة شبه متوقفة وأعاد تشغيلها بالمحتوى والحملات الممولة.",
+    "summary": "استلم صفحة شبه متوقفة وأعاد تشغيلها بالمحتوى والحملات الممولة: من ١١ ألف إلى ٤١ ألف متابع، ومبيعات زادت ١٥٠–٢٠٠٪.",
     "category": "digital-marketing",
     "status": "published",
     "featured": true,
@@ -60,6 +60,17 @@ export const arProjects: ProjectRecord[] = [
         "href": "https://www.facebook.com/people/%D8%A7%D9%84%D9%82%D8%A7%D8%B6%D9%8A-%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%AA%D8%A8-ElQady/61564932592955/"
       }
     ]
+  },
+  {
+    "slug": "admaster-page",
+    "caseStudySlug": "admaster-page",
+    "title": "AdMaster - اعلاني",
+    "role": "محتوى وتسويق",
+    "summary": "صفحة إعلانات وتسويق بناها بنفسه: نصائح تسويق منتظمة، وخدماته التسويقية تُسوَّق من خلالها. وصلت ٣٫٨ ألف متابع.",
+    "category": "digital-marketing",
+    "status": "published",
+    "featured": true,
+    "stack": []
   },
   {
     "slug": "mobile-magic-ecommerce",

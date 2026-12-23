@@ -120,7 +120,13 @@ export const arCaseStudies: CaseStudyRecord[] = [
     "proposedSolution": "إدارة المحتوى والحملات الممولة على منتجات الصفحة لمدة تقارب السنتين.",
     "toolsAndTechnologies": ["Facebook", "Meta Ads"],
     "implementationWorkflow": ["تحليل حالة الصفحة", "خطة محتوى منتجات", "حملات ممولة", "متابعة الأداء"],
-    "results": [
+        "screenshots": [
+      {
+        "src": "/images/projects/3ae2a-hanem-facebook-page.webp",
+        "alt": "صفحة 3ae2a Hanem على فيسبوك: اسم الصفحة والتصنيف وعدد المتابعين والمنشورات"
+      }
+    ],
+"results": [
       "الصفحة كبرت من ١١ ألف إلى ٤١ ألف متابع.",
       "المبيعات زادت ١٥٠–٢٠٠٪ خلال فترة إدارة الصفحة وحملاتها."
     ],
@@ -141,11 +147,47 @@ export const arCaseStudies: CaseStudyRecord[] = [
     "proposedSolution": "تسويق رقمي مبني على المنطقة نفسها: قراءة الجمهور اللي بيشتري مراتب في حلوان، محتوى بيعرض المنتج ويوضّح الفرق بين الأنواع، وحملات ممولة على فيسبوك وميتا توصل لنفس الجمهور، مع متابعة الطلبات يوم بيوم عشان نعرف أي حملة بتجيب أوردر وأيها بتصرف من غير نتيجة.",
     "toolsAndTechnologies": ["Facebook", "Meta Ads"],
     "implementationWorkflow": ["تحديد حالة السوق والجمهور", "خطة محتوى للمنتجات", "حملات ممولة على فيسبوك وميتا", "متابعة الطلبات يوم بيوم", "تحسين الحملات على اللي بيجيب نتيجة"],
-    "results": [
+        "screenshots": [
+      {
+        "src": "/images/projects/elqady-facebook-page.webp",
+        "alt": "صفحة القاضي للمراتب على فيسبوك: اسم الصفحة والتصنيف وعدد المتابعين والمنشورات"
+      }
+    ],
+"results": [
       "المعرض انتقل من أسبوع إلى عشرة أيام من غير أي طلب، إلى ٣–٤ طلبات في اليوم.",
       "اتبنى حضور رقمي للبراند جنب المعرض، بيوصل لجمهور المنطقة اللي بيبيع فيها."
     ],
     "relatedSlugs": ["haircare-page", "mobile-magic-store"]
+  },
+  {
+    "slug": "admaster-page",
+    "title": "AdMaster - اعلاني",
+    "shortSummary": "صفحة إعلانات وتسويق بناها ويديرها بنفسه: نصائح تسويق تُنشر بانتظام، وخدماته التسويقية تُسوَّق من خلالها.",
+    "category": "digital-marketing",
+    "status": "published",
+    "role": "محتوى وتسويق",
+    "objectives": [
+      "بناء قناة تجيب عملاء لخدماته التسويقية.",
+      "محتوى منتظم يبني ثقة قبل البيع."
+    ],
+    "businessProblem": "خدماته التسويقية كانت محتاجة قناة تجيب له عملاء بشكل مستمر، مش توصيات شخصية بس.",
+    "proposedSolution": "بنى صفحة إعلانات وتسويق، ونزّل عليها محتوى نصائح تسويق بشكل منتظم، واستخدمها كواجهة تسويق لخدماته.",
+    "toolsAndTechnologies": ["Facebook", "Meta Ads"],
+    "implementationWorkflow": [
+      "بناء الصفحة وهوية المحتوى",
+      "محتوى نصائح تسويق منتظم",
+      "استخدام الصفحة كقناة لجذب العملاء"
+    ],
+    "screenshots": [
+      {
+        "src": "/images/projects/admaster-facebook-page.webp",
+        "alt": "صفحة AdMaster - اعلاني على فيسبوك: اسم الصفحة والتصنيف وعدد المتابعين والمنشورات"
+      }
+    ],
+    "results": [
+      "الصفحة وصلت ٣٫٨ ألف متابع كقناة لجذب العملاء."
+    ],
+    "relatedSlugs": ["elqady-mattresses", "haircare-page"]
   },
   {
     "slug": "portfolio-platform",
