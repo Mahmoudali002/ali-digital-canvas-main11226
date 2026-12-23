@@ -68,6 +68,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/services/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/services/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/services/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/services/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/services/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/services/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/contact/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/en/contact/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://mahmoudali002.github.io/ali-digital-canvas-main11226/ar/contact/" />
