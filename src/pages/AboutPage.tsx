@@ -197,9 +197,11 @@ export function AboutPage() {
                   <div className="font-heading text-sm font-semibold text-foreground">
                     {cert.title}
                   </div>
-                  <div className="mt-0.5 text-xs text-muted-foreground">
-                    {cert.organization} · {cert.year}
-                  </div>
+                  {(cert.organization || cert.year) && (
+                    <div className="mt-0.5 text-xs text-muted-foreground">
+                      {[cert.organization, cert.year].filter(Boolean).join(" · ")}
+                    </div>
+                  )}
                 </div>
                 {cert.verificationUrl && (
                   <a

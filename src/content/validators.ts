@@ -272,11 +272,14 @@ export function validatePublishedCertification(
   const issues: ValidationIssue[] = [];
   if (cert.status !== "published") return issues;
 
-  if (!cert.verificationUrl || !isValidExternalHttpsUrl(cert.verificationUrl)) {
+  // A verification link is optional: credentials without a public issuer link
+  // are listed by name, issuer and year only. When a link is given it must be
+  // a real https:// URL.
+  if (cert.verificationUrl && !isValidExternalHttpsUrl(cert.verificationUrl)) {
     issues.push({
       path: `${basePath}.verificationUrl`,
-      code: "MISSING_VERIFICATION_URL",
-      message: "Published certification must include a valid https:// verification URL.",
+      code: "INVALID_VERIFICATION_URL",
+      message: "Certification verification URL must be a valid https:// link.",
     });
   }
 

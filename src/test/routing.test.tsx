@@ -42,6 +42,8 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
     assert.equal(document.documentElement.dir, "rtl");
   });
 
+  // Page titles follow the page language; the Open Graph locale is always
+  // English because link previews are English on every page.
   it("supports direct route loading across all localized routes with per-route SEO metadata and hreflang", async () => {
     const routes: Array<{ path: string; expectedTitlePart: string; expectedLocale: string }> = [
       { path: "/en/", expectedTitlePart: "Mahmoud Ali", expectedLocale: "en_US" },
@@ -49,8 +51,8 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
       { path: "/en/creative", expectedTitlePart: "Creative Lab & AI Media", expectedLocale: "en_US" },
       { path: "/en/about", expectedTitlePart: "About Mahmoud Ali", expectedLocale: "en_US" },
       { path: "/en/contact", expectedTitlePart: "Contact Mahmoud Ali", expectedLocale: "en_US" },
-      { path: "/ar/projects", expectedTitlePart: "المشاريع", expectedLocale: "ar_EG" },
-      { path: "/ar/contact", expectedTitlePart: "تواصل مع محمود علي", expectedLocale: "ar_EG" },
+      { path: "/ar/projects", expectedTitlePart: "المشاريع", expectedLocale: "en_US" },
+      { path: "/ar/contact", expectedTitlePart: "تواصل مع محمود علي", expectedLocale: "en_US" },
     ];
 
     for (const r of routes) {

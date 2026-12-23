@@ -35,7 +35,9 @@ export function VideoGallery({
 }: VideoGalleryProps) {
   const { t } = useLocale();
   const [active, setActive] = useState<ActiveVideo | null>(null);
-  const [failedThumbIds, setFailedThumbIds] = useState<Record<string, boolean>>({});
+  // YouTube only has maxresdefault for some uploads: fall back to hqdefault,
+  // then to the gradient card, instead of losing the thumbnail entirely.
+  const [thumbStage, setThumbStage] = useState<Record<string, "hq" | "failed">>({});
 
   if (videos.length === 0) {
     return null;
@@ -60,8 +62,12 @@ export function VideoGallery({
         {videos.map((video, idx) => {
           const ytId = getYoutubeId(video.url) || video.id;
           const shortFlag = isYoutubeShort(video.url);
-          const thumbFailed = Boolean(failedThumbIds[ytId]);
-          const thumbUrl = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : "";
+          const stage = thumbStage[ytId];
+          const thumbUrl = !ytId || stage === "failed"
+            ? ""
+            : stage === "hq"
+              ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
+              : `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`;
 
           return (
             <Reveal key={video.url} delay={idx * 50}>
@@ -72,7 +78,7 @@ export function VideoGallery({
                 className="executive-card group relative block w-full overflow-hidden rounded-2xl text-start transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-surface-elevated">
-                  {thumbUrl && !thumbFailed && (
+                  {thumbUrl && (
                     <img
                       src={thumbUrl}
                       alt={video.title}
@@ -80,7 +86,7 @@ export function VideoGallery({
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       onError={() =>
-                        setFailedThumbIds((prev) => ({ ...prev, [ytId]: true }))
+                        setThumbStage((prev) => ({ ...prev, [ytId]: prev[ytId] ? "failed" : "hq" }))
                       }
                     />
                   )}

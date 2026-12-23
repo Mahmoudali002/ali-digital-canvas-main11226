@@ -28,7 +28,8 @@ describe("Content schemas, publication-state filtering, and validation rules", (
     assert.equal(defaultContentRepository.getPublishedProjects("ar").length, 7);
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("en", "mobile-magic"), null);
     assert.equal(defaultContentRepository.getPublishedCaseStudyBySlug("ar", "mobile-magic"), null);
-    assert.equal(defaultContentRepository.getPublishedCertifications("en").length, 0);
+    assert.equal(defaultContentRepository.getPublishedCertifications("en").length, 2);
+    assert.equal(defaultContentRepository.getPublishedCertifications("ar").length, 2);
     // The Creative Lab now shows the verified Behance work: every published item
     // must carry local artwork and its own gallery URL.
     const creativeEn = defaultContentRepository.getPublishedCreativeItems("en");
@@ -116,13 +117,22 @@ describe("Content schemas, publication-state filtering, and validation rules", (
     assert.ok(csCodes.has("INCOMPLETE_CASE_STUDY"));
     assert.ok(csCodes.has("MISSING_TOOLS"));
 
-    const badCert: CertificationRecord = {
-      id: "unverified-cert",
+    // A verification link is optional: a listed credential without one is fine,
+    // but a link that is not a real https:// URL is rejected.
+    const plainCert: CertificationRecord = {
+      id: "listed-cert",
       title: "Some Cert",
       organization: "Org",
       year: "2024",
       status: "published",
     };
-    assert.equal(validatePublishedCertification(badCert)[0]?.code, "MISSING_VERIFICATION_URL");
+    assert.deepEqual(validatePublishedCertification(plainCert), []);
+
+    const badCert: CertificationRecord = {
+      ...plainCert,
+      id: "bad-link-cert",
+      verificationUrl: "http://example.com/cert",
+    };
+    assert.equal(validatePublishedCertification(badCert)[0]?.code, "INVALID_VERIFICATION_URL");
   });
 });

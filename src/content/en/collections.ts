@@ -160,31 +160,15 @@ export const enSkills: SkillGroup[] = [
 export const enCertifications: CertificationRecord[] = [
   {
     "id": "oci-genai-2024",
-    "title": "Generative AI Professional (OCI 2024)",
+    "title": "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
     "organization": "Oracle",
     "year": "2024",
-    "status": "draft"
+    "status": "published"
   },
   {
-    "id": "ms-ai-900",
-    "title": "Microsoft Certified: AI Fundamentals",
-    "organization": "Microsoft",
-    "year": "2024",
-    "status": "draft"
-  },
-  {
-    "id": "ms-az-900",
-    "title": "Microsoft Certified: Azure Fundamentals",
-    "organization": "Microsoft",
-    "year": "2023",
-    "status": "draft"
-  },
-  {
-    "id": "dlai-prompt-eng",
-    "title": "Prompt Engineering — DeepLearning.AI",
-    "organization": "DeepLearning.AI",
-    "year": "2023",
-    "status": "draft"
+    "id": "prompt-engineering-training",
+    "title": "Instructor, AI training course on Prompt Engineering",
+    "status": "published"
   }
 ];
 

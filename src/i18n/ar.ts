@@ -160,8 +160,8 @@ export const ar: TranslationDictionary = {
     "languagesTitle": "لغات العمل.",
     "experienceEmpty": "سيتم نشر الجدول الزمني التفصيلي للخبرات فور اعتماد السجلات المهنية الموثّقة.",
     "certificationsEyebrow": "الشهادات المهنية",
-    "certificationsTitle": "الاعتمادات الموثّقة.",
-    "certificationsEmpty": "تبقى الشهادات في حالة المسودة حالياً حتى التحقق من روابط الاعتماد الرسمية لكل شهادة.",
+    "certificationsTitle": "الشهادات والتدريب.",
+    "certificationsEmpty": "لم تُضف شهادات بعد.",
     "verifyCredential": "التحقق من الشهادة"
   },
   "contact": {
@@ -208,7 +208,7 @@ export const ar: TranslationDictionary = {
     "navigateHeading": "التنقل",
     "connectHeading": "التواصل",
     "rightsReserved": "جميع الحقوق محفوظة.",
-    "builtNoteLead": "بورتفوليو محمود علي 2027 —",
+    "builtNoteLead": "بورتفوليو محمود علي {year} —",
     "builtNoteAccent": "EN / AR",
     "builtNoteTrail": "منصة مستقلة."
   },

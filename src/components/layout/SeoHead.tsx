@@ -71,6 +71,19 @@ export function SeoHead({
   const title = titleOverride ?? meta.title;
   const description = descriptionOverride ?? meta.description;
 
+  // Link previews (WhatsApp, LinkedIn, X) are always English, whatever the page
+  // language: the shared card reads the same for every audience.
+  const enProfile = repo.getProfile("en");
+  const enCaseStudy = caseStudy
+    ? repo.getPublishedCaseStudyBySlug("en", caseStudy.slug)
+    : null;
+  const previewTitle = enCaseStudy
+    ? `${enCaseStudy.title} — ${enProfile.name}`
+    : repo.getSeo("en", routeKey).title;
+  const previewDescription = enCaseStudy
+    ? enCaseStudy.shortSummary
+    : repo.getSeo("en", routeKey).description;
+
   useEffect(() => {
     if (typeof document === "undefined") return;
 
@@ -83,26 +96,25 @@ export function SeoHead({
     const arPath = swapLocaleInPath(location.pathname, "ar");
     const canonicalPath = locale === "ar" ? arPath : enPath;
     const canonicalUrl = `${siteBase}${canonicalPath}`;
-    const ogImagePath = locale === "ar" ? "/og/og-ar.png" : "/og/og-en.png";
-    const ogImageUrl = `${siteBase}${ogImagePath}`;
+    const ogImageUrl = `${siteBase}/og/og-en.png`;
 
     document.title = title;
     upsertMeta("name", "description", description);
     upsertMeta("property", "og:site_name", profile.name);
-    upsertMeta("property", "og:title", title);
-    upsertMeta("property", "og:description", description);
+    upsertMeta("property", "og:title", previewTitle);
+    upsertMeta("property", "og:description", previewDescription);
     upsertMeta("property", "og:type", meta.ogType);
     upsertMeta("property", "og:url", canonicalUrl);
-    upsertMeta("property", "og:locale", locale === "ar" ? "ar_EG" : "en_US");
-    upsertMeta("property", "og:locale:alternate", locale === "ar" ? "en_US" : "ar_EG");
+    upsertMeta("property", "og:locale", "en_US");
+    upsertMeta("property", "og:locale:alternate", "ar_EG");
     upsertMeta("property", "og:image", ogImageUrl);
     upsertMeta("property", "og:image:width", "1200");
     upsertMeta("property", "og:image:height", "630");
-    upsertMeta("property", "og:image:alt", title);
+    upsertMeta("property", "og:image:alt", previewTitle);
 
     upsertMeta("name", "twitter:card", "summary_large_image");
-    upsertMeta("name", "twitter:title", title);
-    upsertMeta("name", "twitter:description", description);
+    upsertMeta("name", "twitter:title", previewTitle);
+    upsertMeta("name", "twitter:description", previewDescription);
     upsertMeta("name", "twitter:image", ogImageUrl);
 
     upsertLink("canonical", canonicalUrl);
@@ -175,6 +187,8 @@ export function SeoHead({
     profile.titles,
     socials,
     title,
+    previewDescription,
+    previewTitle,
   ]);
 
   return null;

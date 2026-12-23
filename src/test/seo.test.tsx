@@ -28,7 +28,7 @@ describe("SEO Open Graph, JSON-LD Structured Data, and Creative Lab filtering", 
       .forEach((node) => node.remove());
   });
 
-  it("injects localized OG cards (og-en.png vs og-ar.png) and truthful Person/WebSite JSON-LD without fabricated claims", async () => {
+  it("injects English OG cards on every locale and truthful Person/WebSite JSON-LD without fabricated claims", async () => {
     const enView = renderRoute("/en/");
     await screen.findByRole("heading", { level: 1, name: /Mahmoud Ali/i });
 
@@ -60,8 +60,14 @@ describe("SEO Open Graph, JSON-LD Structured Data, and Creative Lab filtering", 
 
     const arView = renderRoute("/ar/");
     await screen.findByRole("heading", { level: 1, name: /محمود علي/i });
+    // Link previews stay English on Arabic pages too, and the page itself keeps
+    // its Arabic title and description.
     const arOgImage = document.head.querySelector('meta[property="og:image"]')?.getAttribute("content");
-    assert.ok(arOgImage?.endsWith("/og/og-ar.png"));
+    assert.ok(arOgImage?.endsWith("/og/og-en.png"));
+    const arOgTitle = document.head.querySelector('meta[property="og:title"]')?.getAttribute("content");
+    assert.match(arOgTitle ?? "", /Mahmoud Ali/);
+    assert.equal(document.head.querySelector('meta[property="og:locale"]')?.getAttribute("content"), "en_US");
+    assert.match(document.title, /محمود علي/);
 
     const scriptAr = document.head.querySelector('script[type="application/ld+json"]');
     assert.ok(scriptAr?.textContent);

@@ -160,8 +160,8 @@ export const en: TranslationDictionary = {
     "languagesEyebrow": "Languages",
     "languagesTitle": "Working languages.",
     "certificationsEyebrow": "Certifications",
-    "certificationsTitle": "Verified credentials.",
-    "certificationsEmpty": "Certification records are held in draft until official issuing verification URLs are confirmed.",
+    "certificationsTitle": "Certifications and teaching.",
+    "certificationsEmpty": "No certifications listed yet.",
     "verifyCredential": "Verify Credential"
   },
   "contact": {
@@ -208,7 +208,7 @@ export const en: TranslationDictionary = {
     "navigateHeading": "Navigation",
     "connectHeading": "Connect",
     "rightsReserved": "All rights reserved.",
-    "builtNoteLead": "Mahmoud Ali Portfolio 2027 —",
+    "builtNoteLead": "Mahmoud Ali Portfolio {year} —",
     "builtNoteAccent": "EN / AR",
     "builtNoteTrail": "independent platform."
   },

@@ -1,93 +1,249 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { build } from "esbuild";
+
+/**
+ * Post-build step for the bilingual portfolio.
+ *
+ * Every route gets its own static HTML shell whose <head> is already correct
+ * before any JavaScript runs: page title and description in the page language,
+ * English link previews (og / twitter), absolute preview image, and a canonical
+ * URL with the trailing slash GitHub Pages actually serves. The sitemap and
+ * robots.txt are generated from the same route list, so they can never drift
+ * from the pages that exist.
+ */
 
 const dist = path.join(process.cwd(), "dist");
 const base = (process.env.VITE_BASE || "/").replace(/\/+$/, "");
-const site = (process.env.SITE_URL || "").trim().replace(/\/+$/, "");
+const site = (process.env.SITE_URL || "https://mahmoudali002.github.io/ali-digital-canvas-main11226")
+  .trim()
+  .replace(/\/+$/, "");
 
-// 1. GitHub Pages has no rewrite rules: serve the app from 404.html so deep links work.
-fs.copyFileSync(path.join(dist, "index.html"), path.join(dist, "404.html"));
-
-// 2. Absolute social-preview image URLs (WhatsApp, Facebook and others need them).
-if (site) {
-  for (const file of ["index.html", "404.html"]) {
-    const p = path.join(dist, file);
-    fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace(/content="\/og\//g, `content="${site}/og/`));
-  }
-}
-
-// 3. Web app manifest paths under the base path.
-const manifestPath = path.join(dist, "site.webmanifest");
-if (fs.existsSync(manifestPath) && base) {
-  const m = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  m.start_url = `${base}/en/`;
-  m.icons = (m.icons || []).map((i) => ({ ...i, src: `${base}${i.src}` }));
-  fs.writeFileSync(manifestPath, JSON.stringify(m, null, 2));
-}
-
-// 4. Static route shells. GitHub Pages answers a directory request with that
-// directory's index.html, so every localized route needs its own copy of the
-// app shell; without them those URLs return 404 to crawlers and link previews.
-const ROUTES = ["", "projects", "creative", "about", "contact"];
 const LOCALES = ["en", "ar"];
+const STATIC_ROUTES = [
+  { key: "home", segment: "", changefreq: "weekly", priority: "1.0" },
+  { key: "projects", segment: "projects", changefreq: "weekly", priority: "0.9" },
+  { key: "creative", segment: "creative", changefreq: "weekly", priority: "0.8" },
+  { key: "about", segment: "about", changefreq: "monthly", priority: "0.8" },
+  { key: "contact", segment: "contact", changefreq: "monthly", priority: "0.8" },
+];
 
-// Published case-study detail routes: read the slugs straight from the content
-// so every published project page gets its own shell too.
-const publishedSlugs = [];
-try {
-  const src = fs.readFileSync(
-    path.join(process.cwd(), "src", "content", "en", "case-studies.ts"),
-    "utf8",
-  );
-  const blocks = src.split(/"slug": "/).slice(1);
-  for (const block of blocks) {
-    const slug = block.slice(0, block.indexOf('"'));
-    const status = (block.match(/"status": "([^"]+)"/) || [])[1];
-    if (slug && status === "published") publishedSlugs.push(slug);
+/** Bundle the typed content modules so the shells are built from the real data. */
+async function loadContent() {
+  const outdir = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-content-"));
+  const bundles = {};
+  for (const locale of LOCALES) {
+    const outfile = path.join(outdir, `${locale}.mjs`);
+    await build({
+      entryPoints: [path.join(process.cwd(), "src", "content", locale, "index.ts")],
+      bundle: true,
+      format: "esm",
+      platform: "node",
+      outfile,
+      logLevel: "silent",
+    });
+    const mod = await import(pathToFileURL(outfile).href);
+    bundles[locale] = mod[`${locale}Content`];
   }
-} catch {
-  // Content file unavailable: fall back to the static routes only.
+  return bundles;
 }
 
-const shell = (dir) => {
+const escAttr = (value) =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+function setMeta(html, attr, key, value) {
+  const tag = `<meta ${attr}="${key}" content="${escAttr(value)}" />`;
+  const re = new RegExp(`<meta[^>]*?\\b${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*?>`);
+  if (re.test(html)) return html.replace(re, tag);
+  return html.replace("</head>", `    ${tag}\n  </head>`);
+}
+
+function removeMeta(html, attr, key) {
+  const re = new RegExp(`\\s*<meta[^>]*?\\b${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*?>`);
+  return html.replace(re, "");
+}
+
+function renderShell(shellHtml, page) {
+  let html = shellHtml;
+
+  html = html.replace(
+    /<html lang="[^"]*" dir="[^"]*"/,
+    `<html lang="${page.locale}" dir="${page.locale === "ar" ? "rtl" : "ltr"}"`,
+  );
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escAttr(page.title)}</title>`);
+
+  html = setMeta(html, "name", "description", page.description);
+  html = setMeta(html, "property", "og:site_name", page.siteName);
+  html = setMeta(html, "property", "og:title", page.previewTitle);
+  html = setMeta(html, "property", "og:description", page.previewDescription);
+  html = setMeta(html, "property", "og:type", page.ogType);
+  html = setMeta(html, "property", "og:url", page.canonical);
+  html = setMeta(html, "property", "og:locale", "en_US");
+  html = setMeta(html, "property", "og:locale:alternate", "ar_EG");
+  html = setMeta(html, "property", "og:image", page.ogImage);
+  html = setMeta(html, "property", "og:image:width", "1200");
+  html = setMeta(html, "property", "og:image:height", "630");
+  html = setMeta(html, "property", "og:image:alt", page.previewTitle);
+
+  html = setMeta(html, "name", "twitter:card", "summary_large_image");
+  html = setMeta(html, "name", "twitter:site", "@mahmoudali002");
+  html = setMeta(html, "name", "twitter:title", page.previewTitle);
+  html = setMeta(html, "name", "twitter:description", page.previewDescription);
+  html = setMeta(html, "name", "twitter:image", page.ogImage);
+
+  html = removeMeta(html, "name", "robots");
+  if (page.noindex) {
+    html = setMeta(html, "name", "robots", "noindex, follow");
+  }
+
+  const links = [
+    `<link rel="canonical" href="${escAttr(page.canonical)}" />`,
+    `<link rel="alternate" hreflang="en" href="${escAttr(page.en)}" />`,
+    `<link rel="alternate" hreflang="ar" href="${escAttr(page.ar)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${escAttr(page.en)}" />`,
+  ].join("\n    ");
+  html = html.replace(/\s*<link rel="(canonical|alternate)"[^>]*>/g, "");
+  html = html.replace("</head>", `    ${links}\n  </head>`);
+
+  return html;
+}
+
+function writeShell(relativeDir, html) {
+  const dir = relativeDir ? path.join(dist, relativeDir) : dist;
   fs.mkdirSync(dir, { recursive: true });
-  fs.copyFileSync(path.join(dist, "index.html"), path.join(dir, "index.html"));
+  fs.writeFileSync(path.join(dir, "index.html"), html);
+}
+
+const urlFor = (locale, segments) => `${site}/${locale}/${segments}${segments ? "/" : ""}`;
+
+function pageFor(bundles, locale, route, segments, overrides = {}) {
+  const bundle = bundles[locale];
+  const enBundle = bundles.en;
+  const meta = route
+    ? bundle.seo[route.key]
+    : { title: overrides.title, description: overrides.description, ogType: overrides.ogType };
+  const previewMeta = route
+    ? enBundle.seo[route.key]
+    : { title: overrides.previewTitle, description: overrides.previewDescription };
+
+  return {
+    locale,
+    title: overrides.title ?? meta.title,
+    description: overrides.description ?? meta.description,
+    ogType: overrides.ogType ?? meta.ogType,
+    previewTitle: overrides.previewTitle ?? previewMeta.title,
+    previewDescription: overrides.previewDescription ?? previewMeta.description,
+    siteName: enBundle.profile.name,
+    canonical: urlFor(locale, segments),
+    en: urlFor("en", segments),
+    ar: urlFor("ar", segments),
+    ogImage: `${site}/og/og-en.png`,
+    noindex: Boolean(overrides.noindex),
+  };
+}
+
+const bundles = await loadContent();
+const shellHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+
+// 1. Localized route shells.
+let shellCount = 0;
+for (const locale of LOCALES) {
+  for (const route of STATIC_ROUTES) {
+    const page = pageFor(bundles, locale, route, route.segment);
+    writeShell(path.join(locale, route.segment), renderShell(shellHtml, page));
+    shellCount += 1;
+  }
+
+  for (const caseStudy of bundles[locale].caseStudies.filter((c) => c.status === "published")) {
+    const segments = `projects/${caseStudy.slug}`;
+    const enCase = bundles.en.caseStudies.find((c) => c.slug === caseStudy.slug) ?? caseStudy;
+    const page = pageFor(bundles, locale, null, segments, {
+      title: `${caseStudy.title} — ${bundles[locale].profile.name}`,
+      description: caseStudy.shortSummary,
+      ogType: "article",
+      previewTitle: `${enCase.title} — ${bundles.en.profile.name}`,
+      previewDescription: enCase.shortSummary,
+    });
+    writeShell(path.join(locale, segments), renderShell(shellHtml, page));
+    shellCount += 1;
+  }
+}
+
+// 2. Root shell: the app redirects "/" into a locale, so the static head is the
+// English home page with the localized alternates.
+writeShell("", renderShell(shellHtml, pageFor(bundles, "en", STATIC_ROUTES[0], "")));
+
+// 3. GitHub Pages has no rewrite rules: 404.html is the SPA fallback.
+const notFound = pageFor(bundles, "en", null, "", {
+  title: bundles.en.seo.notFound.title,
+  description: bundles.en.seo.notFound.description,
+  ogType: "website",
+  previewTitle: bundles.en.seo.notFound.title,
+  previewDescription: bundles.en.seo.notFound.description,
+  noindex: true,
+});
+fs.writeFileSync(path.join(dist, "404.html"), renderShell(shellHtml, notFound));
+
+// 4. Unprefixed entries the app redirects into a locale: canonical points at
+// the English page so they never compete with it.
+for (const route of STATIC_ROUTES.filter((r) => r.segment)) {
+  const page = pageFor(bundles, "en", route, route.segment);
+  writeShell(route.segment, renderShell(shellHtml, page));
+}
+
+// 5. Sitemap: every localized route plus every published case study.
+const sitemapEntries = [];
+const pushEntry = (en, ar, changefreq, priority) => {
+  for (const loc of [en, ar]) {
+    sitemapEntries.push(`  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${en}" />
+    <xhtml:link rel="alternate" hreflang="ar" href="${ar}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${en}" />
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`);
+  }
 };
 
-for (const locale of LOCALES) {
-  for (const route of ROUTES) shell(path.join(dist, locale, route));
-  for (const slug of publishedSlugs) shell(path.join(dist, locale, "projects", slug));
+for (const route of STATIC_ROUTES) {
+  pushEntry(
+    urlFor("en", route.segment),
+    urlFor("ar", route.segment),
+    route.changefreq,
+    route.priority,
+  );
+}
+for (const caseStudy of bundles.en.caseStudies.filter((c) => c.status === "published")) {
+  pushEntry(
+    urlFor("en", `projects/${caseStudy.slug}`),
+    urlFor("ar", `projects/${caseStudy.slug}`),
+    "monthly",
+    "0.7",
+  );
 }
 
-// Unprefixed entries the app redirects into a locale.
-for (const route of ROUTES.filter(Boolean)) shell(path.join(dist, route));
-
-// 5. Sitemap from the deployed URL, with hreflang alternates.
-if (site) {
-  const entries = [];
-  for (const route of ROUTES) {
-    for (const locale of LOCALES) {
-      const other = locale === "en" ? "ar" : "en";
-      const url = (l) => `${site}/${l}/${route ? route + "/" : ""}`;
-      entries.push(`  <url>
-    <loc>${url(locale)}</loc>
-    <xhtml:link rel="alternate" hreflang="${locale}" href="${url(locale)}" />
-    <xhtml:link rel="alternate" hreflang="${other}" href="${url(other)}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${url("en")}" />
-    <changefreq>weekly</changefreq>
-    <priority>${route ? "0.9" : "1.0"}</priority>
-  </url>`);
-    }
-  }
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
-${entries.join("\n")}
+${sitemapEntries.join("\n")}
 </urlset>
 `;
-  fs.writeFileSync(path.join(dist, "sitemap.xml"), xml);
-}
+fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
+fs.writeFileSync(
+  path.join(dist, "robots.txt"),
+  `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`,
+);
 
-console.log(`postbuild: 404.html, ${LOCALES.length * ROUTES.length + LOCALES.length * publishedSlugs.length + ROUTES.length - 1} route shells${site ? ", sitemap" : ""} (base "${base || "/"}")`);
+console.log(
+  `postbuild: ${shellCount + 1} localized shells + 404 + ${STATIC_ROUTES.length - 1} redirect shells, ` +
+    `${sitemapEntries.length} sitemap URLs, robots.txt (base "${base || "/"}", site "${site}")`,
+);

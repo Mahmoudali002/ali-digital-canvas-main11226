@@ -9,6 +9,7 @@ export function SiteFooter() {
   const profile = repo.getProfile(locale);
   const navItems = repo.getNavigation(locale);
   const socials = repo.getSocials(locale);
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-surface/70">
@@ -75,10 +76,10 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 md:flex-row">
           <div className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} {profile.name}. {t.footer.rightsReserved}
+            © {currentYear} {profile.name}. {t.footer.rightsReserved}
           </div>
           <div className="text-xs text-muted-foreground">
-            {t.footer.builtNoteLead}{" "}
+            {t.footer.builtNoteLead.replace("{year}", String(currentYear))}{" "}
             <span className="font-medium text-gradient-primary">{t.footer.builtNoteAccent}</span>{" "}
             {t.footer.builtNoteTrail}
           </div>

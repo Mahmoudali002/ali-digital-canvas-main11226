@@ -184,8 +184,10 @@ export interface SkillGroup {
 export interface CertificationRecord {
   id: string;
   title: string;
-  organization: string;
-  year: string;
+  /** Issuing body, when it is known. */
+  organization?: string;
+  /** Year awarded, when it is known. */
+  year?: string;
   verificationUrl?: string;
   credentialId?: string;
   status: PublicationStatus;
