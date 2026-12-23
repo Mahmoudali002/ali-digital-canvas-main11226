@@ -1,8 +1,16 @@
-import { type FormEvent, useId, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import { useLocale } from "@/i18n/use-locale";
 import { validateContactInput, type ContactFieldErrors } from "@/lib/contact-schema";
-import { isContactEndpointConfigured, submitContactForm } from "@/services/contact-service";
+import { contactRateLimitRemainingMs, markContactSent } from "@/lib/contact-rate-limit";
+/**
+ * FormSubmit's plain endpoint. The form posts natively into a hidden iframe, so
+ * no JavaScript fetch, CORS or preflight is involved: this is the path that works
+ * for ordinary visitors, and the page stays where it is.
+ */
+const FORM_ENDPOINT = "https://formsubmit.co/mahmoudali002@gmail.com";
+const FORM_TARGET = "contact-form-target";
+const FORM_TIMEOUT_MS = 20_000;
 
 interface ContactFormProps {
   initialSubject?: string;
@@ -13,10 +21,10 @@ interface ContactFormProps {
 type SubmitStatus = "idle" | "sending" | "delivered" | "failed" | "rate-limited";
 
 export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber }: ContactFormProps) {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const copy = t.contact.form;
   const formId = useId();
-  const canSendDirect = isContactEndpointConfigured();
+  const formRef = useRef<HTMLFormElement>(null);
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -26,6 +34,13 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
   const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [startedAt] = useState(() => Date.now());
+
+  // A hung submission must not leave the visitor on a spinner forever.
+  useEffect(() => {
+    if (status !== "sending") return;
+    const timer = setTimeout(() => setStatus("failed"), FORM_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [status]);
 
   const waNumber = whatsappNumber.replace(/\D/g, "");
 
@@ -53,43 +68,31 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
     window.location.href = href;
   };
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (status === "sending" || status === "delivered") return;
     if (!validate()) return;
 
-    // Without a configured relay the only delivery path is the visitor's email app.
-    if (!canSendDirect) {
-      openMailApp();
-      setStatus("delivered");
+    const remaining = contactRateLimitRemainingMs();
+    if (remaining > 0) {
+      setStatus("rate-limited");
       return;
     }
 
     setStatus("sending");
-    const outcome = await submitContactForm({
-      fullName,
-      email,
-      subject,
-      message,
-      locale,
-      website,
-      startedAt,
-    });
+    // Native POST into the hidden iframe: no CORS, no fetch, works everywhere.
+    formRef.current?.submit();
+  };
 
-    if (outcome.status === "delivered" || outcome.status === "dry-run") {
-      setStatus("delivered");
-      setFullName("");
-      setEmail("");
-      setSubject(initialSubject);
-      setMessage("");
-    } else if (outcome.status === "validation-error") {
-      setErrors(outcome.fieldErrors);
-      setStatus("idle");
-    } else if (outcome.status === "rate-limited") {
-      setStatus("rate-limited");
-    } else {
-      setStatus("failed");
-    }
+  const handleFrameLoad = () => {
+    if (status !== "sending") return;
+    markContactSent();
+    setStatus("delivered");
+    setFullName("");
+    setEmail("");
+    setSubject(initialSubject);
+    setMessage("");
+    setWebsite("");
   };
 
   const whatsappHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
@@ -104,7 +107,20 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
       <h2 className="font-heading text-xl font-semibold text-foreground">{copy.heading}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.subheading}</p>
 
-      <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
+      <form
+        ref={formRef}
+        className="mt-6 space-y-4"
+        action={FORM_ENDPOINT}
+        method="POST"
+        target={FORM_TARGET}
+        onSubmit={handleSubmit}
+        noValidate
+      >
+        <input type="hidden" name="_subject" value={`رسالة جديدة من موقع محمود علي — ${subject || "استفسار"}`} />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_replyto" value={email} />
+        <input type="hidden" name="_honey" value={website} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor={`${formId}-name`} className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -112,6 +128,7 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
             </label>
             <input
               id={`${formId}-name`}
+              name="name"
               className={inputClass}
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
@@ -128,6 +145,7 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
             </label>
             <input
               id={`${formId}-email`}
+              name="email"
               type="email"
               className={inputClass}
               value={email}
@@ -148,6 +166,7 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
           </label>
           <input
             id={`${formId}-subject`}
+            name="subject"
             className={inputClass}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
@@ -164,6 +183,7 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
           </label>
           <textarea
             id={`${formId}-message`}
+            name="message"
             rows={5}
             className={inputClass}
             value={message}
@@ -225,11 +245,11 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
               <span className="text-sm font-semibold text-foreground">
-                {canSendDirect ? copy.deliveredTitle : copy.handoffTitle}
+                {copy.deliveredTitle}
               </span>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              {canSendDirect ? copy.deliveredBody : copy.handoffBody}
+              {copy.deliveredBody}
             </p>
           </div>
         )}
@@ -254,6 +274,12 @@ export function ContactForm({ initialSubject = "", emailAddress, whatsappNumber 
             </p>
           </div>
         )}
+        <iframe
+          name={FORM_TARGET}
+          title={copy.deliveredTitle}
+          className="hidden"
+          onLoad={handleFrameLoad}
+        />
       </form>
     </div>
   );

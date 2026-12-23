@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { AppRoutes } from "@/App";
@@ -39,7 +39,8 @@ describe("Multi-page routing, canonical redirects, SEO metadata, and 404 handlin
     renderAt("/contact");
     assert.ok(await screen.findByRole("heading", { level: 1 }));
     assert.equal(screen.getByTestId("loc").textContent, "/ar/contact");
-    assert.equal(document.documentElement.dir, "rtl");
+    // The document direction is applied in an effect, so wait for the commit.
+    await waitFor(() => assert.equal(document.documentElement.dir, "rtl"));
   });
 
   // Page titles follow the page language; the Open Graph locale is always
