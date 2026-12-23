@@ -539,5 +539,201 @@ export const enArticles: ArticleRecord[] = [
       subject: "Question about choosing an AI tool for work"
     },
     relatedSlugs: ["does-your-business-need-automation", "ai-product-photos-small-shop"]
+  },
+  {
+    slug: "team-ai-training-before-you-pay",
+    title: "Training your team on AI: five things to know before you pay",
+    seoTitle: "Training your team on AI: five things to know before you pay — Mahmoud Ali",
+    description:
+      "Not a video course. A practical guide to who should start, how to tell the team actually learned, and what makes training collapse a month later.",
+    excerpt:
+      "Training is not videos people watch. Training is the work on Monday being done a different way.",
+    status: "published",
+    publishedAt: "2026-12-23",
+    readingMinutes: 6,
+    tags: ["team training", "adopting AI", "small and medium business"],
+    audience: "Owners and managers about to train their team",
+    takeaways: [
+      "Start with one person who owns the process, not the whole team.",
+      "Measure the work done after the training, not attendance.",
+      "Training without a written reference dies within a month."
+    ],
+    sections: [
+      {
+        id: "course-vs-training",
+        heading: "A course is not training",
+        paragraphs: [
+          "The easiest thing to do when you decide to train the team is buy a course and drop it in the group chat. The team watches it, says it looks good, and Monday's work looks exactly the same.",
+          "The difference is not in the content, it is in the practice. A course shows what is possible. Training makes someone do something they are responsible for, with someone correcting them."
+        ]
+      },
+      {
+        id: "who-starts",
+        heading: "Start with one person, not the team",
+        paragraphs: [
+          "The whole team at once is chaos: some learn fast, some get lost, and nobody has time to follow up with anyone.",
+          "Start with the person who owns the process you want to change, not the person most excited about technology. The enthusiast will fire you up for a month and forget. The person doing the work is the one who will find the benefit in their own day."
+        ],
+        steps: [
+          {
+            title: "Pick the process that hurts",
+            body: "One only, the one with the biggest time cost and the clearest effect on the work after it."
+          },
+          {
+            title: "Pick the person who does it",
+            body: "Not the person who manages it. The one with their hands in the work."
+          },
+          {
+            title: "Let them try first",
+            body: "Let them get it wrong and fix it, and ask one question: how much time did that save?"
+          }
+        ]
+      },
+      {
+        id: "order",
+        heading: "The order: a task before a tool",
+        paragraphs: [
+          "Start by explaining tools and the team learns buttons and forgets them. Start with a task that has a deadline and they learn a method."
+        ],
+        steps: [
+          {
+            title: "A real task with a deadline",
+            body: "Actual work that is due, not practice on made-up data."
+          },
+          {
+            title: "One written prompt",
+            body: "The whole team uses the same wording at first, so the results can be compared."
+          },
+          {
+            title: "A short review after each task",
+            body: "Ten minutes: what worked, what needed correcting, and what changes next time."
+          }
+        ]
+      },
+      {
+        id: "measure",
+        heading: "How to tell they actually learned",
+        paragraphs: [
+          "Attendance is not a measure, and neither is the number of videos watched. The measure is the work being done without you."
+        ],
+        bullets: [
+          "They do the task without being asked.",
+          "They fix their own mistakes before the work reaches review.",
+          "The quality holds when you are not in the room.",
+          "They use it on work you did not train them on, which is the strongest sign."
+        ],
+        callout: {
+          title: "A simple before-and-after test",
+          body: "Take the same task before and after the training, and record the time and the number of corrections. If the time fell and the corrections fell, the training worked. If the time fell and the corrections rose, you gained speed and lost quality, and that is not a win."
+        }
+      },
+      {
+        id: "non-adopters",
+        heading: "The people who will not use it",
+        paragraphs: [
+          "Not everyone moves at the same speed, and there is always one or two who never open the tool. That is normal, and forcing them makes them resist harder.",
+          "What works is making the tool the easiest path for the work: the file they receive goes through the new step, instead of it being their choice. People who find that the work passes through there go with it."
+        ],
+        bullets: [
+          "Do not ask anyone to use a tool; ask for the work itself, at the quality and time you need.",
+          "Let the output of the people on the new method show up in review, and let the result speak."
+        ]
+      },
+      {
+        id: "month-after",
+        heading: "What makes training collapse a month later",
+        paragraphs: [
+          "Most training does not fail on the day. It fails a month later. These are the usual reasons."
+        ],
+        steps: [
+          {
+            title: "No time set aside",
+            body: "The team went back to the old way because no time was booked for trying. If it is not in the schedule, it will not happen."
+          },
+          {
+            title: "No written reference",
+            body: "Everyone remembers something different. Without one page with the steps and the prompts, the method falls apart in two weeks."
+          },
+          {
+            title: "The manager does not use it",
+            body: "The moment the team sees the manager back on the old method, they go back with him."
+          },
+          {
+            title: "The tool changed and nobody updated the team",
+            body: "Tools update every few months, the team gets confused, and each person assumes they are the one doing it wrong."
+          },
+          {
+            title: "The measure was attendance",
+            body: "If the measure is that the course was completed, there is no measure at all."
+          }
+        ]
+      },
+      {
+        id: "my-work",
+        heading: "From my own work: Dream Studio",
+        paragraphs: [
+          "At Dream Studio, automation was half the job. The other half was the whole team learning to work the new way. If the tool had been installed and the team left alone, they would have gone back to the old method within a week.",
+          "What worked there: the same commands for the whole team, one reference page, and one person they could ask. Most important, the person running the work was on the new method with them.",
+          "The lesson I took out of it: training starts from the task they receive every day, not from explaining tools."
+        ]
+      },
+      {
+        id: "three-weeks",
+        heading: "A three-week plan",
+        paragraphs: ["You do not need an annual training programme. You need three disciplined weeks."],
+        steps: [
+          {
+            title: "Week one: one person, one task",
+            body: "Measured before and after the same way."
+          },
+          {
+            title: "Week two: two more people",
+            body: "Same task, same reference, and the first person is the one helping them. That also proves what they learned."
+          },
+          {
+            title: "Week three: write the reference",
+            body: "The steps, the prompts and the common mistakes on one page the whole team can see."
+          }
+        ]
+      },
+      {
+        id: "checklist",
+        heading: "Before you pay for training",
+        checklist: [
+          "Do you know which process will change?",
+          "Have you decided who starts?",
+          "Do you have a real task with a deadline to practise on?",
+          "Do you have a way to measure before and after?",
+          "Is there time booked in the week to try?",
+          "Who writes the reference and keeps it current?"
+        ]
+      }
+    ],
+    faq: [
+      {
+        question: "The team is not excited about AI. What do I do?",
+        answer: "Start with the one who is, and let them show the result to the rest. A gain you can see in working hours is stronger than any talk about tools."
+      },
+      {
+        question: "Should the training be online or in person?",
+        answer: "The format matters less than the substance: someone working on real work, and someone correcting them. If that happens online, online is enough."
+      },
+      {
+        question: "How much time does it take?",
+        answer: "Less than people think, and more than people give it. What matters is that the time is booked and repeated, not one day that ends."
+      },
+      {
+        question: "What if the team is large?",
+        answer: "Start with a small group that owns one process, and let them train the rest. Training from a colleague who is doing the work lands better than a lecture."
+      }
+    ],
+    cta: {
+      title: "Need a training plan for your team?",
+      body: "Send me the name of the process you want to change and how many people work on it, and I will tell you who should start and how to measure it in two weeks.",
+      label: "Get in touch",
+      subject: "Question about training the team on AI"
+    },
+    relatedCaseStudySlug: "photoshop-mcp-automation",
+    relatedSlugs: ["does-your-business-need-automation", "chatgpt-gemini-claude-office-work"]
   }
 ];
