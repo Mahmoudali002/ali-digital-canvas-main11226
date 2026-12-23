@@ -14,6 +14,8 @@ import ThemeProvider from "@/theme/ThemeProvider";
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
 const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage"));
+const ArticlesPage = lazy(() => import("@/pages/ArticlesPage"));
+const ArticlePage = lazy(() => import("@/pages/ArticlePage"));
 const CreativePage = lazy(() => import("@/pages/CreativePage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
 const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
@@ -36,6 +38,8 @@ export function AppRoutes() {
         <Route path="/" element={<LocaleRedirect targetPath="/" />} />
         <Route path="/projects" element={<LocaleRedirect targetPath="/projects" />} />
         <Route path="/projects/:slug" element={<LocaleRedirect targetPath="/projects" useSlugParam />} />
+        <Route path="/articles" element={<LocaleRedirect targetPath="/articles" />} />
+        <Route path="/articles/:slug" element={<LocaleRedirect targetPath="/articles" useSlugParam />} />
         <Route path="/creative" element={<LocaleRedirect targetPath="/creative" />} />
         <Route path="/about" element={<LocaleRedirect targetPath="/about" />} />
         <Route path="/services" element={<LocaleRedirect targetPath="/services" />} />
@@ -46,6 +50,8 @@ export function AppRoutes() {
           <Route index element={<HomePage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="articles" element={<ArticlesPage />} />
+          <Route path="articles/:slug" element={<ArticlePage />} />
           <Route path="creative" element={<CreativePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="services" element={<ServicesPage />} />

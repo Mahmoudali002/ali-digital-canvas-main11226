@@ -1,4 +1,5 @@
 import type { LocaleContentBundle } from "../types";
+import { arArticles } from "./articles";
 import { arCaseStudies } from "./case-studies";
 import {
   arCertifications,
@@ -25,6 +26,7 @@ export const arContent: LocaleContentBundle = {
   profile: arProfile,
   projects: arProjects,
   caseStudies: arCaseStudies,
+  articles: arArticles,
   experience: arExperience,
   education: arEducation,
   languages: arLanguages,

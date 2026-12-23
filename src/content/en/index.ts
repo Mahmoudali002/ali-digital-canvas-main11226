@@ -1,4 +1,5 @@
 import type { LocaleContentBundle } from "../types";
+import { enArticles } from "./articles";
 import { enCaseStudies } from "./case-studies";
 import {
   enCertifications,
@@ -25,6 +26,7 @@ export const enContent: LocaleContentBundle = {
   profile: enProfile,
   projects: enProjects,
   caseStudies: enCaseStudies,
+  articles: enArticles,
   experience: enExperience,
   education: enEducation,
   languages: enLanguages,

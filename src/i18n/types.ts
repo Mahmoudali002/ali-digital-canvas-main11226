@@ -32,6 +32,7 @@ export interface TranslationDictionary {
   nav: {
     home: string;
     projects: string;
+    articles: string;
     creative: string;
     about: string;
     services: string;
@@ -236,6 +237,27 @@ export interface TranslationDictionary {
         messageLength: string;
       };
     };
+  };
+  articles: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    listAria: string;
+    readMore: string;
+    readingTimeLabel: string;
+    publishedLabel: string;
+    updatedLabel: string;
+    audienceLabel: string;
+    tableOfContents: string;
+    takeawaysTitle: string;
+    checklistTitle: string;
+    faqTitle: string;
+    backToArticles: string;
+    relatedArticles: string;
+    relatedWork: string;
+    emptyState: string;
+    notFoundTitle: string;
+    notFoundDescription: string;
   };
   footer: {
     navigateHeading: string;

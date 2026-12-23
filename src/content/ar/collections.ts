@@ -735,6 +735,11 @@ export const arNavigation: NavigationItem[] = [
     "path": "/projects"
   },
   {
+    "key": "articles",
+    "label": "المقالات",
+    "path": "/articles"
+  },
+  {
     "key": "creative",
     "label": "المختبر الإبداعي",
     "path": "/creative"
@@ -787,6 +792,16 @@ export const arSeo: Record<RouteKey, SeoMeta> = {
   "projectDetail": {
     "title": "دراسة حالة — محمود علي",
     "description": "البنية التقنية ومسار التنفيذ والنتائج الموثّقة لمشروع مختار لمحمود علي.",
+    "ogType": "article"
+  },
+  "articles": {
+    "title": "مقالات عن الأتمتة والذكاء الاصطناعي — محمود علي",
+    "description": "مقالات عملية لأصحاب الشركات الصغيرة والمتوسطة: أتمتة الأعمال بالذكاء الاصطناعي، وحساب التوفير، واختيار الأدوات، وتدريب الفريق.",
+    "ogType": "website"
+  },
+  "articleDetail": {
+    "title": "مقال — محمود علي",
+    "description": "مقال عملي عن الأتمتة والذكاء الاصطناعي في الشركات الصغيرة والمتوسطة.",
     "ogType": "article"
   },
   "creative": {

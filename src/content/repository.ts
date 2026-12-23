@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/types";
 import type {
+  ArticleRecord,
   CaseStudyRecord,
   CertificationRecord,
   CreativeCategoryId,
@@ -31,6 +32,9 @@ export interface ContentRepository {
   getFeaturedProjects(locale: Locale): ProjectRecord[];
   getPublishedCaseStudyBySlug(locale: Locale, slug: string): CaseStudyRecord | null;
   getRelatedProjects(locale: Locale, slug: string): ProjectRecord[];
+  getPublishedArticles(locale: Locale): ArticleRecord[];
+  getArticleBySlug(locale: Locale, slug: string): ArticleRecord | null;
+  getRelatedArticles(locale: Locale, slug: string): ArticleRecord[];
   getPublishedServices(locale: Locale): ServiceRecord[];
   getPublishedServiceOffers(locale: Locale): ServiceOfferRecord[];
   getPublishedFaqItems(locale: Locale): FaqItemRecord[];
@@ -91,6 +95,31 @@ export class LocalContentRepository implements ContentRepository {
     }
 
     return published.filter((p) => p.slug !== slug && p.category === cs.category).slice(0, 3);
+  }
+
+  getPublishedArticles(locale: Locale): ArticleRecord[] {
+    return this.bundles[locale].articles
+      .filter((a) => a.status === "published")
+      .slice()
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  }
+
+  getArticleBySlug(locale: Locale, slug: string): ArticleRecord | null {
+    const found = this.bundles[locale].articles.find(
+      (a) => a.slug === slug && a.status === "published",
+    );
+    return found ?? null;
+  }
+
+  getRelatedArticles(locale: Locale, slug: string): ArticleRecord[] {
+    const current = this.getArticleBySlug(locale, slug);
+    if (!current) return [];
+    const others = this.getPublishedArticles(locale).filter((a) => a.slug !== slug);
+    const explicit = (current.relatedSlugs ?? [])
+      .map((s) => others.find((a) => a.slug === s))
+      .filter((a): a is ArticleRecord => Boolean(a));
+    if (explicit.length > 0) return explicit;
+    return others.slice(0, 3);
   }
 
   getPublishedServices(locale: Locale): ServiceRecord[] {

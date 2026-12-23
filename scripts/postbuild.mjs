@@ -25,6 +25,7 @@ const LOCALES = ["en", "ar"];
 const STATIC_ROUTES = [
   { key: "home", segment: "", changefreq: "weekly", priority: "1.0" },
   { key: "projects", segment: "projects", changefreq: "weekly", priority: "0.9" },
+  { key: "articles", segment: "articles", changefreq: "weekly", priority: "0.8" },
   { key: "creative", segment: "creative", changefreq: "weekly", priority: "0.8" },
   { key: "about", segment: "about", changefreq: "monthly", priority: "0.8" },
   { key: "services", segment: "services", changefreq: "monthly", priority: "0.9" },
@@ -121,6 +122,33 @@ function writeShell(relativeDir, html) {
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
 
+/**
+ * Article shells carry their BlogPosting JSON-LD in the static HTML, so a
+ * crawler that does not run JavaScript still reads the article entity. The
+ * client-side SeoHead reuses the same script tag and replaces it with the full
+ * graph once the app boots, so nothing is duplicated.
+ */
+function withArticleJsonLd(html, article, locale, canonical, authorName) {
+  const payload = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    url: canonical,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    inLanguage: locale,
+    author: { "@type": "Person", name: authorName, url: `${site}/en/about/` },
+    publisher: { "@type": "Person", name: authorName, url: `${site}/en/about/` },
+    keywords: article.tags.join(", "),
+  };
+  const script = `<script type="application/ld+json" data-seo-jsonld="portfolio">${JSON.stringify(
+    payload,
+  ).replace(/</g, "\\u003c")}</script>`;
+  return html.replace("</head>", `    ${script}\n  </head>`);
+}
+
 const urlFor = (locale, segments) => `${site}/${locale}/${segments}${segments ? "/" : ""}`;
 
 function pageFor(bundles, locale, route, segments, overrides = {}) {
@@ -174,6 +202,23 @@ for (const locale of LOCALES) {
     writeShell(path.join(locale, segments), renderShell(shellHtml, page));
     shellCount += 1;
   }
+
+  for (const article of bundles[locale].articles.filter((a) => a.status === "published")) {
+    const segments = `articles/${article.slug}`;
+    const enArticle = bundles.en.articles.find((a) => a.slug === article.slug) ?? article;
+    const page = pageFor(bundles, locale, null, segments, {
+      title: article.seoTitle,
+      description: article.description,
+      ogType: "article",
+      previewTitle: enArticle.seoTitle,
+      previewDescription: enArticle.description,
+    });
+    writeShell(
+      path.join(locale, segments),
+      withArticleJsonLd(renderShell(shellHtml, page), article, locale, page.canonical, bundles[locale].profile.name),
+    );
+    shellCount += 1;
+  }
 }
 
 // 2. Root shell: the app redirects "/" into a locale, so the static head is the
@@ -225,6 +270,14 @@ for (const caseStudy of bundles.en.caseStudies.filter((c) => c.status === "publi
   pushEntry(
     urlFor("en", `projects/${caseStudy.slug}`),
     urlFor("ar", `projects/${caseStudy.slug}`),
+    "monthly",
+    "0.7",
+  );
+}
+for (const article of bundles.en.articles.filter((a) => a.status === "published")) {
+  pushEntry(
+    urlFor("en", `articles/${article.slug}`),
+    urlFor("ar", `articles/${article.slug}`),
     "monthly",
     "0.7",
   );

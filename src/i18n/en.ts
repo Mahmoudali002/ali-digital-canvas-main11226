@@ -27,6 +27,7 @@ export const en: TranslationDictionary = {
   "nav": {
     "home": "Home",
     "projects": "Projects",
+    "articles": "Articles",
     "creative": "Creative Lab",
     "about": "About",
     "services": "Services",
@@ -231,6 +232,27 @@ export const en: TranslationDictionary = {
         "messageLength": "Message must be between 15 and 3,000 characters."
       }
     }
+  },
+  "articles": {
+    "eyebrow": "Articles",
+    "title": "Practical work, written from inside small businesses.",
+    "description": "Articles on automation and AI in small and medium businesses: how to think about it, how to work out the numbers, and the steps you can start with yourself.",
+    "listAria": "Article list",
+    "readMore": "Read the article",
+    "readingTimeLabel": "min read",
+    "publishedLabel": "Published",
+    "updatedLabel": "Updated",
+    "audienceLabel": "For",
+    "tableOfContents": "In this article",
+    "takeawaysTitle": "Key points",
+    "checklistTitle": "Checklist",
+    "faqTitle": "Questions",
+    "backToArticles": "All articles",
+    "relatedArticles": "Related articles",
+    "relatedWork": "See the work itself",
+    "emptyState": "Articles are being prepared. The first one will appear here soon.",
+    "notFoundTitle": "Article not found",
+    "notFoundDescription": "The article you are looking for does not exist, or its link has changed."
   },
   "footer": {
     "navigateHeading": "Navigation",

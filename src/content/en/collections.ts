@@ -735,6 +735,11 @@ export const enNavigation: NavigationItem[] = [
     "path": "/projects"
   },
   {
+    "key": "articles",
+    "label": "Articles",
+    "path": "/articles"
+  },
+  {
     "key": "creative",
     "label": "Creative Lab",
     "path": "/creative"
@@ -787,6 +792,16 @@ export const enSeo: Record<RouteKey, SeoMeta> = {
   "projectDetail": {
     "title": "Case Study — Mahmoud Ali",
     "description": "Technical architecture, implementation workflow, and verified outcomes for a featured project by Mahmoud Ali.",
+    "ogType": "article"
+  },
+  "articles": {
+    "title": "Articles on automation and AI — Mahmoud Ali",
+    "description": "Practical articles for small and medium business owners: AI automation, working out the saving, choosing tools, and training the team.",
+    "ogType": "website"
+  },
+  "articleDetail": {
+    "title": "Article — Mahmoud Ali",
+    "description": "A practical article on automation and AI in small and medium businesses.",
     "ogType": "article"
   },
   "creative": {

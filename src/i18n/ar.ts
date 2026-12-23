@@ -27,6 +27,7 @@ export const ar: TranslationDictionary = {
   "nav": {
     "home": "الرئيسية",
     "projects": "المشاريع",
+    "articles": "المقالات",
     "creative": "المختبر الإبداعي",
     "about": "نبذة عني",
     "services": "الخدمات",
@@ -231,6 +232,27 @@ export const ar: TranslationDictionary = {
         "messageLength": "يجب أن تتراوح الرسالة بين 15 و 3000 حرف."
       }
     }
+  },
+  "articles": {
+    "eyebrow": "مقالات",
+    "title": "شغل عملي، مكتوب من داخل الشركات الصغيرة.",
+    "description": "مقالات عن الأتمتة والذكاء الاصطناعي في الشركات الصغيرة والمتوسطة: طريقة تفكير، وحساب، وخطوات تنفيذ تقدر تبدأ بها بنفسك.",
+    "listAria": "قائمة المقالات",
+    "readMore": "اقرأ المقال",
+    "readingTimeLabel": "دقائق قراءة",
+    "publishedLabel": "نُشر في",
+    "updatedLabel": "آخر تحديث",
+    "audienceLabel": "لمين",
+    "tableOfContents": "في المقال",
+    "takeawaysTitle": "أهم النقاط",
+    "checklistTitle": "قائمة فحص",
+    "faqTitle": "أسئلة شائعة",
+    "backToArticles": "كل المقالات",
+    "relatedArticles": "مقالات ذات صلة",
+    "relatedWork": "شوف الشغل نفسه",
+    "emptyState": "المقالات قيد الإعداد، وأول مقال هيظهر هنا قريبًا.",
+    "notFoundTitle": "المقال غير موجود",
+    "notFoundDescription": "المقال اللي بتدور عليه مش موجود أو اتغير رابطه."
   },
   "footer": {
     "navigateHeading": "التنقل",

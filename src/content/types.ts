@@ -51,6 +51,8 @@ export type RouteKey =
   | "home"
   | "projects"
   | "projectDetail"
+  | "articles"
+  | "articleDetail"
   | "creative"
   | "about"
   | "services"
@@ -273,7 +275,7 @@ export interface SocialProfile {
 }
 
 export interface NavigationItem {
-  key: "home" | "projects" | "creative" | "about" | "services" | "contact";
+  key: "home" | "projects" | "articles" | "creative" | "about" | "services" | "contact";
   label: string;
   path: string;
 }
@@ -289,11 +291,73 @@ export interface WorkflowContent {
   creativePipeline: string[];
 }
 
+/** One paragraph-level block inside an article section. */
+export interface ArticleStep {
+  title: string;
+  body: string;
+}
+
+export interface ArticleCallout {
+  title: string;
+  body: string;
+}
+
+export interface ArticleSection {
+  id: string;
+  heading: string;
+  paragraphs?: string[];
+  steps?: ArticleStep[];
+  bullets?: string[];
+  checklist?: string[];
+  callout?: ArticleCallout;
+}
+
+export interface ArticleFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ArticleCta {
+  title: string;
+  body: string;
+  label: string;
+  subject: string;
+}
+
+/** A long-form article: written content, not a project case study. */
+export interface ArticleRecord {
+  slug: string;
+  /** On-page headline. */
+  title: string;
+  /** Browser title and search result title, in the page language. */
+  seoTitle: string;
+  /** Meta description, in the page language. */
+  description: string;
+  /** Short summary used on the articles list and in the article header. */
+  excerpt: string;
+  status: PublicationStatus;
+  /** ISO date (YYYY-MM-DD). */
+  publishedAt: string;
+  updatedAt?: string;
+  readingMinutes: number;
+  tags: string[];
+  /** Who the article is written for, in one line. */
+  audience: string;
+  takeaways: string[];
+  sections: ArticleSection[];
+  faq?: ArticleFaqItem[];
+  cta?: ArticleCta;
+  /** Slug of a published case study the article points to. */
+  relatedCaseStudySlug?: string;
+  relatedSlugs?: string[];
+}
+
 export interface LocaleContentBundle {
   locale: Locale;
   profile: ProfileContent;
   projects: ProjectRecord[];
   caseStudies: CaseStudyRecord[];
+  articles: ArticleRecord[];
   experience: ExperienceRecord[];
   education: EducationRecord[];
   languages: LanguageRecord[];

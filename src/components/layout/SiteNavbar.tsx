@@ -70,17 +70,17 @@ export function SiteNavbar() {
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-primary text-xs font-bold tracking-wide text-primary-foreground shadow-sm">
               {profile.monogram}
             </span>
-            <span className="hidden sm:inline">{profile.name}</span>
+            <span className="hidden whitespace-nowrap sm:inline">{profile.name}</span>
           </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-0.5 lg:flex">
             {navItems.map((item) => (
               <li key={item.key}>
                 <NavLink
                   to={localizedPath(item.path)}
                   end={item.path === "/"}
                   className={({ isActive }) =>
-                    `rounded-lg px-3.5 py-1.5 text-sm transition ${
+                    `rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition ${
                       isActive
                         ? "bg-primary/12 font-semibold text-primary"
                         : "text-muted-foreground hover:bg-surface-elevated hover:text-foreground"
@@ -123,7 +123,7 @@ export function SiteNavbar() {
                 href={assetUrl(profile.cvUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden h-9 items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3 text-xs font-medium text-foreground transition hover:border-primary/40 md:inline-flex"
+                className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-surface-elevated px-3 text-xs font-medium text-foreground transition hover:border-primary/40 xl:inline-flex"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t.common.downloadResume}</span>
@@ -132,7 +132,7 @@ export function SiteNavbar() {
 
             <Link
               to={localizedPath("/contact")}
-              className="hidden h-9 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 md:inline-flex"
+              className="hidden h-9 items-center whitespace-nowrap rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 md:inline-flex"
             >
               {t.common.contactMe}
             </Link>

@@ -1,7 +1,7 @@
 import { BASE_PATH, assetUrl } from "@/lib/asset-url";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import type { CaseStudyRecord, RouteKey } from "@/content/types";
+import type { ArticleRecord, CaseStudyRecord, RouteKey } from "@/content/types";
 import { useContentRepository } from "@/content/use-content";
 import { useLocale } from "@/i18n/use-locale";
 import { swapLocaleInPath } from "@/i18n/utils";
@@ -11,6 +11,7 @@ interface SeoHeadProps {
   titleOverride?: string;
   descriptionOverride?: string;
   caseStudy?: CaseStudyRecord;
+  article?: ArticleRecord;
 }
 
 const JSON_LD_SELECTOR = 'script[type="application/ld+json"][data-seo-jsonld="portfolio"]';
@@ -60,6 +61,7 @@ export function SeoHead({
   titleOverride,
   descriptionOverride,
   caseStudy,
+  article,
 }: SeoHeadProps) {
   const { locale } = useLocale();
   const repo = useContentRepository();
@@ -77,12 +79,17 @@ export function SeoHead({
   const enCaseStudy = caseStudy
     ? repo.getPublishedCaseStudyBySlug("en", caseStudy.slug)
     : null;
+  const enArticle = article ? repo.getArticleBySlug("en", article.slug) : null;
   const previewTitle = enCaseStudy
     ? `${enCaseStudy.title} — ${enProfile.name}`
-    : repo.getSeo("en", routeKey).title;
+    : enArticle
+      ? `${enArticle.title} — ${enProfile.name}`
+      : repo.getSeo("en", routeKey).title;
   const previewDescription = enCaseStudy
     ? enCaseStudy.shortSummary
-    : repo.getSeo("en", routeKey).description;
+    : enArticle
+      ? enArticle.description
+      : repo.getSeo("en", routeKey).description;
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -174,8 +181,26 @@ export function SeoHead({
       graph.push(workEntity);
     }
 
+    if (article && article.status === "published") {
+      graph.push({
+        "@type": "BlogPosting",
+        "@id": `${canonicalUrl}#article`,
+        headline: article.title,
+        description: article.description,
+        url: canonicalUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt ?? article.publishedAt,
+        inLanguage: locale,
+        author: { "@id": `${origin || ""}/#person` },
+        publisher: { "@id": `${origin || ""}/#person` },
+        keywords: article.tags.join(", "),
+      });
+    }
+
     upsertJsonLd(graph);
   }, [
+    article,
     caseStudy,
     description,
     locale,
